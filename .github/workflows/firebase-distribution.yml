@@ -1,0 +1,110 @@
+name: Build & Distribute on Firebase App Distribution
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      tester_groups:
+        description: "Firebase tester group alias (comma-separated, defaults to FIREBASE_TESTER_GROUPS var or 'testers')"
+        required: false
+        default: ""
+        type: string
+      release_notes:
+        description: "Release notes shown to testers"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "firebase-distribution-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  build-and-distribute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type check
+        run: bun run lint
+
+      - name: Build web app
+        run: bun run build
+
+      - name: Upload web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewear-paris-web-dist
+          path: dist/
+          retention-days: 14
+
+      - name: Check native Android project
+        id: check_android
+        run: |
+          if [ -f "android/gradlew" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::error::Firebase App Distribution requires a native mobile binary (.apk/.aab/.ipa). Initialize Capacitor Android first (bun add @capacitor/core @capacitor/cli @capacitor/android && bunx cap init && bunx cap add android), or use Firebase Hosting for web previews."
+            exit 1
+          fi
+
+      - name: Setup Java 17
+        if: steps.check_android.outputs.exists == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Sync Capacitor Android assets
+        if: steps.check_android.outputs.exists == 'true'
+        run: |
+          if [ -f "capacitor.config.ts" ] || [ -f "capacitor.config.json" ] || [ -f "capacitor.config.js" ]; then
+            bunx cap sync android
+          fi
+
+      - name: Build Android APK
+        if: steps.check_android.outputs.exists == 'true'
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Verify Firebase secrets
+        if: steps.check_android.outputs.exists == 'true'
+        env:
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          FIREBASE_CREDENTIAL_FILE_CONTENT: ${{ secrets.FIREBASE_CREDENTIAL_FILE_CONTENT }}
+        run: |
+          if [ -z "$FIREBASE_APP_ID" ] || [ -z "$FIREBASE_CREDENTIAL_FILE_CONTENT" ]; then
+            echo "::error::Missing required GitHub Secrets: FIREBASE_APP_ID and FIREBASE_CREDENTIAL_FILE_CONTENT."
+            exit 1
+          fi
+
+      - name: Distribute APK to Firebase App Distribution
+        if: steps.check_android.outputs.exists == 'true'
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: ${{ secrets.FIREBASE_APP_ID }}
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_CREDENTIAL_FILE_CONTENT }}
+          groups: ${{ inputs.tester_groups || vars.FIREBASE_TESTER_GROUPS || 'testers' }}
+          file: android/app/build/outputs/apk/debug/app-debug.apk
+          releaseNotes: ${{ inputs.release_notes || format('Build #{0} ({1})', github.run_number, github.sha) }}
