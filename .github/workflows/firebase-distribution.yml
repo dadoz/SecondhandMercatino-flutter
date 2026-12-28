@@ -105,6 +105,6 @@ jobs:
         with:
           appId: ${{ secrets.FIREBASE_APP_ID }}
           serviceCredentialsFileContent: ${{ secrets.FIREBASE_CREDENTIAL_FILE_CONTENT }}
-          groups: ${{ inputs.tester_groups || vars.FIREBASE_TESTER_GROUPS || 'testers' }}
+          groups: "${{ inputs.tester_groups || vars.FIREBASE_TESTER_GROUPS || 'testers' }}"
           file: android/app/build/outputs/apk/debug/app-debug.apk
-          releaseNotes: ${{ inputs.release_notes || format('Build #{0} ({1})', github.run_number, github.sha) }}
+          releaseNotes: "${{ inputs.release_notes || format('Build #{0} ({1})', github.run_number, github.sha) }}"
