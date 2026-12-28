@@ -1,0 +1,742 @@
+import 'package:flutter/material.dart';
+import 'app_state.dart';
+import 'models.dart';
+import 'seed_data.dart';
+import 'shared_widgets.dart';
+import 'theme.dart';
+
+class ProfileScreen extends StatelessWidget {
+  final AppState state;
+  final VoidCallback onOpenSell;
+  final VoidCallback onOpenWallet;
+  final VoidCallback onOpenQR;
+  final VoidCallback onOpenSettings;
+  final VoidCallback onOpenAnalytics;
+  final void Function(Listing listing) onOpenCounterOffer;
+
+  const ProfileScreen({
+    required this.state,
+    required this.onOpenSell,
+    required this.onOpenWallet,
+    required this.onOpenQR,
+    required this.onOpenSettings,
+    required this.onOpenAnalytics,
+    required this.onOpenCounterOffer,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final s = state;
+    final wardrobe = s.wardrobe;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 108),
+      children: [
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 960),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Clara PRO gradient profile card
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    gradient: ReWearGradients.brand,
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x334A0D9C),
+                        blurRadius: 24,
+                        offset: Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(2.5),
+                            decoration: const BoxDecoration(
+                              color: Color(0x88FFFFFF),
+                              shape: BoxShape.circle,
+                            ),
+                            child: ClipOval(
+                              child: SafeNetImage(
+                                url: kCurrentUser.avatar,
+                                width: 58,
+                                height: 58,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      'Clara',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                    SizedBox(width: 7),
+                                    MiniTag(
+                                      label: 'PRO',
+                                      bg: Colors.white,
+                                      fg: ReWearColors.primary,
+                                    ),
+                                  ],
+                                ),
+                                Text(
+                                  'Paris 03 · Le Marais · @clara',
+                                  style: TextStyle(
+                                    color: Color(0xD9FFFFFF),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          _HeaderCircleBtn(
+                              icon: Icons.qr_code_2_rounded, onTap: onOpenQR),
+                          const SizedBox(width: 6),
+                          _HeaderCircleBtn(
+                            icon: Icons.share_outlined,
+                            onTap: () => showToast(
+                                context, 'Profile link copied: rewear.paris/@clara'),
+                          ),
+                          const SizedBox(width: 6),
+                          _HeaderCircleBtn(
+                              icon: Icons.settings_outlined,
+                              onTap: onOpenSettings),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: StatTile(
+                              value: '${s.activeListingsCount}',
+                              label: 'DRESSING',
+                              lightOnDark: true,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          const Expanded(
+                            child: StatTile(
+                              value: '189',
+                              label: 'VENTES',
+                              lightOnDark: true,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          const Expanded(
+                            child: StatTile(
+                              value: '5.0',
+                              label: 'AVIS (184)',
+                              showStar: true,
+                              lightOnDark: true,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Aperçu boutique
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        const Text(
+                          'Aperçu boutique',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        MiniTag(
+                          label: 'Live Sync',
+                          bg: ReWearColors.successBg,
+                          fg: ReWearColors.success,
+                        ),
+                      ],
+                    ),
+                    const Text(
+                      'Mois en cours',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: ReWearColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+
+                // Revenus Générés card
+                InkWell(
+                  onTap: onOpenAnalytics,
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: ReWearColors.surfaceLow,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: ReWearColors.outlineVariant),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              'Revenus Générés',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: ReWearColors.onSurfaceVariant,
+                              ),
+                            ),
+                            MiniTag(
+                              label: '+24% ce mois',
+                              bg: ReWearColors.successBg,
+                              fg: ReWearColors.success,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          formatEuro(s.lifetimeEarnings, decimals: true),
+                          style: const TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: Container(
+                            height: 9,
+                            width: double.infinity,
+                            color: ReWearColors.outlineVariant,
+                            alignment: Alignment.centerLeft,
+                            child: FractionallySizedBox(
+                              widthFactor: 0.78,
+                              child: Container(
+                                decoration: const BoxDecoration(
+                                  gradient: ReWearGradients.revenueBar,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+
+                // 2 mini stat cards
+                Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(18),
+                          border:
+                              Border.all(color: ReWearColors.outlineVariant),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Pièces Actives',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: ReWearColors.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${s.activeListingsCount}',
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              'Synchronisées Paris',
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w600,
+                                color: ReWearColors.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(18),
+                          border:
+                              Border.all(color: ReWearColors.outlineVariant),
+                        ),
+                        child: const Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Taux Réponse',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: ReWearColors.onSurfaceVariant,
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              '99%',
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            MiniTag(
+                              label: 'BADGE EXPRESS',
+                              bg: ReWearColors.secondaryContainer,
+                              fg: ReWearColors.secondary,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+
+                // Paris Wardrobe Payouts banner
+                InkWell(
+                  onTap: onOpenWallet,
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      gradient: ReWearGradients.payouts,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Row(
+                      children: [
+                        Icon(Icons.account_balance_wallet_rounded,
+                            color: Colors.white, size: 28),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Paris Wardrobe Payouts',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              Text(
+                                '€780.00 ready · Instant SEPA to BNP •••• 4821',
+                                style: TextStyle(
+                                  color: Color(0xD9FFFFFF),
+                                  fontSize: 11.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(Icons.arrow_forward_ios_rounded,
+                            color: Colors.white, size: 16),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 22),
+
+                // Dressing Actif
+                SectionHeader(
+                  title: 'Dressing Actif',
+                  countBadge: '12 en ligne',
+                  actionLabel: 'Historique',
+                  onAction: onOpenSell,
+                ),
+                const SizedBox(height: 10),
+                ...wardrobe.map((item) => Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: InkWell(
+                        onTap: () => s.openListing(item),
+                        borderRadius: BorderRadius.circular(18),
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(18),
+                            border:
+                                Border.all(color: ReWearColors.outlineVariant),
+                          ),
+                          child: Row(
+                            children: [
+                              Stack(
+                                children: [
+                                  SafeNetImage(
+                                    url: item.image,
+                                    width: 68,
+                                    height: 68,
+                                    borderRadius: BorderRadius.circular(13),
+                                  ),
+                                  Positioned(
+                                    bottom: 4,
+                                    left: 4,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xD9141224),
+                                        borderRadius:
+                                            BorderRadius.circular(999),
+                                      ),
+                                      child: Text(
+                                        item.badge ?? 'Active',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 9,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    Text(
+                                      '${item.size} · ${item.condition}',
+                                      style: const TextStyle(
+                                        fontSize: 11.5,
+                                        color: ReWearColors.onSurfaceVariant,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.favorite_rounded,
+                                            size: 13,
+                                            color: ReWearColors.secondary),
+                                        const SizedBox(width: 3),
+                                        Text(
+                                          '${item.likes} favoris · ${item.likes * 4 + 18} vues',
+                                          style: const TextStyle(
+                                            fontSize: 10.5,
+                                            color:
+                                                ReWearColors.onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Text(
+                                formatEuro(item.price),
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: ReWearColors.primary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )),
+                const SizedBox(height: 18),
+
+                // Activité Récente
+                const SectionHeader(
+                  title: 'Activité Récente',
+                  subtitle: 'Dernières 24h',
+                ),
+                const SizedBox(height: 10),
+                ...s.activities.map((act) => _ActivityCard(
+                      activity: act,
+                      onAccept: () {
+                        s.respondProfileOffer(act.id, 'accepted');
+                        showToast(
+                            context, 'Offre acceptée (+€160 ajouté aux gains)');
+                      },
+                      onDecline: () {
+                        s.respondProfileOffer(act.id, 'declined');
+                        showToast(context, 'Offre refusée');
+                      },
+                      onCounter: () {
+                        final base = s.listings.firstWhere(
+                          (l) => l.title.toLowerCase().contains('celine'),
+                          orElse: () => s.listings.first,
+                        );
+                        onOpenCounterOffer(
+                          Listing(
+                            id: base.id,
+                            title: act.subtitle,
+                            brand: 'Miu Miu',
+                            category: 'Footwear',
+                            price: 195,
+                            size: 'Size 38',
+                            condition: 'Very Good',
+                            color: 'Black',
+                            material: 'Leather',
+                            location: 'Paris',
+                            rating: 5.0,
+                            image: base.image,
+                            description: base.description,
+                            shippingFee: 5.0,
+                            sellerId: base.sellerId,
+                            sellerName: base.sellerName,
+                            likes: base.likes,
+                            listedAt: base.listedAt,
+                            section: base.section,
+                          ),
+                        );
+                      },
+                    )),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HeaderCircleBtn extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+  const _HeaderCircleBtn({required this.icon, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: const BoxDecoration(
+          color: Color(0x2EFFFFFF),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(icon, color: Colors.white, size: 18),
+      ),
+    );
+  }
+}
+
+class _ActivityCard extends StatelessWidget {
+  final ActivityItem activity;
+  final VoidCallback onAccept;
+  final VoidCallback onDecline;
+  final VoidCallback onCounter;
+
+  const _ActivityCard({
+    required this.activity,
+    required this.onAccept,
+    required this.onDecline,
+    required this.onCounter,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isOffer = activity.type == 'offer';
+    final isPending = isOffer && activity.offerStatus == 'pending';
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isOffer ? ReWearColors.surfaceLow : Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: isOffer
+              ? const Color(0x66C81D60)
+              : ReWearColors.outlineVariant,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: activity.type == 'sold'
+                      ? ReWearColors.successBg
+                      : activity.type == 'price_drop'
+                          ? ReWearColors.primaryFixed
+                          : ReWearColors.secondaryContainer,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(
+                  activity.type == 'sold'
+                      ? Icons.check_circle_outline_rounded
+                      : activity.type == 'price_drop'
+                          ? Icons.trending_down_rounded
+                          : Icons.local_offer_rounded,
+                  size: 18,
+                  color: activity.type == 'sold'
+                      ? ReWearColors.success
+                      : activity.type == 'price_drop'
+                          ? ReWearColors.primary
+                          : ReWearColors.secondary,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      activity.title,
+                      style: TextStyle(
+                        fontSize: isOffer ? 11 : 13,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: isOffer ? 0.5 : 0,
+                        color: isOffer
+                            ? ReWearColors.secondary
+                            : ReWearColors.onSurface,
+                      ),
+                    ),
+                    Text(
+                      activity.subtitle,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: ReWearColors.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    activity.amountLabel,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
+                      color: ReWearColors.primary,
+                    ),
+                  ),
+                  Text(
+                    activity.dateLabel,
+                    style: const TextStyle(
+                      fontSize: 10.5,
+                      color: ReWearColors.outline,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          if (isPending) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: onDecline,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: ReWearColors.error,
+                      side: const BorderSide(color: ReWearColors.error),
+                      shape: const StadiumBorder(),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                    ),
+                    child: const Text('Refuser',
+                        style: TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w700)),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: onCounter,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: ReWearColors.primary,
+                      side: const BorderSide(color: ReWearColors.primary),
+                      shape: const StadiumBorder(),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                    ),
+                    child: const Text('Contre-offre',
+                        style: TextStyle(
+                            fontSize: 11.5, fontWeight: FontWeight.w700)),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: GradientPillButton(
+                    label: 'Accepter',
+                    fontSize: 12,
+                    expand: true,
+                    padding: const EdgeInsets.symmetric(vertical: 9),
+                    onTap: onAccept,
+                  ),
+                ),
+              ],
+            ),
+          ] else if (isOffer && activity.offerStatus != null) ...[
+            const SizedBox(height: 8),
+            MiniTag(
+              label: activity.offerStatus == 'accepted'
+                  ? 'Offre acceptée'
+                  : 'Offre refusée',
+              bg: activity.offerStatus == 'accepted'
+                  ? ReWearColors.successBg
+                  : ReWearColors.errorContainer,
+              fg: activity.offerStatus == 'accepted'
+                  ? ReWearColors.success
+                  : ReWearColors.error,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

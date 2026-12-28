@@ -1,4 +1,4 @@
-name: Build & Distribute on Firebase App Distribution
+name: Build Flutter APK & Distribute on Firebase
 
 on:
   push:
@@ -30,66 +30,48 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Type check
-        run: bun run lint
-
-      - name: Build web app
-        run: bun run build
-
-      - name: Upload web build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: rewear-paris-web-dist
-          path: dist/
-          retention-days: 14
-
-      - name: Check native Android project
-        id: check_android
-        run: |
-          if [ -f "android/gradlew" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "::error::Firebase App Distribution requires a native mobile binary (.apk/.aab/.ipa). Initialize Capacitor Android first (bun add @capacitor/core @capacitor/cli @capacitor/android && bunx cap init && bunx cap add android), or use Firebase Hosting for web previews."
-            exit 1
-          fi
-
       - name: Setup Java 17
-        if: steps.check_android.outputs.exists == 'true'
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: "temurin"
           java-version: "17"
 
-      - name: Sync Capacitor Android assets
-        if: steps.check_android.outputs.exists == 'true'
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+
+      - name: Ensure Gradle wrapper exists
         run: |
-          if [ -f "capacitor.config.ts" ] || [ -f "capacitor.config.json" ] || [ -f "capacitor.config.js" ]; then
-            bunx cap sync android
+          if [ ! -f "android/gradlew" ] || [ ! -f "android/gradle/wrapper/gradle-wrapper.jar" ]; then
+            echo "Generating Gradle wrapper files..."
+            flutter create --platforms=android --project-name=rewear_paris --org=paris.rewear /tmp/rw_scaffold
+            mkdir -p android/gradle/wrapper
+            cp /tmp/rw_scaffold/android/gradlew android/gradlew
+            cp /tmp/rw_scaffold/android/gradlew.bat android/gradlew.bat
+            cp /tmp/rw_scaffold/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+            chmod +x android/gradlew
+            rm -rf /tmp/rw_scaffold
           fi
 
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
       - name: Build Android APK
-        if: steps.check_android.outputs.exists == 'true'
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+        run: flutter build apk --debug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewear-paris-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14
 
       - name: Verify Firebase secrets
-        if: steps.check_android.outputs.exists == 'true'
         env:
           FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
           FIREBASE_CREDENTIAL_FILE_CONTENT: ${{ secrets.FIREBASE_CREDENTIAL_FILE_CONTENT }}
@@ -100,11 +82,10 @@ jobs:
           fi
 
       - name: Distribute APK to Firebase App Distribution
-        if: steps.check_android.outputs.exists == 'true'
         uses: wzieba/Firebase-Distribution-Github-Action@v1
         with:
-          appId: ${{ secrets.FIREBASE_APP_ID }}
-          serviceCredentialsFileContent: ${{ secrets.FIREBASE_CREDENTIAL_FILE_CONTENT }}
+          appId: "${{ secrets.FIREBASE_APP_ID }}"
+          serviceCredentialsFileContent: "${{ secrets.FIREBASE_CREDENTIAL_FILE_CONTENT }}"
           groups: "${{ inputs.tester_groups || vars.FIREBASE_TESTER_GROUPS || 'testers' }}"
-          file: android/app/build/outputs/apk/debug/app-debug.apk
+          file: build/app/outputs/flutter-apk/app-debug.apk
           releaseNotes: "${{ inputs.release_notes || format('Build #{0} ({1})', github.run_number, github.sha) }}"
