@@ -1,0 +1,6 @@
+{
+  "name": "ReWear Paris",
+  "description": "Curated Parisian peer-to-peer marketplace for authenticated vintage denim, designer handbags, and luxury secondhand fashion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,567 @@
+<!DOCTYPE html><html class="light" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><title>ReWear</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;color:#131b2e;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-variant": "#dae2fd",
+          "surface-container": "#eaedff",
+          "inverse-surface": "#283044",
+          "on-surface": "#131b2e",
+          "surface": "#faf8ff",
+          "on-error": "#ffffff",
+          "tertiary": "#994100",
+          "inverse-primary": "#93ccff",
+          "surface-container-high": "#e2e7ff",
+          "outline": "#707881",
+          "outline-variant": "#bfc7d2",
+          "on-tertiary-fixed": "#341100",
+          "secondary-fixed-dim": "#d0bcff",
+          "tertiary-container": "#c05400",
+          "surface-container-low": "#f2f3ff",
+          "on-secondary-fixed": "#23005c",
+          "on-tertiary-container": "#fffbff",
+          "surface-container-lowest": "#ffffff",
+          "primary-fixed": "#cce5ff",
+          "surface-dim": "#d2d9f4",
+          "tertiary-fixed-dim": "#ffb690",
+          "on-error-container": "#93000a",
+          "on-tertiary": "#ffffff",
+          "secondary-fixed": "#e9ddff",
+          "secondary-container": "#8455ef",
+          "tertiary-fixed": "#ffdbca",
+          "on-secondary-container": "#fffbff",
+          "primary": "#006194",
+          "error": "#ba1a1a",
+          "inverse-on-surface": "#eef0ff",
+          "on-background": "#131b2e",
+          "on-tertiary-fixed-variant": "#783200",
+          "primary-container": "#007bb9",
+          "background": "#faf8ff",
+          "on-secondary": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-primary-fixed-variant": "#004b73",
+          "surface-container-highest": "#dae2fd",
+          "on-primary": "#ffffff",
+          "surface-bright": "#faf8ff",
+          "on-primary-fixed": "#001d31",
+          "on-secondary-fixed-variant": "#5516be",
+          "surface-tint": "#006398",
+          "on-surface-variant": "#3f4850",
+          "on-primary-container": "#fdfcff",
+          "secondary": "#6b38d4",
+          "primary-fixed-dim": "#93ccff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter": "1rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem",
+          "margin-lg": "3rem",
+          "margin": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "gutter-lg": "2rem",
+          "gutter-md": "1.5rem",
+          "margin-md": "2rem"
+        },
+        "fontFamily": {
+          "headline-lg-mobile": [
+            "Space Grotesk"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "display-md": [
+            "Space Grotesk"
+          ],
+          "display-lg": [
+            "Space Grotesk"
+          ],
+          "title-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Space Grotesk"
+          ],
+          "headline-lg": [
+            "Space Grotesk"
+          ],
+          "label-md": [
+            "Space Grotesk"
+          ],
+          "title-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Space Grotesk"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-lg": [
+            "Space Grotesk"
+          ],
+          "label-sm": [
+            "Space Grotesk"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "headline-lg-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "display-md": [
+            "44px",
+            {
+              "lineHeight": "52px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-lg": [
+            "56px",
+            {
+              "lineHeight": "64px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ],
+          "title-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "title-lg": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "10px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.06em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col relative"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-high/60 shadow-[0_1px_8px_rgba(19,27,46,0.04)] pt-safe"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="ReWear Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD4A12u28NsFhsQphE_0liMwU2ExFj5OoXJatouAj4yImG_IaEzQ5znu0Iy4sqIII_VbIZL71AKL1imrkche7RsEcE18OkGPzZhmaxm5LJlIfaOpmGYcUsL4ltHuwqnV9q3I0gCiCR86sR49EhFLx97GdiFXa2fZxmdZe5Wugd4bdUcR9WrzRMmJW-OgzZ_o0WyJ0dq0b_j4kco3bsX14F4IHdrlpYUMTZ613O2qxibTw"></div><div class="flex-1 text-center px-space-xs truncate"><h1 class="font-title-md text-title-md text-on-surface font-semibold truncate font-headline-sm">Item Detail</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Share" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">share</span></button><a class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida/ALJJyrAahymKEV7QdDuSVDEOSB7V10sLjHGRcZl3fQEB5uueQMqVhrCfcopDGl_N-vfgKygKyKIAYzY3TuR5JncxVUPEILm3kBXpXHy_cAzfCpRcXmD369Y5YREhpWUmPMsFSjH1J_rDMOj0EmCUvmUeiKzRhagLlhwop3W3JC9GSukWNgM84b1Boc9sNVP9KlVCrngklUPs-74AhopKb9QP_LtMgK-arZ0qsfmUoZId_lc_POFGDA" data-stitch-original-src="48a58992aae7bd01===../../assets/9443853ef85f385fca84fdbe8844a850cd8cd2cf588fed2f7c22d6af852e2e13.jpg"></a></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-safe"><div class="flex flex-col w-full">
+<!-- Search & Subline Context -->
+<div class="px-gutter pt-space-xs pb-space-sm bg-surface">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Inspecting ReWear listing details</p>
+<div class="flex items-center gap-space-sm">
+<div class="flex-1 flex items-center h-12 px-space-md rounded-full bg-surface-container border border-surface-container-high transition-all focus-within:border-primary">
+<span class="material-symbols-outlined text-outline mr-space-sm text-[20px]">search</span>
+<input aria-label="Search Listing Details" class="bg-transparent text-on-surface font-body-md text-body-md focus:outline-none w-full placeholder:text-outline" placeholder="Search Listing Details" type="text">
+</div>
+<button aria-label="Cart" class="w-12 h-12 rounded-full flex items-center justify-center bg-surface-container text-on-surface active:scale-95 transition-transform hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- 1. Detail Header & Primary Gallery -->
+<section class="px-gutter pt-space-xs flex flex-col">
+<div class="relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-surface-container shadow-sm">
+<img class="w-full h-full object-cover transition-opacity duration-300" data-alt="Editorial vintage 1990s Levis 501 high-waisted rigid denim jeans arranged flat lay on sunlit distressed rustic French oak plank floor in a chic Le Marais Paris apartment. Natural soft morning side lighting highlights tactile textured indigo twill, classic copper rivets, and a leather back patch. Neutral cream and deep lilac undertones create an elegant fashion editorial atmosphere." id="listing-main-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCQp4N4lRKV9PtT4g_DV6yBY4Wlhc_gUaZ9YExC0toqQco6VEa4XoKqkaaSJZ43F8hM343L9Xqbt4XVKuoyUSGaDidIwoIuyvdkGrKAYK1FzRDb6XdblEkI33e8kVbv7d3-L42GKG3OLfc01viwlzMXMaVJThizASzhsAahjyzZ0UZ0iSVrDuyNsmkPwMfJjJjyScqB3pdduVxOodHdxxameKBDGejmOZ1Z1DF7SQi85DeSOQ" data-stitch-original-src="ea22c488d1ac3dc4===../../assets/b24c7dce34cb6ce53517c619215d96f817bb8cba617083904d60c36056837002.jpg">
+<!-- Top Actions overlay -->
+<div class="absolute top-space-md left-space-md right-space-md flex items-center justify-between pointer-events-none">
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-md text-label-md text-primary font-semibold shadow-sm pointer-events-auto flex items-center gap-1.5 border border-primary-fixed/50">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+          Verified 501
+        </span>
+<div class="flex items-center gap-space-xs pointer-events-auto">
+<button aria-label="Favorite item" class="w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary shadow-sm active:scale-90 transition-transform" id="fav-btn" onclick="toggleFavorite()">
+<span class="material-symbols-outlined text-[20px]" id="fav-icon">favorite_border</span>
+</button>
+<button aria-label="Share listing" class="w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+<!-- Gallery Dots Indicator -->
+<div class="absolute bottom-space-md left-0 right-0 flex items-center justify-center gap-1.5 pointer-events-none">
+<span class="w-6 h-1.5 rounded-full bg-primary shadow-sm transition-all"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm"></span>
+</div>
+</div>
+<!-- Title & Category Meta -->
+<div class="pt-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold tracking-tight">Vintage 90s Levi&#39;s 501 High-Waisted Jeans</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Vintage Denim · Size 28W 32L</p>
+</div>
+<span class="font-title-lg text-title-lg font-bold text-primary whitespace-nowrap">€85.00</span>
+</div>
+</div>
+<!-- Seller / Closet stats bar -->
+<div class="mt-space-md p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/80 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a chic Parisian woman seller wearing a beige wool blazer and silk scarf with warm natural soft bokeh backdrop in an art gallery, vintage fashion curator style." src="https://lh3.googleusercontent.com/aida/ALJJyrBcBWPTOdcpPjQwjbv6NZ8TG91xQXM7BxuDj5KYeYt85uHFnIFbHEnhWarE1i6Bvm_fJoWGFSQcqdg_CeEkYORkLGlumZdVb6PNn6WC9uYCcX6IB05WWYyGkm6TTBh1-VAm7JvYPoGaTOwRIuR8Bza3ekp6V5KhCwNbwNqNFfOqbhOyNfOz-aDYCdkCYoW608SttPF0-Nfsq1ud25krI5j3KB69CenXW_UkykuDocjz72un" data-stitch-original-src="15ad835830660b0e===../../assets/6e54f0ad90e7a28a02535ebc1a2fe78fa08d8325c9fb53161ba351ca37c11bf7.jpg">
+</div>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center text-on-primary text-[10px]">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: &#39;FILL&#39; 1;">check</span>
+</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-semibold leading-snug">Camille Studio</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span> Paris 03 · Le Marais
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-md text-center">
+<div>
+<p class="font-title-sm text-title-sm font-bold text-on-surface">42</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Closet</p>
+</div>
+<div class="w-px h-6 bg-outline-variant/60"></div>
+<div>
+<p class="font-title-sm text-title-sm font-bold text-on-surface">€1,450</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Lifetime</p>
+</div>
+<div class="w-px h-6 bg-outline-variant/60"></div>
+<div>
+<p class="font-title-sm text-title-sm font-bold text-on-surface flex items-center justify-center gap-0.5">
+            4.9 <span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Rating</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Carousel: More Vintage Denim in Paris -->
+<section class="mt-space-xl flex flex-col">
+<div class="px-gutter flex items-baseline justify-between mb-space-sm">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">More Vintage Denim in Paris</h3>
+<a class="font-label-lg text-label-lg text-primary hover:underline flex items-center gap-0.5" href="#">
+        View All
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- Horizontal peeking slider -->
+<div class="flex gap-space-md overflow-x-auto px-gutter pb-space-sm scrollbar-none snap-x snap-mandatory">
+<!-- Item 1 -->
+<article class="flex-shrink-0 w-44 rounded-2xl bg-surface-container border border-surface-container-high/60 p-2 snap-start flex flex-col shadow-sm">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Vintage Levis 505 straight leg classic blue denim trousers folded neatly over a minimalist wooden Scandinavian stool, daylight studio photograph with gentle shadows." src="https://lh3.googleusercontent.com/aida/ALJJyrDoETdzZWxo4IfJN7VCceZJxYATgzuU6Tz4sOenqJvKMmQ4pMjRXVJmsJZ38IS5kLgytC7fNH_bmL4ZOmNAiUgiZpFJtolKJPCNufOdB6wA-1LI6WV4FGIVtDtvrYDmSTl2g81yzJILGnTu5BNSEsrXe93EB9LGAvwCvHlkT3VIRKvR6h4KHJyT8CROPcwyHnYZqJzdxOeNlLfBs6j7bGI8EezYXMXHeNNeGp3ANBt2Ad_iXA" data-stitch-original-src="f53a3637b875bba9===../../assets/8f8df1c9084c6db48e949ff26e4f60086d3e693d8d3c7211695283d346805239.jpg">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Popular</span>
+</div>
+<div class="pt-2 flex flex-col flex-1 justify-between">
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface truncate font-semibold">Levi&#39;s 505 Straight Leg</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Size 29</p>
+</div>
+<p class="font-title-sm text-title-sm font-bold text-primary mt-1">€75.00</p>
+</div>
+</article>
+<!-- Item 2 -->
+<article class="flex-shrink-0 w-44 rounded-2xl bg-surface-container border border-surface-container-high/60 p-2 snap-start flex flex-col shadow-sm">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Wrangler 13MWZ Cowboy Cut medium wash jeans with golden contrast chain stitching resting against a warm textured plaster wall in an intimate French vintage boutique." src="https://lh3.googleusercontent.com/aida/ALJJyrB31apRoU_YzyjupTXp2-rMc7nRrPvLhZTevk7Hl4pIoFlVrq5HbNaQI9DxDfZbZq7Gw5iehatjpniyPfbofCYGiDHAKeMnYUve2CFdUCYZxZq4V3ndb2Z_iOViFXNCYY4lwRF3zaNrEwA5ycv7JUvIP5Ae316d4Gf4X3af7bky_pN6sGy1PcQD_Uqt0yQIcvKKutnqoDMFIl5uV_f9jdLgUPNhW-k4Wp_bypHE0qjDjP1pOw" data-stitch-original-src="00c268d3e6db5238===../../assets/b089a674b0d6dfee6edd0cf822fac0d172322e244f2c33dd19a58d850f2a8177.jpg">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">Rare</span>
+</div>
+<div class="pt-2 flex flex-col flex-1 justify-between">
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface truncate font-semibold">Wrangler 13MWZ Cut</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Size 28</p>
+</div>
+<p class="font-title-sm text-title-sm font-bold text-primary mt-1">€60.00</p>
+</div>
+</article>
+<!-- Item 3 -->
+<article class="flex-shrink-0 w-44 rounded-2xl bg-surface-container border border-surface-container-high/60 p-2 snap-start flex flex-col shadow-sm">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Authentic Lee Riders 101Z raw selvedge heritage denim displayed hanging on an antique brass peg against whitewashed French stone architecture." src="https://lh3.googleusercontent.com/aida/ALJJyrABchYc4fIH1W6NUxTignj3hc-FO_cSpmkZvJ2DJQn2q5tgOIXratg9t8GWfNrskhcyZwcE3JPRS_dfeIxXXltIILduxruBN74psHaEkWGldZD2UdSOqTURqeHBnwuvz7YQBjj6FfgtOYT1KsdG43gQNBj7MEh8LdemBW-RtVU4sznS7pnLNIwufxQNrTmEwxY4GYcCDI2CWqDYDzt8cFEvql--yDOkgfYMkwYlM5V440Bq" data-stitch-original-src="d321ecb71276733f===../../assets/90fce1f6d40492014ee9e55e707f1ffc664deadbc35a3f6c98105d3b1744d534.jpg">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">Verified</span>
+</div>
+<div class="pt-2 flex flex-col flex-1 justify-between">
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface truncate font-semibold">Lee Riders 101Z</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Size 30</p>
+</div>
+<p class="font-title-sm text-title-sm font-bold text-primary mt-1">€90.00</p>
+</div>
+</article>
+</div>
+</section>
+<!-- 3. Property List ('Item Specifications') -->
+<section class="mt-space-lg px-gutter">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mb-space-sm">Item Specifications</h3>
+<div class="flex flex-col gap-2">
+<!-- Brand -->
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/60 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">loyalty</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Brand</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface font-semibold text-right">Levi&#39;s Authorized Vintage</span>
+</div>
+<!-- Material -->
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/60 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">texture</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Material</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface font-semibold text-right">100% Cotton Rigid Denim</span>
+</div>
+<!-- Condition -->
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/60 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">eco</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Condition</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface font-semibold text-right">Excellent Vintage Condition</span>
+</div>
+<!-- Color -->
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/60 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Color</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface font-semibold text-right">Medium Indigo Wash</span>
+</div>
+<!-- Shipping -->
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/60 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Shipping</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface font-semibold text-right">€4.90 Flat Rate</span>
+</div>
+</div>
+</section>
+<!-- 4. Prose Block: Seller Description & Fit Notes -->
+<section class="mt-space-xl px-gutter">
+<div class="p-space-md rounded-2xl bg-surface-container-low border border-surface-container-high/70 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mb-space-xs">Seller Description &amp; Fit Notes</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Sourced directly from a Parisian flea market and verified by ReWear authenticate. Classic button fly with beautiful natural fading and zero distressing on the hems. Fits true to size with a high-rise waist and straight leg silhouette.
+      </p>
+<div class="mt-space-md pt-space-sm flex flex-col gap-2.5">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface">Authenticated by ReWear Paris team</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">package_2</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface">Ships within 48 hours in recycled packaging</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">replay</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface">Accepted returns within 14 days</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Spacer to prevent sticky bars from concealing content -->
+<div class="h-44 w-full"></div>
+<!-- 5. Action Bar (Sticky Bottom Checkout) -->
+<div class="fixed bottom-20 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl px-gutter py-3 border-t border-surface-container-high shadow-[0_-4px_16px_rgba(19,27,46,0.06)]">
+<div class="max-w-md mx-auto flex items-center justify-between gap-space-sm">
+<button aria-label="Message seller" class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all flex-shrink-0 border border-outline-variant/50">
+<span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span>
+</button>
+<button class="h-11 px-4 rounded-full bg-surface-container-high text-on-surface font-label-lg text-label-lg font-semibold hover:bg-surface-variant active:scale-95 transition-all flex-shrink-0 border border-outline-variant/60" onclick="openOfferModal()">
+        Make Offer
+      </button>
+<button class="h-11 px-5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-lg text-label-lg font-semibold flex-1 flex items-center justify-center gap-1.5 shadow-md active:scale-98 transition-all hover:bg-on-surface" onclick="handlePurchase()">
+<span>Buy Now</span>
+<span class="text-outline-variant">·</span>
+<span class="text-inverse-primary">€89.90 Total</span>
+</button>
+</div>
+</div>
+<!-- Bottom Tab Bar (M3 Standard 5 tabs) -->
+<nav class="fixed bottom-0 left-0 right-0 z-40 h-20 bg-surface-container-lowest border-t border-surface-container-high px-gutter flex items-center justify-around pb-safe shadow-[0_-1px_6px_rgba(19,27,46,0.03)]">
+<!-- Tab 1: Discover -->
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors flex-1" href="#">
+<div class="w-16 h-8 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">explore</span>
+</div>
+<span class="font-label-sm text-label-sm">Discover</span>
+</a>
+<!-- Tab 2: Browse (Active Context) -->
+<a class="flex flex-col items-center justify-center gap-1 text-primary transition-colors flex-1" href="#">
+<div class="w-16 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">grid_view</span>
+</div>
+<span class="font-label-sm text-label-sm font-bold">Browse</span>
+</a>
+<!-- Tab 3: Inbox -->
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors flex-1" href="#">
+<div class="w-16 h-8 rounded-full flex items-center justify-center relative">
+<span class="material-symbols-outlined text-[24px]">chat</span>
+<span class="absolute top-1.5 right-4 w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<span class="font-label-sm text-label-sm">Inbox</span>
+</a>
+<!-- Tab 4: Alerts -->
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors flex-1" href="#">
+<div class="w-16 h-8 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</div>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<!-- Tab 5: Profile -->
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors flex-1" href="#">
+<div class="w-16 h-8 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</div>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Interactive Offer Toast Notification -->
+<div class="fixed top-20 left-4 right-4 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="offer-toast">
+<div class="bg-inverse-surface text-inverse-on-surface p-space-md rounded-2xl shadow-xl flex items-center justify-between border border-outline-variant/20">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-inverse-primary">check_circle</span>
+<span class="font-body-md text-body-md font-medium">Offer dialog opened!</span>
+</div>
+<span class="font-label-md text-label-md text-primary-fixed font-semibold cursor-pointer">Dismiss</span>
+</div>
+</div>
+</div>
+<script>
+  let isFav = false;
+  function toggleFavorite() {
+    isFav = !isFav;
+    const icon = document.getElementById('fav-icon');
+    const btn = document.getElementById('fav-btn');
+    if (isFav) {
+      icon.innerText = 'favorite';
+      icon.style.fontVariationSettings = "'FILL' 1";
+      btn.classList.add('text-error');
+    } else {
+      icon.innerText = 'favorite_border';
+      icon.style.fontVariationSettings = "'FILL' 0";
+      btn.classList.remove('text-error');
+    }
+  }
+
+  function openOfferModal() {
+    const toast = document.getElementById('offer-toast');
+    toast.classList.remove('-translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('-translate-y-24', 'opacity-0');
+    }, 2800);
+  }
+
+  function handlePurchase() {
+    const btn = event.currentTarget;
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">autorenew</span> Processing...';
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done</span> Reserved!';
+      btn.classList.remove('bg-inverse-surface', 'hover:bg-on-surface');
+      btn.classList.add('bg-primary-container', 'text-on-primary-container');
+    }, 1200);
+  }
+</script></main></body></html>

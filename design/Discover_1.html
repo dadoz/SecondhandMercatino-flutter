@@ -1,0 +1,601 @@
+<!DOCTYPE html><html class="light" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><title>ReWear</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f2fbff;color:#0e1e23;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "outline-variant": "#bec8ce",
+          "on-error": "#ffffff",
+          "on-secondary-fixed": "#002111",
+          "secondary": "#196c45",
+          "surface-dim": "#ccdde3",
+          "surface-container-high": "#daebf2",
+          "on-primary": "#ffffff",
+          "on-surface-variant": "#3e484d",
+          "error-container": "#ffdad6",
+          "outline": "#6e797e",
+          "surface-bright": "#f2fbff",
+          "on-primary-fixed-variant": "#004d63",
+          "tertiary-fixed": "#b6ebfe",
+          "on-secondary-fixed-variant": "#005231",
+          "on-surface": "#0e1e23",
+          "tertiary-container": "#477c8d",
+          "primary-container": "#007fa0",
+          "on-background": "#0e1e23",
+          "secondary-container": "#aafac8",
+          "surface-tint": "#168aad",
+          "on-secondary-container": "#003820",
+          "primary": "#168aad",
+          "on-primary-container": "#fbfdff",
+          "background": "#f2fbff",
+          "on-tertiary-fixed": "#001f28",
+          "secondary-fixed": "#aafac8",
+          "primary-fixed": "#bbe9ff",
+          "on-secondary": "#ffffff",
+          "tertiary": "#2d6373",
+          "primary-fixed-dim": "#74d2f8",
+          "secondary-fixed-dim": "#89d7a7",
+          "on-error-container": "#93000a",
+          "on-tertiary": "#ffffff",
+          "inverse-on-surface": "#e3f3fa",
+          "surface-variant": "#d5e5ec",
+          "surface-container-low": "#e6f6fd",
+          "inverse-surface": "#243338",
+          "error": "#ba1a1a",
+          "inverse-primary": "#74d2f8",
+          "on-primary-fixed": "#001f29",
+          "surface-container-lowest": "#ffffff",
+          "surface-container": "#e0f1f7",
+          "on-tertiary-fixed-variant": "#114d5d",
+          "on-tertiary-container": "#fafdff",
+          "tertiary-fixed-dim": "#9acee1",
+          "surface-container-highest": "#d5e5ec",
+          "surface": "#f2fbff",
+          "accent-mint": "#aafac8"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "gutter": "1rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "gutter-mobile": "0.75rem",
+          "margin": "1.5rem",
+          "margin-mobile": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.25rem"
+        },
+        "fontFamily": {
+          "label-sm": [
+            "Space Grotesk"
+          ],
+          "label-lg": [
+            "Space Grotesk"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg-mobile": [
+            "Space Grotesk"
+          ],
+          "headline-xl": [
+            "Space Grotesk"
+          ],
+          "label-md": [
+            "Space Grotesk"
+          ],
+          "headline-sm": [
+            "Space Grotesk"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-xl-mobile": [
+            "Space Grotesk"
+          ],
+          "headline-md": [
+            "Space Grotesk"
+          ],
+          "headline-lg": [
+            "Space Grotesk"
+          ]
+        },
+        "fontSize": {
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "22px",
+              "letterSpacing": "-0.006em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "17px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.011em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "24px",
+            {
+              "lineHeight": "30px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-xl": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl-mobile": [
+            "30px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col relative"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(22,138,173,0.08)] pt-safe border-b border-surface-container-high/60"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="ReWear Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrD4A12u28NsFhsQphE_0liMwU2ExFj5OoXJatouAj4yImG_IaEzQ5znu0Iy4sqIII_VbIZL71AKL1imrkche7RsEcE18OkGPzZhmaxm5LJlIfaOpmGYcUsL4ltHuwqnV9q3I0gCiCR86sR49EhFLx97GdiFXa2fZxmdZe5Wugd4bdUcR9WrzRMmJW-OgzZ_o0WyJ0dq0b_j4kco3bsX14F4IHdrlpYUMTZ613O2qxibTw"><div class="flex flex-col min-w-0"><span class="font-headline-sm text-[17px] font-bold tracking-tight text-primary leading-none">ReWear</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Paris</span></div></div><div class="flex-1 text-center px-space-xs truncate"><h1 class="font-headline-sm text-[16px] text-on-surface font-semibold truncate">Discover</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Search" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><a class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida/ALJJyrAahymKEV7QdDuSVDEOSB7V10sLjHGRcZl3fQEB5uueQMqVhrCfcopDGl_N-vfgKygKyKIAYzY3TuR5JncxVUPEILm3kBXpXHy_cAzfCpRcXmD369Y5YREhpWUmPMsFSjH1J_rDMOj0EmCUvmUeiKzRhagLlhwop3W3JC9GSukWNgM84b1Boc9sNVP9KlVCrngklUPs-74AhopKb9QP_LtMgK-arZ0qsfmUoZId_lc_POFGDA" data-stitch-original-src="48a58992aae7bd01===../../assets/9443853ef85f385fca84fdbe8844a850cd8cd2cf588fed2f7c22d6af852e2e13.jpg"></a></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-28"><div class="flex flex-col w-full">
+<!-- Interactive Sub-Bar & Search Filter Canvas -->
+<div class="px-gutter pt-space-sm pb-space-md flex flex-col gap-space-sm bg-surface-container-low/70 border-b border-surface-container-high/40">
+<div class="flex items-center gap-space-xs">
+<div class="relative flex-1 flex items-center bg-surface-container-high rounded-full h-12 px-space-md shadow-sm border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-[20px] mr-2">search</span>
+<input aria-label="Search vintage denim, bags, brands" class="bg-transparent border-0 outline-none w-full font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 min-w-0" type="text" value="Search vintage denim, bags, brands...">
+<button aria-label="Clear or voice search" class="flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+<button aria-label="Cart" class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-high text-primary hover:bg-primary-fixed transition-colors shadow-sm border border-outline-variant/30">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+</button>
+</div>
+<!-- User Quick Stat Subheader -->
+<div class="flex items-center justify-between px-space-xs text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md font-semibold text-primary">Clara</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant/80">· Paris</span>
+</div>
+<span class="font-label-md text-label-md font-medium text-primary">42 active listings · €1,450 earned</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-lg px-gutter pt-space-md pb-space-xl">
+<!-- 1. Boost Banner -->
+<section aria-label="Seller Boost Announcement" class="relative overflow-hidden rounded-xl bg-gradient-to-r from-primary via-[#0e7490] to-[#155e75] p-space-md text-on-primary shadow-md">
+<div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-accent-mint/15 blur-2xl pointer-events-none"></div>
+<div class="relative flex items-start justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-accent-mint text-[20px]">verified</span>
+<h2 class="font-headline-sm text-headline-sm font-bold tracking-tight text-surface-bright">ReWear Paris Boost</h2>
+</div>
+<p class="font-body-sm text-body-sm text-surface-bright/90 leading-snug">
+            Your lifetime wallet earnings reached €1,450. Keep your 42 active listings updated for priority placement in local searches.
+          </p>
+</div>
+<button class="flex-shrink-0 flex items-center gap-1 h-9 px-space-md rounded-full bg-accent-mint text-on-secondary-container font-label-md text-label-md font-semibold shadow hover:bg-secondary-fixed-dim transition-transform active:scale-95 self-center">
+<span class="material-symbols-outlined text-[16px]">arrow_back_ios_new</span>
+<span>View Analytics</span>
+</button>
+</div>
+</section>
+<!-- 2. Carousel: Favorite Parisian Sellers -->
+<section aria-label="Favorite Parisian Sellers" class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">storefront</span>
+<h2 class="font-headline-sm text-[16px] font-semibold text-on-surface">Favorite Parisian Sellers</h2>
+</div>
+<a class="font-label-md text-label-md font-semibold text-primary flex items-center gap-0.5 hover:underline" href="#">
+<span>View Directory</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Sellers Horizontal Scroll -->
+<div class="flex gap-space-sm overflow-x-auto no-scrollbar scroll-smooth -mx-gutter px-gutter py-1">
+<!-- Seller 1 -->
+<div class="flex-shrink-0 w-64 rounded-xl bg-surface-container-low border border-surface-container-high/60 p-space-md flex flex-col gap-space-sm shadow-sm transition-transform active:scale-98">
+<div class="flex items-center gap-space-sm">
+<img alt="Camille" class="w-12 h-12 rounded-full object-cover flex-shrink-0 ring-2 ring-primary/20" data-alt="Close up portrait photograph of Camille, an elegant 20-something chic Parisian woman with soft bangs wearing a black turtleneck and delicate gold hoops in an authentic sunlit vintage boutique setting in Le Marais, Paris. Film grain, warm aesthetic." src="https://lh3.googleusercontent.com/aida/ALJJyrDlTrcXUPaNV6oVGzbHPi6Nx1pHMjjLT0TMDJHxqP3IJ_hJuURQZOXfbkC3uWz-OknljA3lo_uk0KkVBmUQi-H8kPEw8rfX4BBm7wFY5uRWAxNCFfVAqzreULLfrKSdSlRRYZBzdtJj0cCwHDu4PG_ObwJ24x7b_qEY5xTuIDd5EEGgbhuLg2Pw92WIn7-l8samgwBxb41dlQVXe3ftZ8qsuHkGYKN2S1ls-mmB5tSi2_0KKw" data-stitch-original-src="d099cce24271ba75===../../assets/98ce13ff5026cdb339f04f7f1d703a9605be7ca664ad77e4ec84b9042f22806f.jpg">
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Camille</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Le Marais, Paris</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-primary font-medium">142 active pieces</span>
+<span class="px-2 py-0.5 rounded-full bg-accent-mint text-on-secondary-container font-label-sm text-label-sm font-semibold">Top Seller</span>
+</div>
+</div>
+<!-- Seller 2 -->
+<div class="flex-shrink-0 w-64 rounded-xl bg-surface-container-low border border-surface-container-high/60 p-space-md flex flex-col gap-space-sm shadow-sm transition-transform active:scale-98">
+<div class="flex items-center gap-space-sm">
+<img alt="Manon" class="w-12 h-12 rounded-full object-cover flex-shrink-0 ring-2 ring-primary/20" data-alt="Editorial portrait of Manon, a fashionable Parisian art director in Saint-Germain with vintage tortoiseshell glasses and beige tailored blazer, sitting at a cafe table on Boulevard Saint-Germain, soft ambient daylight, artistic lifestyle shot." src="https://lh3.googleusercontent.com/aida/ALJJyrDCLzVrcxWtYlH7wPa7fHKYDIR5xKCZXiq_rWAqBYPtKLBsfPbSWGLPtp5xhTsBckywOyu3avQC8XYSDbK8NhB9w99znJQMlAK26ghfDFQYPWvJf4usGae2dGZM8IQWl0V8SvGP1qrXobIedwV35IF_XYq2sy_RWfiD9LBSP1B6XIQzUoOX3D6c5L9XFAPhd7uw7L6Fmm90ePRtRQybYi15qClHb04iz4yJPB6ZjZMTKruTOA" data-stitch-original-src="3ae4967b60db08ef===../../assets/10a2e7f6452fbab854d6158af7a2262fbc50b659b65ebc08d465de4a16c500c7.jpg">
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Manon</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Saint-Germain, Paris</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-primary font-medium">98 active pieces</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">Verified</span>
+</div>
+</div>
+<!-- Seller 3 -->
+<div class="flex-shrink-0 w-64 rounded-xl bg-surface-container-low border border-surface-container-high/60 p-space-md flex flex-col gap-space-sm shadow-sm transition-transform active:scale-98">
+<div class="flex items-center gap-space-sm">
+<img alt="Juliette" class="w-12 h-12 rounded-full object-cover flex-shrink-0 ring-2 ring-primary/20" data-alt="Natural candid portrait of Juliette, a bohemian vintage curator in Montmartre Paris with tousled brunette hair and an upcycled silk scarf, standing in front of a classical Parisian stone doorway, warm film glow." src="https://lh3.googleusercontent.com/aida/ALJJyrDVNBI30sD2pMqzyBF6ex8Na0eU6ROG5gtLYhOAdI-_D2NMTLQcvsSKyufHaiPQlNKCx781jwCvBivuFcKgk9o5NSoBH-fdpbgNoft5euO82Bfs3QNZV7Zzdv9C7eKOGhVO64a4O8wW5F8ZQwIQ96wXHP32TB0r27wmEk11RXWq-8zUTUNgjSg-MvVNYD5evLPFTfquY4wfRQj7lqEBCEtdMHrjrJDdFIzJ1O9HupdWK7PdcA" data-stitch-original-src="73ac569e753577a1===../../assets/a4165b966cc789404647feb2d3bdf39fccf845f94bc93e60d0007111c9b2ba64.jpg">
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Juliette</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Montmartre, Paris</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-primary font-medium">65 active pieces</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold">Pro</span>
+</div>
+</div>
+</div>
+<!-- Page Indicator Dots -->
+<div class="flex justify-center items-center gap-1.5 pt-1">
+<span class="w-5 h-1.5 rounded-full bg-primary transition-all"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</section>
+<!-- 3. Filter Chips (Horizontal row of 6 M3 chips) -->
+<section aria-label="Search Filter Categories">
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar -mx-gutter px-gutter py-1">
+<button class="h-8 px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1 flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-accent-mint">check</span>
+<span>All Items</span>
+</button>
+<button class="h-8 px-space-md rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-primary flex items-center flex-shrink-0 transition-colors border border-surface-container-high/60">
+          Vintage Denim
+        </button>
+<button class="h-8 px-space-md rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-primary flex items-center flex-shrink-0 transition-colors border border-surface-container-high/60">
+          Designer Handbags
+        </button>
+<button class="h-8 px-space-md rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-primary flex items-center flex-shrink-0 transition-colors border border-surface-container-high/60">
+          Paris Sellers
+        </button>
+<button class="h-8 px-space-md rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-primary flex items-center flex-shrink-0 transition-colors border border-surface-container-high/60">
+          Under €100
+        </button>
+<button class="h-8 px-space-md rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-primary flex items-center flex-shrink-0 transition-colors border border-surface-container-high/60">
+          Just Dropped
+        </button>
+</div>
+</section>
+<!-- 4. List Toolbar -->
+<section aria-label="Closet Management Toolbar" class="flex flex-col gap-space-sm bg-surface-container-low border border-surface-container-high/50 p-space-md rounded-xl shadow-sm">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-[16px] font-bold text-on-surface">42 listings</span>
+<span class="px-2.5 py-0.5 rounded-full bg-accent-mint/40 text-on-surface font-label-sm text-label-sm font-semibold border border-accent-mint/60">
+            All Categories · Paris · Available
+          </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-lg cursor-pointer hover:text-primary transition-colors">
+<span class="font-label-sm text-label-sm font-medium">Recently Added</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="relative flex-1 flex items-center bg-surface-container-lowest rounded-lg h-9 px-3 border border-outline-variant/40">
+<span class="material-symbols-outlined text-outline text-[16px] mr-1.5">tune</span>
+<input aria-label="Filter active closet" class="bg-transparent border-0 outline-none w-full font-body-sm text-body-sm text-on-surface placeholder:text-outline" placeholder="Filter active closet" type="text">
+</div>
+<button class="h-9 px-space-md rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold hover:bg-primary-fixed hover:text-primary transition-colors">
+          Manage
+        </button>
+<button class="h-9 px-space-md rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-sm active:scale-95 transition-transform hover:bg-primary-container">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>List New Item</span>
+</button>
+</div>
+</section>
+<!-- 5. List Section 1: Trending Designer Drops -->
+<section aria-label="Trending Designer Drops" class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-[16px] font-bold text-on-surface">Trending Designer Drops</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high font-label-sm text-label-sm font-bold text-primary">18</span>
+</div>
+<a class="font-label-md text-label-md font-semibold text-primary hover:underline" href="#">See all</a>
+</div>
+<!-- Badge Callout -->
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-accent-mint/30 text-on-surface border border-accent-mint/70">
+<span class="material-symbols-outlined text-primary text-[18px]">local_shipping</span>
+<p class="font-label-sm text-label-sm font-medium">€5 flat-rate shipping on all Parisian orders</p>
+</div>
+<!-- Designer Item Cards -->
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Louis Vuitton Speedy 30 Monogram" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Editorial studio still life of authentic Louis Vuitton Speedy 30 Monogram canvas handbag in immaculate mint condition resting on an off-white sculptural pedestal, soft diffused studio light with gentle Parisian reflections." src="https://lh3.googleusercontent.com/aida/ALJJyrApIHbnt0FV-IdrB06sDACPT0aLTZuxTjJ4wVepfZgFAicw4_UUPbPT6mV5Q3xToq6hPtKX3BAA2ga39EQqaPbPrM6E13vG9hik3NTCC-aQcrmMb7ayiZBlC6EWhur4PUgemPO0dw8od-IYh1IZdje9gnkVAKuW-7g_cJSr0mEZnUHOiEK42Jl0kRkNKtXvKP-xuewEDWW0tFD_d2mQM0nWgT4jaokUgrPHBzIQzN5P14fUeg" data-stitch-original-src="0409e3bf7504dbc8===../../assets/0b19e6a8c11e7e4946879bdd27d0d06caf46481a307cf11a5859cd0b95e13113.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Louis Vuitton Speedy 30 Monogram</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Designer Handbags · Paris 6ème · Mint Condition · Canvas · Lined
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€680</span>
+<button aria-label="Favorite" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 2 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Celine Classic Box Bag in Black" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Celine Classic Box Bag in smooth black calfskin leather with polished vintage gold clasp, sitting against clean warm marble Parisian interior, luxury designer handbag aesthetic." src="https://lh3.googleusercontent.com/aida/ALJJyrC01EL_rDv_YrrnpVkFubFmRwlNBAhx_ltp8TpX-4aUQ5Im4z60_Rml0Z9CBGbez-eh50GvNCx9JNqKFczIwMIE_AZDWtUU0I5Uq6u2bO1pNXbvYHIK0XgTqCpAvoqoEJIRFAU1fBMexTPtgShgyE1u2bd1wDvpcJXFoE4ArRskJE8lyVeTZDSaVDxtlZNmSejNT96d5_GVriQPULM7VfEcRzdKeYfuZ_rBHL0bt2zvMX9Lvw" data-stitch-original-src="85395e6ff0500915===../../assets/9fe40146afbdbc7f718ac659bbe81636c406f84b3b543810c6a1fd2b74cec650.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Celine Classic Box Bag in Black</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Designer Handbags · Paris 8ème · Very Good · Calfskin · Gold Hardware
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€950</span>
+<button aria-label="Favorite" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 3 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Prada Re-Edition 2000 Nylon" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Prada Re-Edition 2000 black nylon shoulder bag with iconic enamel triangle logo, pristine condition, soft natural daylight in a contemporary Parisian apartment, minimal chic." src="https://lh3.googleusercontent.com/aida/ALJJyrAJvWnaN6zJSzYuvzggAbpDp13ziTnVNZFuGvT-NLnkGkbTHCjLuLd2L1Oxrt42bUBc3w3aAL8eVt9c4e0DOrWZSMxrve3CK8IfEndSA6jZvzUNqqmxd1CSvWit_PrNBsARYoImVrguXGZEMgt7tCO4tYY8tSCaG8tM44wUih2VQv_b51hjCxue4nD4P1g2tXIoq3yB2O84xtPR20nVUTUYXHtCiZ0bBKbCkrIH4dG0NR4MtQ" data-stitch-original-src="54755ff23198ff5e===../../assets/91c5413672c5f931d172a09c0925555dde2bd108d9870277d9d6d5f13d5f0961.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Prada Re-Edition 2000 Nylon</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Designer Handbags · Paris 3ème · Pristine · Black · Authenticated
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€420</span>
+<button aria-label="Favorite" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 4 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Dior Saddle Bag Blue Oblique" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Dior Saddle Bag in timeless blue Oblique jacquard canvas with aged gold CD hardware and leather trims, resting on a Parisian wrought iron balcony table with Haussmannian backdrop." src="https://lh3.googleusercontent.com/aida/ALJJyrA-LcL_p9UML4lj8362ZId_C6JBSxZqH51WOOzRaOZBw9HfVin4-ZYFt9v4qlFnoAe6UyWr-jyHeqyqVUhT8UgQLkdwIBPDHsyH2FqVtvQeftjqc5kfZAzOwVaufqXHJbjuZAZ_5RdjJQJY20jMt5uwO_Y_2h0rWrQEXK8FJZYxSTyJ28GInjSj4khPBndiO-9VfUOZ7NlyK5bE8EXpkDYjrkF2bW0X7CMhXtU2gisDKL95nA" data-stitch-original-src="a54e463df5e0a9f7===../../assets/2f0e609154492538277583ffed06b9fa0829afd46c300cae7fde5f89aa1f788a.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Dior Saddle Bag Blue Oblique</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Designer Handbags · Paris 7ème · Good Condition · Vintage · Dustbag
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€1,100</span>
+<button aria-label="Favorite" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 5 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Saint Laurent Loulou Small Quilted" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Saint Laurent Loulou Small Quilted Matelassé leather handbag in deep black with brushed silver YSL monogram emblem, photographed on polished light oak parquet floor in Paris." src="https://lh3.googleusercontent.com/aida/ALJJyrBk16hbagcCQCa8rLOJE6h9-dnW73WlT1ZCg3wsYaFn6XEcAAYP3HmXtrWW70fjeO88L7SuTGwfNfb5GM4Eh-roaD-xFqswIUtHqUPW0nsQWbK1v_ShhItBI7aDgPlYkl4y2-NQTJfgz8dIo18B6myn8J0FBiJOHRHrxOi39q1eWHXAAMYL20NRo6RbqrAm0TkMBQnvCzDQWKlZNf6EU03Y1xbM1SRAYCfK7QSlkvZy2KaAqw" data-stitch-original-src="562ecb4272acb94b===../../assets/027a40f29eaae39f5e3667b26105b5c9ee62b04e29d5d42132334cab31f5cf53.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Saint Laurent Loulou Small Quilted</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Designer Handbags · Paris 16ème · Like New · Matelassé Leather
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€890</span>
+<button aria-label="Favorite" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 6. List Section 2: Vintage Denim Favorites -->
+<section aria-label="Vintage Denim Favorites" class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-[16px] font-bold text-on-surface">Vintage Denim Favorites</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high font-label-sm text-label-sm font-bold text-primary">24</span>
+</div>
+<a class="font-label-md text-label-md font-semibold text-primary hover:underline" href="#">See all</a>
+</div>
+<!-- Badge Callout -->
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-high text-on-surface border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<p class="font-label-sm text-label-sm font-medium">Verified authentic by ReWear Paris team</p>
+</div>
+<!-- Denim Item Cards -->
+<div class="flex flex-col gap-space-sm">
+<!-- Denim 1 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Levi&#39;s 501 High-Waisted Medium Wash" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Authentic vintage Levi&#39;s 501 high-waisted medium wash straight cut jeans carefully folded on a rustic wooden bench in a Parisian thrift atelier, displaying raw cotton texture and iconic red tab detail." src="https://lh3.googleusercontent.com/aida/ALJJyrBC32R7E5pLLwisGr6j4QwnHF-YM-hvBe6Itvh8tITQEp7ZH_xKd8Imx0MYNW_MSlOW7iGwpOuDWiRi1bBhunW51gBkpxb3gZ40de7mi8seX714AGFHhkj964oLUlIdtKPaWP4u39uyI1iVAv_Ro_Hv17NswhBZc0dmoCXwGpg21Wd6yakDyXgPDBaa5eVD2ISJAFG7DiQHlv5qIMeTQRVtsFQVXdFU6l3HfXNzpY6Z4TzL" data-stitch-original-src="c1f74e90ea1bc611===../../assets/2470d2220a247030a58d0b39a70b97e7a484f4019279b73cb77728af55219b6c.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Levi&#39;s 501 High-Waisted Medium Wash</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Vintage Denim · Paris 11ème · Size 28 · 100% Cotton · Made in USA
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€75</span>
+<button aria-label="Bookmark" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Denim 2 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Ami Paris Straight Leg Raw Denim" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Ami Paris straight leg raw dark indigo denim jeans with selvedge edge turned up at hem, crisp minimalist Parisian modern tailoring aesthetic, soft studio shadows." src="https://lh3.googleusercontent.com/aida/ALJJyrDQRpj4KGuwYSUZxJWwR2-_BKn3nTCB4P3r5Ueug8aIgDh8rfQn-feO20t2ljTIL9rsdMo7jPbEk9NGWrourf_-QrOy6MS67v4EFTIV3ZD8tcgeGNeURcyHfvxWN5gb3BlNQTUd_U5IdqZme2caDjD0JSZHt6yChJOG_Q4HLhZOPY7Xsovu4I4a72bppxgnJCkAgERKVpHnyO_AFRw9YMGNLkZ92K_bMnLPfj2AfFwqhdM27Q" data-stitch-original-src="7e25ede56a7e1b9f===../../assets/17c9969628edbdf285e3a9a215284595c9e69b9fa5cb3b98990b45c04e840619.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Ami Paris Straight Leg Raw Denim</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Vintage Denim · Paris 18ème · Size 30 · Selvedge · Unworn
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€120</span>
+<button aria-label="Bookmark" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Denim 3 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Maison Margiela Distressed Jeans" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Maison Margiela runway bleached denim jeans featuring signature deconstructed slash cutouts and white stitch detail on waistband, avant-garde Parisian high fashion vintage flat lay." src="https://lh3.googleusercontent.com/aida/ALJJyrD0h6nD_U8MkbI96ai-QlH00pEPQdR7FpDLj1phSWqTJe4D8nK6IsBaWe_0EiBKby7Nse1dskDK4MNh2ZioPFYnU6oP0H6weU6srkk9ceiALLcm7HkwlTnCkxfmD3Arn3SHu6KIVONIM4j_ug4DWbnYuxcnqXgbXohGDd9AxChXNPjvi00kOyLWHvJ8oiCvJuaTt-LuHlI2KVmAqMtLDEJjPJHwK-3x-Fsn7YPo94ixf9xmKA" data-stitch-original-src="875984a3917655ee===../../assets/a8d2ced6830c14c849786b54cc67656f2ce436c50da7f837ea3ebaf6ccdad346.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Maison Margiela Distressed Jeans</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Vintage Denim · Paris 4ème · Size 36 · Bleach Wash · Runway
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€240</span>
+<button aria-label="Bookmark" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Denim 4 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Ksubi Chitch Vintage Blue Denim" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Ksubi Chitch vintage blue slim fit jeans with subtle knee distressing, premium washed blue denim hanging in an industrial Parisian loft wardrobe, directional lighting." src="https://lh3.googleusercontent.com/aida/ALJJyrBKYYUwpaTv-cLlvNDW80N8fKPSuyQDU9Fnl-q6AsLoLrKo8GTDws-bVtz7SN3DqWyAvFpChPpvuB5C12TyNTvy-khDRGHnDYrsecF6z0KbbfbjqaQFVDM2mEVkXg9UJlQprNN_MMkZdFTlAOhYOqNfuMjrNbfMQy5i81-GG6SNKxl0fPdi5uROuACL9COtSSJyeelkwr8K0ehTNamfuzEbtBVq1XIjpHYDw3-9oVWjBc4sfA" data-stitch-original-src="ebeb93cf17bd76c5===../../assets/73cc15e3cc904caa4120970e51ddfc12e7dd2f782021d6c36e9e0b74d035a16f.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Ksubi Chitch Vintage Blue Denim</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Vintage Denim · Paris 10ème · Size 32 · Ripped Knee · Stretch
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€95</span>
+<button aria-label="Bookmark" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Denim 5 -->
+<article class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-surface-container-high/40 shadow-sm hover:bg-surface-container transition-colors">
+<img alt="Balenciaga Wide Leg Washed Denim" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Balenciaga heavyweight oversized wide leg washed blue denim pants laid flat on a concrete designer floor in Paris 1er, distinct silhouette and detailed metal buttons." src="https://lh3.googleusercontent.com/aida/ALJJyrD0lRS1-BObVxNzZsBQbWx-0omcKKv7XlOON_crzJ-ID4G-mYqP62MGZT2BjzKJxWd4ixn6NFeJOAo2LKAm_IWXyV6Jz2mivK3o4ePPiwc45abKDkHN8jOa2hSPe8DE_aVQKvk7mkaqKj7MCtmvzOsY9eJmHnh9JLGCFVXHcsMfvgrazrUFfZvAYXXiz-rJ2PdYp-XICollC-4mjZgihdXx2fzMBqtUZhfdH3rA_hPhDE9RxA" data-stitch-original-src="6f4243159005675b===../../assets/3ec8f566e6fee30dd0a0e0446857c8135a9435cd3d559c3e2e4f03d2ff94b583.jpg">
+<div class="flex flex-col flex-1 min-w-0">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Balenciaga Wide Leg Washed Denim</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Vintage Denim · Paris 1er · Size 29 · Oversized Fit · Heavyweight
+            </p>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">€310</span>
+<button aria-label="Bookmark" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</div>
+</div>
+<script>
+  // Simple interactive micro-interactions for favorite / bookmark buttons
+  document.querySelectorAll('button[aria-label="Favorite"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+        icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+        btn.classList.toggle('text-secondary', !isFilled);
+      }
+    });
+  });
+
+  document.querySelectorAll('button[aria-label="Bookmark"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+        icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+        btn.classList.toggle('text-primary', !isFilled);
+      }
+    });
+  });
+</script></main><aside class="fixed right-6 bottom-24 z-40 pb-safe pointer-events-none"><a class="pointer-events-auto flex items-center gap-space-xs h-14 pl-5 pr-space-lg rounded-xl bg-gradient-to-r from-primary to-[#10708c] text-on-primary shadow-[0_6px_20px_rgba(22,138,173,0.38)] hover:brightness-105 active:scale-95 transition-all" data-path="list-item" href="#"><span class="material-symbols-outlined text-[24px]">add_a_photo</span><span class="font-label-lg text-label-lg font-semibold tracking-wide">Vendre</span></a></aside><nav class="fixed bottom-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-xl pb-safe border-t border-surface-container-high/80 shadow-[0_-2px_12px_rgba(22,138,173,0.06)]" data-active-classes="[&amp;_[data-pill]]:bg-primary-fixed text-on-primary-fixed-variant [&amp;_[data-pill]]:w-16 text-primary font-semibold"><div class="h-20 max-w-md mx-auto px-4 flex items-center justify-around"><a aria-current="page" class="group flex flex-col items-center justify-center flex-1 h-full transition-colors [&amp;_[data-pill]]:bg-primary-fixed text-primary [&amp;_[data-pill]]:w-16 font-semibold" data-path="discover" href="#"><div class="w-16 h-8 rounded-full flex items-center justify-center bg-primary-fixed transition-all duration-200" data-pill><span class="material-symbols-outlined text-[22px] text-primary">explore</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight text-primary">Discover</span></a><a class="group flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors hover:text-primary" data-path="browse" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-container-high" data-pill><span class="material-symbols-outlined text-[22px]">search</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Browse</span></a><a class="group flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors hover:text-primary" data-path="inbox" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-container-high" data-pill><span class="material-symbols-outlined text-[22px]">chat_bubble</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Inbox</span></a><a class="group flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors hover:text-primary" data-path="alerts" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-container-high" data-pill><span class="material-symbols-outlined text-[22px]">notifications</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Alerts</span></a><a class="group flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors hover:text-primary" data-path="profile" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-container-high" data-pill><span class="material-symbols-outlined text-[22px]">person</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Profile</span></a></div></nav></body></html>

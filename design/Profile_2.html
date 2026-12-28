@@ -1,0 +1,550 @@
+<!DOCTYPE html><html class="light" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><title>ReWear</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f2fbff;color:#0e1e23;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "outline-variant": "#bec8ce",
+          "on-error": "#ffffff",
+          "on-secondary-fixed": "#002111",
+          "secondary": "#196c45",
+          "surface-dim": "#ccdde3",
+          "surface-container-high": "#daebf2",
+          "on-primary": "#ffffff",
+          "on-surface-variant": "#3e484d",
+          "error-container": "#ffdad6",
+          "outline": "#6e797e",
+          "surface-bright": "#f2fbff",
+          "on-primary-fixed-variant": "#004d63",
+          "tertiary-fixed": "#b6ebfe",
+          "on-secondary-fixed-variant": "#005231",
+          "on-surface": "#0e1e23",
+          "tertiary-container": "#477c8d",
+          "primary-container": "#007fa0",
+          "on-background": "#0e1e23",
+          "secondary-container": "#a4f4c2",
+          "surface-tint": "#168aad",
+          "on-secondary-container": "#21724a",
+          "primary": "#168aad",
+          "on-primary-container": "#fbfdff",
+          "background": "#f2fbff",
+          "on-tertiary-fixed": "#001f28",
+          "secondary-fixed": "#AAFAC8",
+          "primary-fixed": "#bbe9ff",
+          "on-secondary": "#ffffff",
+          "tertiary": "#2d6373",
+          "primary-fixed-dim": "#74d2f8",
+          "secondary-fixed-dim": "#89d7a7",
+          "on-error-container": "#93000a",
+          "on-tertiary": "#ffffff",
+          "inverse-on-surface": "#e3f3fa",
+          "surface-variant": "#d5e5ec",
+          "surface-container-low": "#e6f6fd",
+          "inverse-surface": "#243338",
+          "error": "#ba1a1a",
+          "inverse-primary": "#74d2f8",
+          "on-primary-fixed": "#001f29",
+          "surface-container-lowest": "#ffffff",
+          "surface-container": "#e0f1f7",
+          "on-tertiary-fixed-variant": "#114d5d",
+          "on-tertiary-container": "#fafdff",
+          "tertiary-fixed-dim": "#9acee1",
+          "surface-container-highest": "#d5e5ec",
+          "surface": "#f2fbff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "gutter": "1rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "gutter-mobile": "0.75rem",
+          "margin": "1.5rem",
+          "margin-mobile": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.25rem"
+        },
+        "fontFamily": {
+          "label-sm": [
+            "Space Grotesk"
+          ],
+          "label-lg": [
+            "Space Grotesk"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-lg-mobile": [
+            "Space Grotesk"
+          ],
+          "headline-xl": [
+            "Space Grotesk"
+          ],
+          "label-md": [
+            "Space Grotesk"
+          ],
+          "headline-sm": [
+            "Space Grotesk"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-xl-mobile": [
+            "Space Grotesk"
+          ],
+          "headline-md": [
+            "Space Grotesk"
+          ],
+          "headline-lg": [
+            "Space Grotesk"
+          ]
+        },
+        "fontSize": {
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "22px",
+              "letterSpacing": "-0.006em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "17px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.011em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "24px",
+            {
+              "lineHeight": "30px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-xl": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl-mobile": [
+            "30px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script></head><body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col relative"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(22,138,173,0.08)] pt-safe border-b border-surface-container-high/60"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="ReWear Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrD4A12u28NsFhsQphE_0liMwU2ExFj5OoXJatouAj4yImG_IaEzQ5znu0Iy4sqIII_VbIZL71AKL1imrkche7RsEcE18OkGPzZhmaxm5LJlIfaOpmGYcUsL4ltHuwqnV9q3I0gCiCR86sR49EhFLx97GdiFXa2fZxmdZe5Wugd4bdUcR9WrzRMmJW-OgzZ_o0WyJ0dq0b_j4kco3bsX14F4IHdrlpYUMTZ613O2qxibTw"><div class="flex flex-col min-w-0"><span class="font-headline-sm text-[17px] font-bold tracking-tight text-[#168aad] leading-none">ReWear</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Paris</span></div></div><div class="flex-1 text-center px-space-xs truncate"><h1 class="font-headline-sm text-[17px] text-on-surface font-semibold truncate">Profile</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Search" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><a class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-[#168aad]/20" src="https://lh3.googleusercontent.com/aida/ALJJyrAahymKEV7QdDuSVDEOSB7V10sLjHGRcZl3fQEB5uueQMqVhrCfcopDGl_N-vfgKygKyKIAYzY3TuR5JncxVUPEILm3kBXpXHy_cAzfCpRcXmD369Y5YREhpWUmPMsFSjH1J_rDMOj0EmCUvmUeiKzRhagLlhwop3W3JC9GSukWNgM84b1Boc9sNVP9KlVCrngklUPs-74AhopKb9QP_LtMgK-arZ0qsfmUoZId_lc_POFGDA" data-stitch-original-src="48a58992aae7bd01===../../assets/9443853ef85f385fca84fdbe8844a850cd8cd2cf588fed2f7c22d6af852e2e13.jpg"></a></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-28"><div class="flex flex-col w-full pb-8">
+<!-- Search Profile Pill & Top Utility Bar -->
+<section class="px-gutter pt-3 pb-2">
+<div class="flex items-center justify-between gap-space-sm bg-surface-container rounded-full px-4 h-12 shadow-sm border border-outline-variant/30">
+<div class="flex items-center gap-space-sm flex-1 min-w-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-0 outline-none w-full font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant" placeholder="Search Profile" type="text">
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Cart" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant active:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section 1: Detail Header -->
+<section class="px-gutter pt-3 pb-4">
+<div class="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-4 shadow-sm border border-surface-container-high/80">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Clara&#39;s Portrait" class="w-18 h-18 rounded-full object-cover shadow-sm ring-2 ring-[#AAFAC8]" src="https://lh3.googleusercontent.com/aida/ALJJyrAahymKEV7QdDuSVDEOSB7V10sLjHGRcZl3fQEB5uueQMqVhrCfcopDGl_N-vfgKygKyKIAYzY3TuR5JncxVUPEILm3kBXpXHy_cAzfCpRcXmD369Y5YREhpWUmPMsFSjH1J_rDMOj0EmCUvmUeiKzRhagLlhwop3W3JC9GSukWNgM84b1Boc9sNVP9KlVCrngklUPs-74AhopKb9QP_LtMgK-arZ0qsfmUoZId_lc_POFGDA" style="width: 72px; height: 72px;" data-stitch-original-src="48a58992aae7bd01===../../assets/9443853ef85f385fca84fdbe8844a850cd8cd2cf588fed2f7c22d6af852e2e13.jpg">
+<span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-[#168aad] flex items-center justify-center text-white shadow">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Clara</h2>
+<span class="material-symbols-outlined text-[#168aad] text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Seller">verified</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+              Paris, France
+            </p>
+<p class="font-body-sm text-body-sm text-[#196c45] font-medium mt-0.5">Manage your listed wardrobe</p>
+</div>
+</div>
+<!-- Header Actions: QR, Share, Settings -->
+<div class="flex items-center gap-1">
+<button aria-label="QR Code" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+</button>
+<button aria-label="Share" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button aria-label="Settings" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div>
+<!-- 3 Counts Bar -->
+<div class="grid grid-cols-3 bg-surface-container rounded-xl py-3 px-2 text-center divide-x divide-outline-variant/30">
+<div class="flex flex-col items-center">
+<span class="font-headline-sm text-headline-sm font-bold text-[#168aad]">42</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Closet</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-headline-sm text-headline-sm font-bold text-[#168aad]">189</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Sales</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-0.5">
+<span class="font-headline-sm text-headline-sm font-bold text-[#168aad]">5.0</span>
+<span class="material-symbols-outlined text-[16px] text-[#168aad]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Rating</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Stat Tiles (3 horizontal KPI metric tiles) -->
+<section class="px-gutter py-2">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-[17px] font-bold text-on-surface">Store Insights</h3>
+<span class="font-label-sm text-label-sm text-[#004d63] font-semibold flex items-center gap-1.5 bg-[#AAFAC8]/60 px-2.5 py-0.5 rounded-full border border-[#AAFAC8]">
+        Live Sync
+        <span class="w-2 h-2 rounded-full bg-[#168aad] inline-block animate-pulse"></span>
+</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<!-- Tile 1: Lifetime Earnings -->
+<div class="bg-surface-container rounded-xl p-3 flex flex-col justify-between shadow-sm border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Earnings</span>
+<span class="material-symbols-outlined text-[16px] text-[#168aad]">payments</span>
+</div>
+<div class="my-1.5">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">€1,450</div>
+<div class="flex items-center gap-0.5 text-[#168aad] text-[11px] font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>
+<span>+15%</span>
+</div>
+</div>
+<div>
+<div class="w-full bg-outline-variant/30 rounded-full h-1.5 overflow-hidden mb-1">
+<div class="bg-[#168aad] h-full rounded-full" style="width: 72.5%;"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate text-[10px]">of €2k goal</p>
+</div>
+</div>
+<!-- Tile 2: Active Listings -->
+<div class="bg-surface-container rounded-xl p-3 flex flex-col justify-between shadow-sm border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Listings</span>
+<span class="material-symbols-outlined text-[16px] text-[#196c45]">checkroom</span>
+</div>
+<div class="my-1.5">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">42</div>
+<div class="flex items-center gap-0.5 text-[#196c45] text-[11px] font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span>
+<span>+4 this wk</span>
+</div>
+</div>
+<div>
+<div class="w-full bg-outline-variant/30 rounded-full h-1.5 overflow-hidden mb-1">
+<div class="bg-[#AAFAC8] border border-[#196c45]/30 h-full rounded-full" style="width: 84%;"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate text-[10px]">of 50 limit</p>
+</div>
+</div>
+<!-- Tile 3: Response Rate -->
+<div class="bg-surface-container rounded-xl p-3 flex flex-col justify-between shadow-sm border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Response</span>
+<span class="material-symbols-outlined text-[16px] text-[#168aad]">bolt</span>
+</div>
+<div class="my-1.5">
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">99%</div>
+<div class="flex items-center gap-0.5 text-on-surface-variant text-[11px] font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[12px]">horizontal_rule</span>
+<span>0% vs mo</span>
+</div>
+</div>
+<div>
+<div class="w-full bg-outline-variant/30 rounded-full h-1.5 overflow-hidden mb-1">
+<div class="bg-gradient-to-r from-[#168aad] to-[#AAFAC8] h-full rounded-full" style="width: 99%;"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate text-[10px]">within 1h</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: List Section 1: Active Wardrobe -->
+<section class="px-gutter pt-4 pb-2">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-[17px] font-bold text-on-surface">Active Wardrobe</h3>
+<span class="bg-[#AAFAC8] text-[#002111] font-label-md text-label-md px-2.5 py-0.5 rounded-full font-semibold border border-[#196c45]/20">12</span>
+</div>
+<a class="font-label-md text-label-md text-[#168aad] font-semibold flex items-center gap-0.5 hover:underline" href="#">
+<span>View history</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- Item 1: Levi 501 -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container transition-colors border border-surface-container-high/60">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-16 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Vintage high-waisted Levi 501 classic blue denim jeans displayed neatly on a minimalist warm ecru linen backdrop with natural Parisian studio daylight, premium vintage clothing texture" src="https://lh3.googleusercontent.com/aida/ALJJyrAg5lO3MYbu6jxZaukHr5JvoULd9xNaQ9cTrPvzTGgK4HilRwPgKxTCDH9Y5tGgV83QaDmwGx_JbE9SG3fgF6R3EeS-3kmycaQ5K_lIivZscVdPq0PUyIfNzSS_hJpTLrSsQbbZ3zexrz7gyqPqCOw_1p23paWNaKRW_5FpFNtayobShrcXp6K_WevwmJQyCawraafRNQsN-VZtdRPfJehYvMOH1-9ey60CGxNhWmCugVe_6Q" data-stitch-original-src="c1256f7e5702a2b3===../../assets/99b2dd9b1908a7a5beaf80b393ece866d4aa1bfe9486e902983abda07d124e49.jpg">
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Levi 501 Vintage High-Rise Denim</h4>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>Vintage Denim</span>
+<span>•</span>
+<span class="bg-surface-variant px-1.5 py-0.2 rounded text-[11px] font-medium text-on-surface">Size 28</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-outline">Listed Nov 18</span>
+<span class="flex items-center gap-0.5 font-label-sm text-label-sm text-[#168aad] font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                12
+              </span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between self-stretch flex-shrink-0">
+<span class="font-headline-sm text-[16px] font-bold text-[#168aad]">€85</span>
+<button aria-label="Item options" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Item 2: Prada Re-Edition 2000 -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container transition-colors border border-surface-container-high/60">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-16 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Authentic black Prada Re-Edition 2000 nylon mini shoulder bag with iconic enamel triangle logo on a clean muted architectural concrete surface, Parisian luxury handbag style" src="https://lh3.googleusercontent.com/aida/ALJJyrBuoPMIwa_OnvURKAeW8UvRYOw4ccjlGUAgC2nk9Mggk3mHGFS_uOTdffVeQBmQV6k5tbpDl4KMGhJiCaeNT9mbJqvlboL7AtySXScN5fu6b13Bs8Ev6ysUV2XuLNi82DI08QOB4Q5pId-FvcqA7ZglSqk_Eb7lZ_lZmoJEjJwhZCvuOpAsr8ZEAvIBBkbJ0FsUU6JCEzUzhknB7t6tHeVdPWKB2_3ZEiOpq2BhRvDZwXHISw" data-stitch-original-src="728611fee41fa395===../../assets/e39db1f9331587e0be6a78c52166685abbbef12e076b1622cddf59e0b2d54dff.jpg">
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Prada Re-Edition 2000 Nylon Pouch</h4>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>Designer Handbags</span>
+<span>•</span>
+<span class="bg-surface-variant px-1.5 py-0.2 rounded text-[11px] font-medium text-on-surface">Black</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-outline">Listed Nov 12</span>
+<span class="flex items-center gap-0.5 font-label-sm text-label-sm text-[#168aad] font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                48
+              </span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between self-stretch flex-shrink-0">
+<span class="font-headline-sm text-[16px] font-bold text-[#168aad]">€450</span>
+<button aria-label="Item options" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Item 3: Burberry Trench Coat -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container transition-colors border border-surface-container-high/60">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-16 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Classic honey beige Burberry vintage double-breasted trench coat with heritage nova check lining visible at collar, studio lighting with soft shadows on off-white background" src="https://lh3.googleusercontent.com/aida/ALJJyrAjZAFp2Rg8-wliMu7Bx-7IzCkNHksMm-MLyIS9VdaBoqemgsEGLUjoGP_5hFTjJO5UfFd4pP992_SN6zPf7MljB-99p1V_pQGsX0U1d2iNjykQBh7aScWAk0icZL05ntrQgW_UBwMP197dv5DBjUgMAnWivd05d6Wir6LOvQtcVAUaRrN_a-0WNlJXAvaVTu-vZ8n2kCQYZjvVvsHRoTRnhptADp37M7sGk1Ryc3cX9LkNhg" data-stitch-original-src="5b01222202c40e9e===../../assets/db75561187bae084695f7215d263baf5a366de11de973a6a461c6fae11e68f17.jpg">
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Burberry Trench Coat Vintage Check</h4>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span>Outerwear</span>
+<span>•</span>
+<span class="bg-surface-variant px-1.5 py-0.2 rounded text-[11px] font-medium text-on-surface">UK 10</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-outline">Listed Oct 29</span>
+<span class="flex items-center gap-0.5 font-label-sm text-label-sm text-[#168aad] font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+                31
+              </span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between self-stretch flex-shrink-0">
+<span class="font-headline-sm text-[16px] font-bold text-[#168aad]">€320</span>
+<button aria-label="Item options" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: List Section 2: Recent Activity -->
+<section class="px-gutter pt-4 pb-3">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-headline-sm text-[17px] font-bold text-on-surface">Recent Activity</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Real-time updates</span>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- Activity 1: Sold Celine Triomphe Bag -->
+<div class="bg-surface-container rounded-xl p-3.5 flex flex-col gap-2 shadow-sm border border-surface-container-high">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-8 h-8 rounded-full bg-[#168aad]/15 flex items-center justify-center text-[#168aad] flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Sold Celine Triomphe Bag</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Shipped via € flat-rate shipping</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-[#168aad] whitespace-nowrap">+€780 payout</span>
+</div>
+<div class="flex items-center justify-between pt-1 border-t-0">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#AAFAC8]/50 text-[#004d63] text-[11px] font-semibold border border-[#AAFAC8]">
+<span class="material-symbols-outlined text-[13px] text-[#196c45]">check_circle</span>
+            Drop-off confirmed
+          </span>
+<span class="font-label-sm text-label-sm text-outline">Nov 22</span>
+</div>
+</div>
+<!-- Activity 2: Price Drop on Acne Studios Scarf -->
+<div class="bg-surface-container rounded-xl p-3.5 flex flex-col gap-2 shadow-sm border border-surface-container-high">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-8 h-8 rounded-full bg-[#AAFAC8]/60 flex items-center justify-center text-[#196c45] flex-shrink-0 border border-[#AAFAC8]">
+<span class="material-symbols-outlined text-[18px]">trending_down</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">Price Drop: Acne Studios Scarf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reduced by €15</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface whitespace-nowrap">€95 active</span>
+</div>
+<div class="flex items-center justify-between pt-1 border-t-0">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-medium">
+<span class="material-symbols-outlined text-[13px]">visibility</span>
+            6 views since reduction
+          </span>
+<span class="font-label-sm text-label-sm text-outline">Nov 20</span>
+</div>
+</div>
+<!-- Activity 3: New Offer Received -->
+<div class="bg-surface-container rounded-xl p-3.5 flex flex-col gap-2.5 shadow-sm border border-surface-container-high">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-8 h-8 rounded-full bg-[#168aad]/15 flex items-center justify-center text-[#168aad] flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-sm text-[15px] font-semibold text-on-surface truncate">New Offer Received</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Miu Miu Leather Loafers</p>
+</div>
+</div>
+<span class="font-headline-sm text-[15px] font-bold text-[#168aad] whitespace-nowrap">€160 offer</span>
+</div>
+<div class="flex items-center justify-between pt-0.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-[#168aad] text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">timer</span>
+            Expiring in 12h
+          </span>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface text-[12px] font-semibold active:scale-95 transition-transform hover:bg-outline-variant/30">
+              Decline
+            </button>
+<button class="px-3.5 py-1 rounded-full bg-[#168aad] text-white text-[12px] font-semibold shadow-sm active:scale-95 transition-transform hover:bg-[#007fa0]">
+              Accept
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Payout & Wallet Link Banner with oceanic mint gradient -->
+<section class="px-gutter pt-2 pb-6">
+<div class="bg-gradient-to-r from-[#168aad]/15 via-surface-container-high to-[#AAFAC8]/40 rounded-2xl p-4 flex items-center justify-between shadow-sm border border-[#168aad]/25">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#168aad] text-white flex items-center justify-center shadow">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[15px] font-bold text-on-surface">Paris Wardrobe Payouts</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">IBAN verified • Auto-transfer active</span>
+</div>
+</div>
+<button aria-label="Wallet details" class="w-9 h-9 rounded-full bg-surface-container-lowest text-[#168aad] flex items-center justify-center shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</section>
+</div></main><aside class="fixed right-margin-md bottom-24 z-40 pb-safe pointer-events-none"><a class="pointer-events-auto flex items-center gap-space-xs h-14 pl-margin pr-space-lg rounded-full bg-[#168aad] hover:bg-[#007fa0] text-white shadow-[0_4px_16px_rgba(22,138,173,0.35)] active:scale-95 transition-all" data-path="list-item" href="#"><span class="material-symbols-outlined text-[24px]">add_a_photo</span><span class="font-label-lg text-label-lg font-bold">Vendre</span></a></aside><nav class="fixed bottom-0 left-0 right-0 z-50 bg-surface-container/95 backdrop-blur-xl pb-safe shadow-[0_-1px_8px_rgba(0,0,0,0.03)] border-t border-surface-container-high/80" data-active-classes="[&amp;_[data-pill]]:bg-[#AAFAC8] text-[#168aad] [&amp;_[data-pill]]:w-16 font-semibold"><div class="h-20 max-w-md mx-auto px-gutter-sm flex items-center justify-around"><a class="group flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors" data-path="discover" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-variant" data-pill><span class="material-symbols-outlined text-[22px]">explore</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight font-medium">Discover</span></a><a class="group flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors" data-path="browse" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-variant" data-pill><span class="material-symbols-outlined text-[22px]">search</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight font-medium">Browse</span></a><a class="group flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors" data-path="inbox" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-variant" data-pill><span class="material-symbols-outlined text-[22px]">chat_bubble</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight font-medium">Inbox</span></a><a class="group flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors" data-path="alerts" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-variant" data-pill><span class="material-symbols-outlined text-[22px]">notifications</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight font-medium">Alerts</span></a><a aria-current="page" class="group flex flex-col items-center justify-center flex-1 h-full transition-colors [&amp;_[data-pill]]:bg-[#AAFAC8] text-[#168aad] [&amp;_[data-pill]]:w-16 font-semibold" data-path="profile" href="#"><div class="w-12 h-8 rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-surface-variant" data-pill><span class="material-symbols-outlined text-[22px] text-[#168aad]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span></div><span class="font-label-sm text-label-sm mt-0.5 tracking-tight font-bold text-[#168aad]">Profile</span></a></div></nav></body></html>
