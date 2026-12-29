@@ -1,0 +1,789 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Publicly scoped profile record for a signed-in ReWear Paris member (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9._\\-]+$"
+        },
+        "neighborhood": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "avatarUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "activeListingsCount": {
+          "type": "integer"
+        },
+        "lifetimeEarnings": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "handle",
+        "neighborhood",
+        "avatarUrl",
+        "activeListingsCount",
+        "lifetimeEarnings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document strictly readable and writable by the account owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "updatedAt"
+      ]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Notification, delivery, and payout preferences for a member.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "handDeliveryEnabled": {
+          "type": "boolean"
+        },
+        "instantOfferAlerts": {
+          "type": "boolean"
+        },
+        "priceDropDigest": {
+          "type": "boolean"
+        },
+        "autoPayoutEnabled": {
+          "type": "boolean"
+        },
+        "defaultNeighborhood": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "handDeliveryEnabled",
+        "instantOfferAlerts",
+        "priceDropDigest",
+        "autoPayoutEnabled",
+        "defaultNeighborhood",
+        "updatedAt"
+      ]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "Secondhand vintage or designer listing published on ReWear Paris.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "price": {
+          "type": "number"
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "distance": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "rating": {
+          "type": "number"
+        },
+        "badge": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "shortTag": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "gallery": {
+          "type": "array",
+          "description": "Up to 8 image URLs."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "listedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "section": {
+          "type": "array",
+          "description": "Up to 6 section tags."
+        },
+        "readyToShip": {
+          "type": "boolean"
+        },
+        "handDelivery": {
+          "type": "boolean"
+        },
+        "priceDrop": {
+          "type": "boolean"
+        },
+        "isOwnedByUser": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "reserved",
+            "sold"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "brand",
+        "category",
+        "price",
+        "size",
+        "condition",
+        "color",
+        "material",
+        "location",
+        "rating",
+        "image",
+        "gallery",
+        "description",
+        "shippingFee",
+        "sellerId",
+        "sellerName",
+        "likes",
+        "listedAt",
+        "section",
+        "readyToShip",
+        "handDelivery",
+        "priceDrop",
+        "isOwnedByUser",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FavoriteRef": {
+      "title": "FavoriteRef",
+      "description": "Reference to a listing saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "listingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "listingId",
+        "createdAt"
+      ]
+    },
+    "FollowRef": {
+      "title": "FollowRef",
+      "description": "Reference to a seller followed by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "sellerId",
+        "createdAt"
+      ]
+    },
+    "CartItemRef": {
+      "title": "CartItemRef",
+      "description": "Reference to a listing currently in the user's shopping bag.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "listingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "listingId",
+        "createdAt"
+      ]
+    },
+    "AlertItem": {
+      "title": "AlertItem",
+      "description": "In-app alert entry belonging to a member.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "offer",
+            "sale",
+            "price_drop",
+            "like",
+            "delivery",
+            "verified"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "listingId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "actionLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "title",
+        "description",
+        "timestamp",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityItem": {
+      "title": "ActivityItem",
+      "description": "Seller activity and offer record for the user's profile feed.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "sold",
+            "price_drop",
+            "offer"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "amountLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "statusLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "listingId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "offerStatus": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "declined"
+          ]
+        },
+        "offerAmount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "title",
+        "subtitle",
+        "amountLabel",
+        "statusLabel",
+        "dateLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Metadata for a user's inbox thread; messages live in a subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "participantAvatar": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "participantNeighborhood": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "listingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "listingTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "listingImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1024
+        },
+        "listingPrice": {
+          "type": "number"
+        },
+        "unread": {
+          "type": "boolean"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "participantName",
+        "participantAvatar",
+        "participantNeighborhood",
+        "listingId",
+        "listingTitle",
+        "listingImage",
+        "listingPrice",
+        "unread",
+        "lastUpdated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a user's conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sender": {
+          "type": "string",
+          "enum": [
+            "me",
+            "other"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "offerAmount": {
+          "type": "number"
+        },
+        "offerStatus": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "declined"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "conversationId",
+        "sender",
+        "text",
+        "timestamp",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Publicly scoped profile record (no PII) strictly owned by userId."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateInfo"
+      },
+      "description": "Isolated PII document (email) strictly owned by userId."
+    },
+    "/users/{userId}/settings/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserSettings"
+      },
+      "description": "User preferences strictly owned by userId."
+    },
+    "/listings/{listingId}": {
+      "schema": {
+        "$ref": "#/entities/Listing"
+      },
+      "description": "Marketplace listings. Active listings are publicly readable; writes require verified ownership."
+    },
+    "/users/{userId}/favorites/{listingId}": {
+      "schema": {
+        "$ref": "#/entities/FavoriteRef"
+      },
+      "description": "User saved/favorited listing IDs."
+    },
+    "/users/{userId}/followedSellers/{sellerId}": {
+      "schema": {
+        "$ref": "#/entities/FollowRef"
+      },
+      "description": "Seller IDs followed by the user."
+    },
+    "/users/{userId}/cart/{listingId}": {
+      "schema": {
+        "$ref": "#/entities/CartItemRef"
+      },
+      "description": "Listing IDs in the user's shopping bag."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": {
+        "$ref": "#/entities/AlertItem"
+      },
+      "description": "Alerts and notifications belonging to userId."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": {
+        "$ref": "#/entities/ActivityItem"
+      },
+      "description": "Activity and offer feed belonging to userId."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "Inbox conversation metadata belonging to userId."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Individual messages stored in a subcollection under the parent conversation."
+    }
+  }
+}

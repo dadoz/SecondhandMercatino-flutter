@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'firebase_service.dart';
 import 'models.dart';
 import 'seed_data.dart';
 
@@ -21,8 +24,177 @@ class AppState extends ChangeNotifier {
   UserSettings settings = const UserSettings();
   FilterState filters = const FilterState();
 
+  final FirebaseService _firebase = FirebaseService.instance;
+  StreamSubscription<User?>? _authSub;
+  User? currentUser;
+  bool authReady = false;
+  bool isSyncing = false;
+  bool isSigningIn = false;
+  String? authError;
+
+  bool get isSignedIn => currentUser != null;
+
   AppState() {
     _load();
+    _initAuthListener();
+  }
+
+  void _initAuthListener() {
+    if (!_firebase.isInitialized) {
+      authReady = true;
+      return;
+    }
+    currentUser = _firebase.currentUser;
+    authReady = true;
+    _authSub = _firebase.authStateChanges().listen((user) {
+      currentUser = user;
+      authReady = true;
+      authError = null;
+      notifyListeners();
+      if (user != null) {
+        _syncFromCloud(user);
+      }
+    });
+    if (currentUser != null) {
+      _syncFromCloud(currentUser!);
+    }
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _syncCloudOp(Future<void> Function(User user) op) async {
+    final user = currentUser;
+    if (user == null || !_firebase.isInitialized) return;
+    try {
+      await op(user);
+    } catch (e) {
+      debugPrint('Cloud sync deferred: $e');
+    }
+  }
+
+  Future<bool> signInWithGoogle() async {
+    if (isSigningIn) return false;
+    isSigningIn = true;
+    authError = null;
+    notifyListeners();
+    try {
+      final cred = await _firebase.signInWithGoogle();
+      isSigningIn = false;
+      if (cred?.user != null) {
+        currentUser = cred!.user;
+        notifyListeners();
+        return true;
+      }
+      notifyListeners();
+      return false;
+    } catch (e) {
+      isSigningIn = false;
+      authError = e.toString();
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<void> signOut() async {
+    authError = null;
+    try {
+      await _firebase.signOut();
+    } catch (e) {
+      authError = e.toString();
+    }
+    currentUser = null;
+    notifyListeners();
+  }
+
+  Future<void> _syncFromCloud(User user) async {
+    if (isSyncing) return;
+    isSyncing = true;
+    notifyListeners();
+    try {
+      await _firebase.ensureUserProfile(
+        user,
+        activeListingsCount: activeListingsCount,
+        lifetimeEarnings: lifetimeEarnings,
+        settings: settings,
+      );
+
+      final uid = user.uid;
+      final profile = await _firebase.fetchUserProfile(uid);
+      if (profile != null && profile['lifetimeEarnings'] is num) {
+        lifetimeEarnings = (profile['lifetimeEarnings'] as num).toDouble();
+      }
+
+      final remoteSettings = await _firebase.fetchSettings(uid);
+      if (remoteSettings != null) {
+        settings = remoteSettings;
+      }
+
+      final remoteFavs = await _firebase.fetchUserFavorites(uid);
+      if (remoteFavs.isNotEmpty) {
+        favorites = remoteFavs;
+      }
+
+      final remoteFollows = await _firebase.fetchFollowedSellers(uid);
+      if (remoteFollows.isNotEmpty) {
+        followedSellers = remoteFollows;
+      }
+
+      final remoteCart = await _firebase.fetchCartIds(uid);
+      if (remoteCart.isNotEmpty) {
+        cartIds = remoteCart;
+      }
+
+      final remoteListings = await _firebase.fetchActiveListings();
+      if (remoteListings.isNotEmpty) {
+        final byId = <String, Listing>{for (final l in listings) l.id: l};
+        for (final rl in remoteListings) {
+          byId[rl.id] = rl;
+        }
+        listings = byId.values.toList();
+      }
+
+      final remoteAlerts = await _firebase.fetchAlerts(uid);
+      if (remoteAlerts.isNotEmpty) {
+        final byId = <String, AlertItem>{for (final a in alerts) a.id: a};
+        for (final ra in remoteAlerts) {
+          byId[ra.id] = ra;
+        }
+        alerts = byId.values.toList();
+      }
+
+      final remoteActivities = await _firebase.fetchActivities(uid);
+      if (remoteActivities.isNotEmpty) {
+        final byId = <String, ActivityItem>{
+          for (final a in activities) a.id: a
+        };
+        for (final ra in remoteActivities) {
+          byId[ra.id] = ra;
+        }
+        activities = byId.values.toList();
+      }
+
+      final remoteConvs = await _firebase.fetchConversations(uid);
+      if (remoteConvs.isNotEmpty) {
+        final byId = <String, Conversation>{
+          for (final c in conversations) c.id: c
+        };
+        for (final rc in remoteConvs) {
+          byId[rc.id] = rc;
+        }
+        conversations = byId.values.toList();
+      }
+
+      await _save();
+    } catch (e) {
+      debugPrint('Initial cloud sync warning: $e');
+    } finally {
+      isSyncing = false;
+      notifyListeners();
+    }
   }
 
   List<Listing> get wardrobe =>
@@ -169,6 +341,7 @@ class AppState extends ChangeNotifier {
     }
     notifyListeners();
     _save();
+    _syncCloudOp((user) => _firebase.setFavorite(user.uid, id, added));
     return added;
   }
 
@@ -181,6 +354,9 @@ class AppState extends ChangeNotifier {
     }
     notifyListeners();
     _save();
+    _syncCloudOp(
+      (user) => _firebase.setFollowedSeller(user.uid, sellerId, nowFollowing),
+    );
     return nowFollowing;
   }
 
@@ -189,6 +365,7 @@ class AppState extends ChangeNotifier {
     cartIds.add(id);
     notifyListeners();
     _save();
+    _syncCloudOp((user) => _firebase.setCartItem(user.uid, id, true));
     return true;
   }
 
@@ -196,6 +373,7 @@ class AppState extends ChangeNotifier {
     cartIds.remove(id);
     notifyListeners();
     _save();
+    _syncCloudOp((user) => _firebase.setCartItem(user.uid, id, false));
   }
 
   double checkout() {
@@ -203,21 +381,24 @@ class AppState extends ChangeNotifier {
     final total =
         items.fold<double>(0, (sum, item) => sum + item.price) + 5.0;
     final count = items.length;
+    final removedIds = List<String>.from(cartIds);
     cartIds.clear();
-    alerts.insert(
-      0,
-      AlertItem(
-        id: 'al-${DateTime.now().millisecondsSinceEpoch}',
-        type: 'delivery',
-        title: 'Order confirmed ($count ${count == 1 ? 'piece' : 'pieces'})',
-        description:
-            'Total paid €${total.toStringAsFixed(2)} including flat-rate Paris shipping.',
-        timestamp: 'Just now',
-        read: false,
-      ),
+    final alert = AlertItem(
+      id: 'al-${DateTime.now().millisecondsSinceEpoch}',
+      type: 'delivery',
+      title: 'Order confirmed ($count ${count == 1 ? 'piece' : 'pieces'})',
+      description:
+          'Total paid €${total.toStringAsFixed(2)} including flat-rate Paris shipping.',
+      timestamp: 'Just now',
+      read: false,
     );
+    alerts.insert(0, alert);
     notifyListeners();
     _save();
+    _syncCloudOp((user) async {
+      await _firebase.clearCart(user.uid, removedIds);
+      await _firebase.createAlert(user.uid, alert);
+    });
     return total;
   }
 
@@ -262,22 +443,29 @@ class AppState extends ChangeNotifier {
       handDelivery: true,
       isOwnedByUser: true,
     );
-    listings.insert(0, item);
-    alerts.insert(
-      0,
-      AlertItem(
-        id: 'al-${DateTime.now().millisecondsSinceEpoch}',
-        type: 'verified',
-        title: 'Listed: $title',
-        description: 'Published in $location for €${price.toStringAsFixed(0)}.',
-        timestamp: 'Just now',
-        read: false,
-        listingId: item.id,
-        actionLabel: 'View Listing',
-      ),
+    final newAlert = AlertItem(
+      id: 'al-${DateTime.now().millisecondsSinceEpoch}',
+      type: 'verified',
+      title: 'Listed: $title',
+      description: 'Published in $location for €${price.toStringAsFixed(0)}.',
+      timestamp: 'Just now',
+      read: false,
+      listingId: item.id,
+      actionLabel: 'View Listing',
     );
+    listings.insert(0, item);
+    alerts.insert(0, newAlert);
     notifyListeners();
     _save();
+    _syncCloudOp((user) async {
+      await _firebase.createListing(user, item);
+      await _firebase.createAlert(user.uid, newAlert);
+      await _firebase.updateUserStats(
+        user.uid,
+        activeListingsCount: activeListingsCount,
+        lifetimeEarnings: lifetimeEarnings,
+      );
+    });
   }
 
   void respondProfileOffer(String activityId, String decision) {
@@ -290,6 +478,14 @@ class AppState extends ChangeNotifier {
     }).toList();
     notifyListeners();
     _save();
+    _syncCloudOp((user) async {
+      await _firebase.respondActivityOffer(user.uid, activityId, decision);
+      await _firebase.updateUserStats(
+        user.uid,
+        activeListingsCount: activeListingsCount,
+        lifetimeEarnings: lifetimeEarnings,
+      );
+    });
   }
 
   void messageSeller(Listing listing) {
@@ -326,6 +522,12 @@ class AppState extends ChangeNotifier {
       );
       conversations.insert(0, conv);
       activeConversationId = conv.id;
+      _syncCloudOp((user) async {
+        await _firebase.upsertConversation(user.uid, conv);
+        if (conv.messages.isNotEmpty) {
+          await _firebase.addMessage(user.uid, conv.id, conv.messages.first);
+        }
+      });
     }
     selectedListingId = null;
     activeTab = RouteTab.inbox;
@@ -373,22 +575,27 @@ class AppState extends ChangeNotifier {
       conversations.insert(0, conv);
       activeConversationId = conv.id;
     }
-    alerts.insert(
-      0,
-      AlertItem(
-        id: 'al-${DateTime.now().millisecondsSinceEpoch}',
-        type: 'offer',
-        title: 'Offer sent: €${amount.toStringAsFixed(0)}',
-        description:
-            'Waiting for ${listing.sellerName} to reply on ${listing.title}.',
-        timestamp: 'Just now',
-        read: false,
-        listingId: listing.id,
-        actionLabel: 'View Listing',
-      ),
+    final alert = AlertItem(
+      id: 'al-${DateTime.now().millisecondsSinceEpoch}',
+      type: 'offer',
+      title: 'Offer sent: €${amount.toStringAsFixed(0)}',
+      description:
+          'Waiting for ${listing.sellerName} to reply on ${listing.title}.',
+      timestamp: 'Just now',
+      read: false,
+      listingId: listing.id,
+      actionLabel: 'View Listing',
     );
+    alerts.insert(0, alert);
+    final activeConvId = activeConversationId;
+    final targetConv = conversations.firstWhere((c) => c.id == activeConvId);
     notifyListeners();
     _save();
+    _syncCloudOp((user) async {
+      await _firebase.upsertConversation(user.uid, targetConv);
+      await _firebase.addMessage(user.uid, targetConv.id, msg);
+      await _firebase.createAlert(user.uid, alert);
+    });
   }
 
   void selectConversation(String? id) {
@@ -400,30 +607,44 @@ class AppState extends ChangeNotifier {
     }
     notifyListeners();
     _save();
+    if (id != null) {
+      final matches = conversations.where((c) => c.id == id).toList();
+      if (matches.isNotEmpty) {
+        _syncCloudOp(
+          (user) => _firebase.upsertConversation(user.uid, matches.first),
+        );
+      }
+    }
   }
 
   void sendMessage(String conversationId, String text) {
     final now = DateTime.now();
     final hh = now.hour.toString().padLeft(2, '0');
     final mm = now.minute.toString().padLeft(2, '0');
+    final msg = ChatMessage(
+      id: 'm-${now.millisecondsSinceEpoch}',
+      sender: 'me',
+      text: text,
+      timestamp: '$hh:$mm',
+    );
+    Conversation? updatedConv;
     conversations = conversations.map((c) {
       if (c.id != conversationId) return c;
-      return c.copyWith(
+      updatedConv = c.copyWith(
         unread: false,
         lastUpdated: 'Now',
-        messages: [
-          ...c.messages,
-          ChatMessage(
-            id: 'm-${now.millisecondsSinceEpoch}',
-            sender: 'me',
-            text: text,
-            timestamp: '$hh:$mm',
-          ),
-        ],
+        messages: [...c.messages, msg],
       );
+      return updatedConv!;
     }).toList();
     notifyListeners();
     _save();
+    if (updatedConv != null) {
+      _syncCloudOp((user) async {
+        await _firebase.upsertConversation(user.uid, updatedConv!);
+        await _firebase.addMessage(user.uid, conversationId, msg);
+      });
+    }
   }
 
   void respondMessageOffer(
@@ -445,12 +666,28 @@ class AppState extends ChangeNotifier {
     }).toList();
     notifyListeners();
     _save();
+    _syncCloudOp((user) async {
+      await _firebase.respondMessageOffer(
+        user.uid,
+        conversationId,
+        messageId,
+        decision,
+      );
+      await _firebase.updateUserStats(
+        user.uid,
+        activeListingsCount: activeListingsCount,
+        lifetimeEarnings: lifetimeEarnings,
+      );
+    });
   }
 
   void markAllAlertsRead() {
+    final unreadIds =
+        alerts.where((a) => !a.read).map((a) => a.id).toList();
     alerts = alerts.map((a) => a.copyWith(read: true)).toList();
     notifyListeners();
     _save();
+    _syncCloudOp((user) => _firebase.markAllAlertsRead(user.uid, unreadIds));
   }
 
   void markAlertRead(String id) {
@@ -459,11 +696,13 @@ class AppState extends ChangeNotifier {
         .toList();
     notifyListeners();
     _save();
+    _syncCloudOp((user) => _firebase.markAlertRead(user.uid, id));
   }
 
   void saveSettings(UserSettings next) {
     settings = next;
     notifyListeners();
     _save();
+    _syncCloudOp((user) => _firebase.saveSettings(user.uid, next));
   }
 }

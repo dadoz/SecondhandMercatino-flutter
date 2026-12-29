@@ -3,6 +3,7 @@ import 'alerts_screen.dart';
 import 'app_state.dart';
 import 'browse_screen.dart';
 import 'discover_screen.dart';
+import 'firebase_service.dart';
 import 'inbox_screen.dart';
 import 'listing_detail_screen.dart';
 import 'modals.dart';
@@ -11,8 +12,13 @@ import 'profile_screen.dart';
 import 'shared_widgets.dart';
 import 'theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await FirebaseService.instance.initialize();
+  } catch (e) {
+    debugPrint('Firebase startup warning: $e');
+  }
   runApp(const ReWearApp());
 }
 

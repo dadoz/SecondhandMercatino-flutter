@@ -64,29 +64,38 @@ class ProfileScreen extends StatelessWidget {
                             ),
                             child: ClipOval(
                               child: SafeNetImage(
-                                url: kCurrentUser.avatar,
+                                url: (s.currentUser?.photoURL ?? '').isNotEmpty
+                                    ? s.currentUser!.photoURL!
+                                    : kCurrentUser.avatar,
                                 width: 58,
                                 height: 58,
                               ),
                             ),
                           ),
                           const SizedBox(width: 12),
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
                                   children: [
-                                    Text(
-                                      'Clara',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.w800,
+                                    Flexible(
+                                      child: Text(
+                                        (s.currentUser?.displayName ?? '')
+                                                .isNotEmpty
+                                            ? s.currentUser!.displayName!
+                                            : 'Clara',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w800,
+                                        ),
                                       ),
                                     ),
-                                    SizedBox(width: 7),
-                                    MiniTag(
+                                    const SizedBox(width: 7),
+                                    const MiniTag(
                                       label: 'PRO',
                                       bg: Colors.white,
                                       fg: ReWearColors.primary,
@@ -94,8 +103,13 @@ class ProfileScreen extends StatelessWidget {
                                   ],
                                 ),
                                 Text(
-                                  'Paris 03 · Le Marais · @clara',
-                                  style: TextStyle(
+                                  s.isSignedIn
+                                      ? (s.currentUser?.email ??
+                                          'Paris 03 · Le Marais')
+                                      : 'Paris 03 · Le Marais · @clara',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
                                     color: Color(0xD9FFFFFF),
                                     fontSize: 12,
                                   ),
@@ -149,7 +163,116 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 12),
+
+                // Cloud Sync / Google Sign-In card
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: ReWearColors.surfaceLow,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: ReWearColors.outlineVariant),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: s.isSignedIn
+                              ? ReWearColors.successBg
+                              : ReWearColors.primaryFixed,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Icon(
+                          s.isSignedIn
+                              ? Icons.cloud_done_rounded
+                              : Icons.cloud_outlined,
+                          size: 19,
+                          color: s.isSignedIn
+                              ? ReWearColors.success
+                              : ReWearColors.primary,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              s.isSignedIn
+                                  ? 'Synced with Firebase'
+                                  : 'Cloud Sync',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                                color: ReWearColors.onSurface,
+                              ),
+                            ),
+                            Text(
+                              s.isSignedIn
+                                  ? (s.isSyncing
+                                      ? 'Refreshing your closet...'
+                                      : 'Closet, favorites & inbox backed up')
+                                  : 'Sign in with Google to sync across devices',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: ReWearColors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (s.isSignedIn)
+                        OutlinedButton(
+                          onPressed: () async {
+                            await s.signOut();
+                            if (context.mounted) {
+                              showToast(context, 'Signed out');
+                            }
+                          },
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: ReWearColors.primary,
+                            side: const BorderSide(
+                                color: ReWearColors.outlineVariant),
+                            shape: const StadiumBorder(),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 8),
+                          ),
+                          child: const Text(
+                            'Sign out',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        )
+                      else
+                        GradientPillButton(
+                          label: s.isSigningIn ? 'Signing in...' : 'Google',
+                          icon: Icons.login_rounded,
+                          fontSize: 12,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 13, vertical: 8),
+                          onTap: () async {
+                            final ok = await s.signInWithGoogle();
+                            if (context.mounted) {
+                              showToast(
+                                context,
+                                ok
+                                    ? 'Signed in and syncing with Firebase'
+                                    : (s.authError != null
+                                        ? 'Sign-in unavailable on this platform'
+                                        : 'Sign-in canceled'),
+                              );
+                            }
+                          },
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 18),
 
                 // Aperçu boutique
                 Row(
