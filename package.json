@@ -1,0 +1,13 @@
+{
+  "name": "rewear-paris-flutter",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Minimal runner metadata for ReWear Paris (pure flat Flutter app in lib/).",
+  "scripts": {
+    "dev": "node preview.mjs",
+    "start": "node preview.mjs",
+    "build": "node -e \"console.log('Flutter project: build with flutter build web / apk via GitHub Actions or local Flutter CLI.')\"",
+    "lint": "node --check preview.mjs"
+  }
+}

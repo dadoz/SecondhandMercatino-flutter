@@ -28,6 +28,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.state;
+    final tr = s.tr;
     final item = widget.listing;
     final gallery = item.gallery.isNotEmpty ? item.gallery : [item.image];
     final isFav = s.favorites.contains(item.id);
@@ -72,7 +73,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
-                                (item.badge ?? 'VERIFIED').toUpperCase(),
+                                tr.badgeLabel(item.badge ?? 'Verified')
+                                    .toUpperCase(),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 10,
@@ -91,8 +93,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                 showToast(
                                   context,
                                   added
-                                      ? 'Saved to favorites'
-                                      : 'Removed from favorites',
+                                      ? tr.savedToFavorites
+                                      : tr.removedFromFavorites,
                                 );
                               },
                               borderRadius: BorderRadius.circular(999),
@@ -162,8 +164,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                   letterSpacing: 0.4,
                                 ),
                               ),
-                              const MiniTag(
-                                label: '3 viewed today',
+                              MiniTag(
+                                label: tr.viewedToday,
                                 bg: ReWearColors.secondaryContainer,
                                 fg: ReWearColors.secondary,
                               ),
@@ -203,7 +205,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                               ],
                               const Spacer(),
                               MiniTag(
-                                label: 'Size ${item.size}',
+                                label: tr.sizeBadge(item.size),
                                 bg: ReWearColors.primaryFixed,
                                 fg: ReWearColors.primary,
                               ),
@@ -245,7 +247,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                             ),
                                           ),
                                           Text(
-                                            '${item.location} · Verified Studio',
+                                            tr.verifiedStudio(item.location),
                                             style: const TextStyle(
                                               fontSize: 11.5,
                                               color: ReWearColors
@@ -262,7 +264,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                                   item.sellerId);
                                               showToast(
                                                 context,
-                                                'Unfollowed ${item.sellerName}',
+                                                tr.unfollowedToast(
+                                                    item.sellerName),
                                               );
                                             },
                                             style: OutlinedButton.styleFrom(
@@ -276,13 +279,13 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                                       horizontal: 14,
                                                       vertical: 8),
                                             ),
-                                            child: const Text('Suivi',
-                                                style: TextStyle(
+                                            child: Text(tr.following,
+                                                style: const TextStyle(
                                                     fontWeight:
                                                         FontWeight.w700)),
                                           )
                                         : GradientPillButton(
-                                            label: 'Suivre',
+                                            label: tr.follow,
                                             fontSize: 12,
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 16, vertical: 8),
@@ -291,29 +294,31 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                                   item.sellerId);
                                               showToast(
                                                 context,
-                                                'Following ${item.sellerName}',
+                                                tr.followingToast(
+                                                    item.sellerName),
                                               );
                                             },
                                           ),
                                   ],
                                 ),
                                 const SizedBox(height: 12),
-                                const Row(
+                                Row(
                                   children: [
                                     Expanded(
                                       child: StatTile(
-                                          value: '42', label: 'CLOSET'),
+                                          value: '42', label: tr.closetStat),
                                     ),
-                                    SizedBox(width: 8),
+                                    const SizedBox(width: 8),
                                     Expanded(
                                       child: StatTile(
-                                          value: '€1,450', label: 'LIFETIME'),
+                                          value: '€1,450',
+                                          label: tr.lifetimeStat),
                                     ),
-                                    SizedBox(width: 8),
+                                    const SizedBox(width: 8),
                                     Expanded(
                                       child: StatTile(
                                           value: '4.9',
-                                          label: 'RATING (58)',
+                                          label: tr.ratingStat58,
                                           showStar: true),
                                     ),
                                   ],
@@ -324,9 +329,9 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                           const SizedBox(height: 20),
 
                           // 2x2 Specifications
-                          const Text(
-                            'Item Specifications',
-                            style: TextStyle(
+                          Text(
+                            tr.itemSpecifications,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                             ),
@@ -336,12 +341,13 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                             children: [
                               Expanded(
                                 child: _SpecCard(
-                                    label: 'BRAND', value: item.brand),
+                                    label: tr.brandLabel, value: item.brand),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: _SpecCard(
-                                    label: 'MATERIAL', value: item.material),
+                                    label: tr.materialLabel,
+                                    value: item.material),
                               ),
                             ],
                           ),
@@ -350,12 +356,13 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                             children: [
                               Expanded(
                                 child: _SpecCard(
-                                    label: 'CONDITION', value: item.condition),
+                                    label: tr.conditionUpperLabel,
+                                    value: tr.conditionLabel(item.condition)),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: _SpecCard(
-                                    label: 'COLOR', value: item.color),
+                                    label: tr.colorLabel, value: item.color),
                               ),
                             ],
                           ),
@@ -389,15 +396,18 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
-                                        'Relais Colis or Courrier',
-                                        style: TextStyle(
+                                      Text(
+                                        tr.shippingTitle,
+                                        style: const TextStyle(
                                           fontSize: 13.5,
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                       Text(
-                                        'From €${item.shippingFee.toStringAsFixed(2)} · Hand delivery available in ${item.location}',
+                                        tr.shippingSubtitle(
+                                          item.shippingFee.toStringAsFixed(2),
+                                          item.location,
+                                        ),
                                         style: const TextStyle(
                                           fontSize: 11.5,
                                           color: ReWearColors.onSurfaceVariant,
@@ -412,9 +422,9 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                           const SizedBox(height: 20),
 
                           // Description & Fit Notes
-                          const Text(
-                            'Seller Description & Fit Notes',
-                            style: TextStyle(
+                          Text(
+                            tr.descriptionHeading,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                             ),
@@ -429,20 +439,17 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          const _FitCheck(
-                              text: 'Authenticated by ReWear Paris specialists'),
+                          _FitCheck(text: tr.checkAuthenticated),
                           const SizedBox(height: 6),
-                          const _FitCheck(
-                              text: 'Freshly steamed & packaged in recycled kraft'),
+                          _FitCheck(text: tr.checkPackaged),
                           const SizedBox(height: 6),
-                          const _FitCheck(
-                              text: '48h buyer inspection window after delivery'),
+                          _FitCheck(text: tr.checkInspection),
 
                           if (related.isNotEmpty) ...[
                             const SizedBox(height: 24),
                             SectionHeader(
-                              title: 'More ${item.category} in Paris',
-                              actionLabel: 'See all',
+                              title: tr.moreInParis(item.category),
+                              actionLabel: tr.seeAll,
                               onAction: () =>
                                   s.openBrowse(category: item.category),
                             ),
@@ -522,28 +529,28 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                               border: Border.all(
                                   color: ReWearColors.outlineVariant),
                             ),
-                            child: const Row(
+                            child: Row(
                               children: [
-                                Icon(Icons.verified_user_rounded,
+                                const Icon(Icons.verified_user_rounded,
                                     color: ReWearColors.primary, size: 28),
-                                SizedBox(width: 12),
+                                const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'ReWear Circular Protection',
-                                        style: TextStyle(
+                                        tr.protectionTitle,
+                                        style: const TextStyle(
                                           fontSize: 13.5,
                                           fontWeight: FontWeight.w800,
                                           color: ReWearColors.primary,
                                         ),
                                       ),
-                                      SizedBox(height: 2),
+                                      const SizedBox(height: 2),
                                       Text(
-                                        'Escrow payment protection, verified authenticity checks, and full refund if item differs from description.',
-                                        style: TextStyle(
+                                        tr.protectionBody,
+                                        style: const TextStyle(
                                           fontSize: 11.5,
                                           color: ReWearColors.onSurfaceVariant,
                                         ),
@@ -611,9 +618,9 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                             shape: const StadiumBorder(),
                             minimumSize: const Size(0, 48),
                           ),
-                          child: const Text(
-                            'Make Offer',
-                            style: TextStyle(
+                          child: Text(
+                            tr.makeOffer,
+                            style: const TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
                             ),
@@ -624,8 +631,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                       Expanded(
                         flex: 2,
                         child: GradientPillButton(
-                          label:
-                              'Buy Now · ${formatEuro(item.price, decimals: true)}',
+                          label: tr.buyNowPrice(
+                              formatEuro(item.price, decimals: true)),
                           fontSize: 13.5,
                           expand: true,
                           padding: const EdgeInsets.symmetric(
@@ -633,8 +640,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                           onTap: () {
                             final added = s.addToCart(item.id);
                             if (added) {
-                              showToast(
-                                  context, 'Added ${item.title} to your bag');
+                              showToast(context, tr.addedToBag(item.title));
                             }
                             widget.onOpenCart();
                           },

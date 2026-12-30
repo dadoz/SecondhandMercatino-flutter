@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_state.dart';
+import 'app_strings.dart';
 import 'models.dart';
 import 'seed_data.dart';
 import 'shared_widgets.dart';
@@ -42,12 +43,13 @@ void openFilterSheet(BuildContext context, AppState state) {
 }
 
 void openAnalyticsSheet(BuildContext context, AppState state) {
+  final tr = state.tr;
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (_) => _SheetShell(
-      title: 'Shop Analytics',
+      title: tr.shopAnalytics,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -56,23 +58,24 @@ void openAnalyticsSheet(BuildContext context, AppState state) {
               Expanded(
                 child: StatTile(
                     value: formatEuro(state.lifetimeEarnings),
-                    label: 'LIFETIME'),
+                    label: tr.lifetimeStat),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: StatTile(
-                    value: '${state.activeListingsCount}', label: 'ACTIVE'),
+                    value: '${state.activeListingsCount}',
+                    label: tr.activeUpper),
               ),
               const SizedBox(width: 10),
-              const Expanded(
-                child: StatTile(value: '99%', label: 'RESPONSE'),
+              Expanded(
+                child: StatTile(value: '99%', label: tr.responseUpper),
               ),
             ],
           ),
           const SizedBox(height: 18),
-          const Text(
-            'Monthly Revenue (EUR)',
-            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+          Text(
+            tr.monthlyRevenue,
+            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
           SizedBox(
@@ -104,7 +107,7 @@ void openAnalyticsSheet(BuildContext context, AppState state) {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        entry['label'] as String,
+                        tr.monthLabel(entry['label'] as String),
                         style: const TextStyle(
                             fontSize: 11, color: ReWearColors.onSurfaceVariant),
                       ),
@@ -121,11 +124,12 @@ void openAnalyticsSheet(BuildContext context, AppState state) {
 }
 
 void openWalletSheet(BuildContext context, AppState state) {
+  final tr = state.tr;
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.transparent,
     builder: (ctx) => _SheetShell(
-      title: 'Paris Wardrobe Payouts',
+      title: tr.parisPayouts,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -139,9 +143,9 @@ void openWalletSheet(BuildContext context, AppState state) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'AVAILABLE FOR TRANSFER',
-                  style: TextStyle(
+                Text(
+                  tr.availableForTransfer,
+                  style: const TextStyle(
                     color: Color(0xCCFFFFFF),
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
@@ -159,7 +163,7 @@ void openWalletSheet(BuildContext context, AppState state) {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Lifetime earned: ${formatEuro(state.lifetimeEarnings)} · BNP Paribas •••• 4821',
+                  tr.lifetimeEarnedLine(formatEuro(state.lifetimeEarnings)),
                   style: const TextStyle(
                     color: Color(0xD9FFFFFF),
                     fontSize: 12,
@@ -170,15 +174,12 @@ void openWalletSheet(BuildContext context, AppState state) {
           ),
           const SizedBox(height: 16),
           GradientPillButton(
-            label: 'Transfer €780.00 via SEPA',
+            label: tr.transferSepaBtn,
             expand: true,
             padding: const EdgeInsets.symmetric(vertical: 14),
             onTap: () {
               Navigator.pop(ctx);
-              showToast(
-                context,
-                'Transfer of €780.00 initiated to BNP Paribas •••• 4821',
-              );
+              showToast(context, tr.transferToast);
             },
           ),
         ],
@@ -187,12 +188,13 @@ void openWalletSheet(BuildContext context, AppState state) {
   );
 }
 
-void openQRSheet(BuildContext context) {
+void openQRSheet(BuildContext context, AppState state) {
+  final tr = state.tr;
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.transparent,
     builder: (ctx) => _SheetShell(
-      title: 'Share Closet QR',
+      title: tr.shareClosetQr,
       child: Column(
         children: [
           Container(
@@ -217,12 +219,12 @@ void openQRSheet(BuildContext context) {
           ),
           const SizedBox(height: 14),
           GradientPillButton(
-            label: 'Copy Closet Link',
+            label: tr.copyClosetLink,
             expand: true,
             padding: const EdgeInsets.symmetric(vertical: 13),
             onTap: () {
               Navigator.pop(ctx);
-              showToast(context, 'Share link copied to clipboard');
+              showToast(context, tr.shareLinkCopied);
             },
           ),
         ],
@@ -325,15 +327,16 @@ class _SellSheetState extends State<_SellSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final tr = widget.state.tr;
     return _SheetShell(
-      title: 'List a New Piece (Vendre)',
+      title: tr.listNewPieceTitle,
       child: Column(
         children: [
           TextField(
             controller: _titleCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Title',
-              hintText: 'e.g. Vintage Levi’s 501 Jeans',
+            decoration: InputDecoration(
+              labelText: tr.titleLabel,
+              hintText: tr.titleHint,
             ),
           ),
           const SizedBox(height: 10),
@@ -342,7 +345,7 @@ class _SellSheetState extends State<_SellSheet> {
               Expanded(
                 child: TextField(
                   controller: _brandCtrl,
-                  decoration: const InputDecoration(labelText: 'Brand'),
+                  decoration: InputDecoration(labelText: tr.brandFieldLabel),
                 ),
               ),
               const SizedBox(width: 10),
@@ -350,7 +353,7 @@ class _SellSheetState extends State<_SellSheet> {
                 child: TextField(
                   controller: _priceCtrl,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Price (€)'),
+                  decoration: InputDecoration(labelText: tr.priceFieldLabel),
                 ),
               ),
             ],
@@ -361,10 +364,13 @@ class _SellSheetState extends State<_SellSheet> {
               Expanded(
                 child: DropdownButtonFormField<String>(
                   value: _category,
-                  decoration: const InputDecoration(labelText: 'Category'),
+                  decoration: InputDecoration(labelText: tr.categoryFieldLabel),
                   items: kCategories
                       .where((c) => c != 'All')
-                      .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                      .map((c) => DropdownMenuItem(
+                            value: c,
+                            child: Text(tr.categoryLabel(c)),
+                          ))
                       .toList(),
                   onChanged: (v) =>
                       setState(() => _category = v ?? _category),
@@ -374,7 +380,7 @@ class _SellSheetState extends State<_SellSheet> {
               Expanded(
                 child: TextField(
                   controller: _sizeCtrl,
-                  decoration: const InputDecoration(labelText: 'Size'),
+                  decoration: InputDecoration(labelText: tr.sizeFieldLabel),
                 ),
               ),
             ],
@@ -382,10 +388,13 @@ class _SellSheetState extends State<_SellSheet> {
           const SizedBox(height: 10),
           DropdownButtonFormField<String>(
             value: _location,
-            decoration: const InputDecoration(labelText: 'Paris Neighborhood'),
+            decoration: InputDecoration(labelText: tr.neighborhoodFieldLabel),
             items: kParisNeighborhoods
                 .where((n) => n != 'All Paris')
-                .map((n) => DropdownMenuItem(value: n, child: Text(n)))
+                .map((n) => DropdownMenuItem(
+                      value: n,
+                      child: Text(tr.neighborhoodLabel(n)),
+                    ))
                 .toList(),
             onChanged: (v) => setState(() => _location = v ?? _location),
           ),
@@ -393,17 +402,17 @@ class _SellSheetState extends State<_SellSheet> {
           TextField(
             controller: _descCtrl,
             maxLines: 2,
-            decoration: const InputDecoration(labelText: 'Description'),
+            decoration: InputDecoration(labelText: tr.descriptionFieldLabel),
           ),
           const SizedBox(height: 16),
           GradientPillButton(
-            label: 'Publish to ReWear Paris',
+            label: tr.publishBtn,
             expand: true,
             padding: const EdgeInsets.symmetric(vertical: 14),
             onTap: () {
               final title = _titleCtrl.text.trim();
               if (title.isEmpty) {
-                showToast(context, 'Please enter a listing title');
+                showToast(context, tr.enterTitleToast);
                 return;
               }
               final price = double.tryParse(_priceCtrl.text.trim()) ?? 85;
@@ -420,12 +429,12 @@ class _SellSheetState extends State<_SellSheet> {
                 condition: _condition,
                 location: _location,
                 description: _descCtrl.text.trim().isEmpty
-                    ? 'Authenticated Parisian piece ready for shipping or hand delivery.'
+                    ? tr.defaultListingDesc
                     : _descCtrl.text.trim(),
                 image: kSeedListings.first.image,
               );
               Navigator.pop(context);
-              showToast(context, '$title published to ReWear Paris');
+              showToast(context, tr.publishedToast(title));
             },
           ),
         ],
@@ -464,8 +473,9 @@ class _OfferSheetState extends State<_OfferSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final tr = widget.state.tr;
     return _SheetShell(
-      title: 'Make an Offer',
+      title: tr.makeAnOffer,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -474,7 +484,7 @@ class _OfferSheetState extends State<_OfferSheet> {
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
           ),
           Text(
-            'Listed at ${formatEuro(widget.listing.price)}',
+            tr.listedAt(formatEuro(widget.listing.price)),
             style: const TextStyle(
                 fontSize: 12, color: ReWearColors.onSurfaceVariant),
           ),
@@ -482,19 +492,19 @@ class _OfferSheetState extends State<_OfferSheet> {
           TextField(
             controller: _amountCtrl,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(labelText: 'Your offer (€)'),
+            decoration: InputDecoration(labelText: tr.yourOfferLabel),
           ),
           const SizedBox(height: 10),
           TextField(
             controller: _noteCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Message (optional)',
-              hintText: 'Available for Le Marais pickup...',
+            decoration: InputDecoration(
+              labelText: tr.messageOptional,
+              hintText: tr.pickupHint,
             ),
           ),
           const SizedBox(height: 16),
           GradientPillButton(
-            label: 'Send Offer',
+            label: tr.sendOfferBtn,
             expand: true,
             padding: const EdgeInsets.symmetric(vertical: 14),
             onTap: () {
@@ -503,8 +513,10 @@ class _OfferSheetState extends State<_OfferSheet> {
               widget.state
                   .submitOffer(widget.listing, amt, _noteCtrl.text.trim());
               Navigator.pop(context);
-              showToast(context,
-                  'Offer of ${formatEuro(amt)} sent to ${widget.listing.sellerName}');
+              showToast(
+                context,
+                tr.offerSentToast(formatEuro(amt), widget.listing.sellerName),
+              );
             },
           ),
         ],
@@ -522,20 +534,22 @@ class _CartSheet extends StatelessWidget {
     return AnimatedBuilder(
       animation: state,
       builder: (ctx, _) {
+        final tr = state.tr;
         final items = state.cartItems;
         final subtotal =
             items.fold<double>(0, (sum, i) => sum + i.price);
         final total = items.isEmpty ? 0.0 : subtotal + 5.0;
 
         return _SheetShell(
-          title: 'Shopping Bag (${items.length})',
+          title: tr.shoppingBagCount(items.length),
           child: items.isEmpty
-              ? const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 28),
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 28),
                   child: Center(
                     child: Text(
-                      'Your Paris shopping bag is empty.',
-                      style: TextStyle(color: ReWearColors.onSurfaceVariant),
+                      tr.emptyBag,
+                      style:
+                          const TextStyle(color: ReWearColors.onSurfaceVariant),
                     ),
                   ),
                 )
@@ -588,8 +602,9 @@ class _CartSheet extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Total (incl. €5 shipping)',
-                            style: TextStyle(fontWeight: FontWeight.w700)),
+                        Text(tr.totalWithShipping,
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w700)),
                         Text(
                           formatEuro(total, decimals: true),
                           style: const TextStyle(
@@ -599,7 +614,7 @@ class _CartSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     GradientPillButton(
-                      label: 'Checkout · ${formatEuro(total, decimals: true)}',
+                      label: tr.checkoutBtn(formatEuro(total, decimals: true)),
                       expand: true,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       onTap: () {
@@ -607,7 +622,8 @@ class _CartSheet extends StatelessWidget {
                         Navigator.pop(ctx);
                         showToast(
                           context,
-                          'Order confirmed for ${formatEuro(paid, decimals: true)}',
+                          tr.orderConfirmedToast(
+                              formatEuro(paid, decimals: true)),
                         );
                       },
                     ),
@@ -642,32 +658,39 @@ class _FilterSheetState extends State<_FilterSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final tr = widget.state.tr;
     return _SheetShell(
-      title: 'Filter Paris Listings',
+      title: tr.filterListingsTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           DropdownButtonFormField<String>(
             value: _category,
-            decoration: const InputDecoration(labelText: 'Category'),
+            decoration: InputDecoration(labelText: tr.categoryFieldLabel),
             items: kCategories
-                .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                .map((c) => DropdownMenuItem(
+                      value: c,
+                      child: Text(tr.categoryLabel(c)),
+                    ))
                 .toList(),
             onChanged: (v) => setState(() => _category = v ?? _category),
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             value: _neighborhood,
-            decoration: const InputDecoration(labelText: 'Neighborhood'),
+            decoration: InputDecoration(labelText: tr.neighborhoodSimple),
             items: kParisNeighborhoods
-                .map((n) => DropdownMenuItem(value: n, child: Text(n)))
+                .map((n) => DropdownMenuItem(
+                      value: n,
+                      child: Text(tr.neighborhoodLabel(n)),
+                    ))
                 .toList(),
             onChanged: (v) =>
                 setState(() => _neighborhood = v ?? _neighborhood),
           ),
           const SizedBox(height: 14),
           Text(
-            'Max price: ${formatEuro(_maxPrice)}',
+            tr.maxPriceLabel(formatEuro(_maxPrice)),
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
           ),
           Slider(
@@ -680,7 +703,7 @@ class _FilterSheetState extends State<_FilterSheet> {
           ),
           const SizedBox(height: 10),
           GradientPillButton(
-            label: 'Apply Filters',
+            label: tr.applyFiltersBtn,
             expand: true,
             padding: const EdgeInsets.symmetric(vertical: 14),
             onTap: () {
@@ -692,7 +715,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                 ),
               );
               Navigator.pop(context);
-              showToast(context, 'Filters applied');
+              showToast(context, tr.filtersAppliedToast);
             },
           ),
         ],
@@ -711,22 +734,65 @@ class _SettingsSheet extends StatefulWidget {
 
 class _SettingsSheetState extends State<_SettingsSheet> {
   late UserSettings _local;
+  late AppLanguage _language;
 
   @override
   void initState() {
     super.initState();
     _local = widget.state.settings;
+    _language = widget.state.language;
   }
 
   @override
   Widget build(BuildContext context) {
+    final tr = AppStrings(_language);
     return _SheetShell(
-      title: 'Closet Preferences',
+      title: tr.closetPreferences,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tr.languageLabel,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<AppLanguage>(
+                    segments: const [
+                      ButtonSegment(
+                        value: AppLanguage.en,
+                        label: Text('English'),
+                      ),
+                      ButtonSegment(
+                        value: AppLanguage.it,
+                        label: Text('Italiano'),
+                      ),
+                    ],
+                    selected: {_language},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (selection) {
+                      if (selection.isNotEmpty) {
+                        setState(() => _language = selection.first);
+                      }
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 18),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Paris Hand Delivery'),
+            title: Text(tr.prefHandDelivery),
             value: _local.handDeliveryEnabled,
             activeColor: ReWearColors.primary,
             onChanged: (v) =>
@@ -734,7 +800,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Instant Offer Alerts'),
+            title: Text(tr.prefOfferAlerts),
             value: _local.instantOfferAlerts,
             activeColor: ReWearColors.primary,
             onChanged: (v) =>
@@ -742,7 +808,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Price Drop Digest'),
+            title: Text(tr.prefPriceDrop),
             value: _local.priceDropDigest,
             activeColor: ReWearColors.primary,
             onChanged: (v) =>
@@ -750,7 +816,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Auto SEPA Payouts'),
+            title: Text(tr.prefAutoPayouts),
             value: _local.autoPayoutEnabled,
             activeColor: ReWearColors.primary,
             onChanged: (v) =>
@@ -758,14 +824,26 @@ class _SettingsSheetState extends State<_SettingsSheet> {
           ),
           const SizedBox(height: 12),
           GradientPillButton(
-            label: 'Save Preferences',
+            label: tr.savePreferencesBtn,
             expand: true,
             padding: const EdgeInsets.symmetric(vertical: 14),
             onTap: () {
+              widget.state.setLanguage(_language);
               widget.state.saveSettings(_local);
               Navigator.pop(context);
-              showToast(context, 'Closet preferences saved');
+              showToast(context, AppStrings(_language).prefsSavedToast);
             },
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: Text(
+              '${tr.appVersionLabel} $kAppVersion · $kBuildTimestamp',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 11,
+                color: ReWearColors.outline,
+              ),
+            ),
           ),
         ],
       ),

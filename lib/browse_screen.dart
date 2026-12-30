@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_state.dart';
+import 'app_strings.dart';
 import 'models.dart';
 import 'shared_widgets.dart';
 import 'theme.dart';
@@ -36,6 +37,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.state;
+    final tr = s.tr;
     final query = _searchCtrl.text.trim().toLowerCase();
 
     var items = s.listings.where((l) {
@@ -134,7 +136,10 @@ class _BrowseScreenState extends State<BrowseScreen> {
                                   ],
                                 ),
                                 Text(
-                                  '${s.activeListingsCount} active listings · ${formatEuro(s.lifetimeEarnings)} earned',
+                                  tr.hubSubtitle(
+                                    s.activeListingsCount,
+                                    formatEuro(s.lifetimeEarnings),
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -159,15 +164,15 @@ class _BrowseScreenState extends State<BrowseScreen> {
                                 border: Border.all(
                                     color: ReWearColors.outlineVariant),
                               ),
-                              child: const Row(
+                              child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.bolt_rounded,
+                                  const Icon(Icons.bolt_rounded,
                                       size: 13, color: ReWearColors.secondary),
-                                  SizedBox(width: 3),
+                                  const SizedBox(width: 3),
                                   Text(
-                                    'PAYOUT READY',
-                                    style: TextStyle(
+                                    tr.payoutReady,
+                                    style: const TextStyle(
                                       fontSize: 9.5,
                                       fontWeight: FontWeight.w800,
                                       color: ReWearColors.onSurface,
@@ -202,10 +207,9 @@ class _BrowseScreenState extends State<BrowseScreen> {
                                     child: TextField(
                                       controller: _searchCtrl,
                                       onChanged: (_) => setState(() {}),
-                                      decoration: const InputDecoration(
-                                        hintText:
-                                            'Search designers, denim, or handbags',
-                                        hintStyle: TextStyle(
+                                      decoration: InputDecoration(
+                                        hintText: tr.browseSearchHint,
+                                        hintStyle: const TextStyle(
                                           fontSize: 12.5,
                                           color: ReWearColors.onSurfaceVariant,
                                         ),
@@ -270,7 +274,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
                     scrollDirection: Axis.horizontal,
                     children: [
                       _BrowseChip(
-                        label: 'All Listings',
+                        label: tr.categoryLabel('All Listings'),
                         icon: Icons.verified_rounded,
                         selected: s.filters.category == 'All',
                         onTap: () =>
@@ -278,7 +282,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
                       ),
                       const SizedBox(width: 8),
                       _BrowseChip(
-                        label: 'Vintage Denim',
+                        label: tr.categoryLabel('Vintage Denim'),
                         dotColor: const Color(0xFF38BDF8),
                         selected: s.filters.category == 'Vintage Denim',
                         onTap: () => s.updateFilters(
@@ -286,21 +290,21 @@ class _BrowseScreenState extends State<BrowseScreen> {
                       ),
                       const SizedBox(width: 8),
                       _BrowseChip(
-                        label: 'Designer Handbags',
+                        label: tr.categoryLabel('Designer Handbags'),
                         selected: s.filters.category == 'Designer Handbags',
                         onTap: () => s.updateFilters(
                             s.filters.copyWith(category: 'Designer Handbags')),
                       ),
                       const SizedBox(width: 8),
                       _BrowseChip(
-                        label: 'Footwear',
+                        label: tr.categoryLabel('Footwear'),
                         selected: s.filters.category == 'Footwear',
                         onTap: () => s.updateFilters(
                             s.filters.copyWith(category: 'Footwear')),
                       ),
                       const SizedBox(width: 8),
                       _BrowseChip(
-                        label: 'Outerwear',
+                        label: tr.categoryLabel('Outerwear'),
                         selected: s.filters.category == 'Outerwear',
                         onTap: () => s.updateFilters(
                             s.filters.copyWith(category: 'Outerwear')),
@@ -316,17 +320,17 @@ class _BrowseScreenState extends State<BrowseScreen> {
                     RichText(
                       text: TextSpan(
                         children: [
-                          const TextSpan(
-                            text: '1,420 listings ',
-                            style: TextStyle(
+                          TextSpan(
+                            text: tr.totalListingsPrefix,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                               color: ReWearColors.onSurface,
                             ),
                           ),
                           TextSpan(
-                            text: 'in Paris',
-                            style: TextStyle(
+                            text: tr.inParisSuffix,
+                            style: const TextStyle(
                               fontSize: 12.5,
                               color: ReWearColors.onSurfaceVariant,
                             ),
@@ -352,16 +356,19 @@ class _BrowseScreenState extends State<BrowseScreen> {
                             fontWeight: FontWeight.w600,
                             color: ReWearColors.onSurface,
                           ),
-                          items: const [
+                          items: [
                             DropdownMenuItem(
-                                value: 'Relevance', child: Text('Relevance')),
+                                value: 'Relevance',
+                                child: Text(tr.sortLabel('Relevance'))),
                             DropdownMenuItem(
-                                value: 'Price: Low', child: Text('Price: Low')),
+                                value: 'Price: Low',
+                                child: Text(tr.sortLabel('Price: Low'))),
                             DropdownMenuItem(
                                 value: 'Price: High',
-                                child: Text('Price: High')),
+                                child: Text(tr.sortLabel('Price: High'))),
                             DropdownMenuItem(
-                                value: 'Top Rated', child: Text('Top Rated')),
+                                value: 'Top Rated',
+                                child: Text(tr.sortLabel('Top Rated'))),
                           ],
                           onChanged: (v) {
                             if (v != null) setState(() => _sortBy = v);
@@ -381,13 +388,13 @@ class _BrowseScreenState extends State<BrowseScreen> {
                     children: [
                       _FilterCapsule(
                         icon: Icons.filter_list_rounded,
-                        label: 'Category · Size · Condition · Price',
+                        label: tr.filterCapsuleMain,
                         onTap: widget.onOpenFilter,
                       ),
                       const SizedBox(width: 8),
                       _FilterCapsule(
                         icon: Icons.checkroom_outlined,
-                        label: 'Filter closet...',
+                        label: tr.filterCloset,
                         onTap: widget.onOpenFilter,
                       ),
                       const SizedBox(width: 8),
@@ -400,14 +407,14 @@ class _BrowseScreenState extends State<BrowseScreen> {
                             color: ReWearColors.primary,
                             borderRadius: BorderRadius.circular(999),
                           ),
-                          child: const Row(
+                          child: Row(
                             children: [
-                              Icon(Icons.add_rounded,
+                              const Icon(Icons.add_rounded,
                                   size: 14, color: Colors.white),
-                              SizedBox(width: 4),
+                              const SizedBox(width: 4),
                               Text(
-                                'List',
-                                style: TextStyle(
+                                tr.listShort,
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w700,
@@ -437,6 +444,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
                     final item = items[idx];
                     return _BrowseCard(
                       listing: item,
+                      tr: tr,
                       isFavorite: s.favorites.contains(item.id),
                       onTap: () => s.openListing(item),
                       onToggleFavorite: () {
@@ -444,14 +452,14 @@ class _BrowseScreenState extends State<BrowseScreen> {
                         showToast(
                           context,
                           added
-                              ? 'Saved to favorites'
-                              : 'Removed from favorites',
+                              ? tr.savedToFavorites
+                              : tr.removedFromFavorites,
                         );
                       },
                       onBuy: () {
                         final added = s.addToCart(item.id);
                         if (added) {
-                          showToast(context, 'Added ${item.title} to your bag');
+                          showToast(context, tr.addedToBag(item.title));
                         }
                         widget.onOpenCart();
                       },
@@ -468,15 +476,15 @@ class _BrowseScreenState extends State<BrowseScreen> {
                       color: ReWearColors.primaryFixed,
                       borderRadius: BorderRadius.circular(999),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.auto_awesome_rounded,
+                        const Icon(Icons.auto_awesome_rounded,
                             size: 14, color: ReWearColors.secondary),
-                        SizedBox(width: 6),
+                        const SizedBox(width: 6),
                         Text(
-                          'Curating fresh Paris wardrobe drops...',
-                          style: TextStyle(
+                          tr.curatingFreshDrops,
+                          style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: ReWearColors.primary,
@@ -627,6 +635,7 @@ class _FilterCapsule extends StatelessWidget {
 
 class _BrowseCard extends StatelessWidget {
   final Listing listing;
+  final AppStrings tr;
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onToggleFavorite;
@@ -634,6 +643,7 @@ class _BrowseCard extends StatelessWidget {
 
   const _BrowseCard({
     required this.listing,
+    required this.tr,
     required this.isFavorite,
     required this.onTap,
     required this.onToggleFavorite,
@@ -682,7 +692,7 @@ class _BrowseCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
-                          badge,
+                          tr.badgeLabel(badge),
                           style: TextStyle(
                             fontSize: 9.5,
                             fontWeight: FontWeight.w800,
@@ -791,14 +801,16 @@ class _BrowseCard extends StatelessWidget {
                   Row(
                     children: [
                       MiniTag(
-                        label: listing.shortTag ?? listing.category,
+                        label: tr.shortTagLabel(
+                          listing.shortTag ?? listing.category,
+                        ),
                         bg: ReWearColors.primaryFixed,
                         fg: ReWearColors.primary,
                       ),
                       const SizedBox(width: 4),
                       Flexible(
                         child: MiniTag(
-                          label: listing.condition,
+                          label: tr.conditionLabel(listing.condition),
                           bg: ReWearColors.tertiaryFixed,
                           fg: ReWearColors.tertiary,
                         ),
@@ -817,7 +829,7 @@ class _BrowseCard extends StatelessWidget {
                         ),
                       ),
                       GradientPillButton(
-                        label: 'Buy',
+                        label: tr.buyShort,
                         trailingIcon: Icons.arrow_forward_rounded,
                         fontSize: 11,
                         padding: const EdgeInsets.symmetric(

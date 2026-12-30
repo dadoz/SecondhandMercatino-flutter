@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_state.dart';
+import 'app_strings.dart';
 import 'models.dart';
 import 'seed_data.dart';
 import 'shared_widgets.dart';
@@ -35,6 +36,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.state;
+    final tr = s.tr;
     final query = _searchCtrl.text.trim().toLowerCase();
 
     List<Listing> filterBySearch(List<Listing> items) {
@@ -90,7 +92,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                         ),
                         const SizedBox(width: 7),
                         Text(
-                          '${s.activeListingsCount} active listings',
+                          tr.activeListingsCount(s.activeListingsCount),
                           style: const TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -100,7 +102,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       ],
                     ),
                     Text(
-                      '${formatEuro(s.lifetimeEarnings)} earned',
+                      tr.earnedAmount(formatEuro(s.lifetimeEarnings)),
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
@@ -129,10 +131,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                         child: TextField(
                           controller: _searchCtrl,
                           onChanged: (_) => setState(() {}),
-                          decoration: const InputDecoration(
-                            hintText:
-                                'Search vintage denim, bags, archival brands...',
-                            hintStyle: TextStyle(
+                          decoration: InputDecoration(
+                            hintText: tr.discoverSearchHint,
+                            hintStyle: const TextStyle(
                               fontSize: 13.5,
                               color: ReWearColors.onSurfaceVariant,
                             ),
@@ -184,15 +185,15 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                               color: const Color(0x2EFFFFFF),
                               borderRadius: BorderRadius.circular(999),
                             ),
-                            child: const Row(
+                            child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.auto_awesome_rounded,
+                                const Icon(Icons.auto_awesome_rounded,
                                     color: Colors.white, size: 13),
-                                SizedBox(width: 5),
+                                const SizedBox(width: 5),
                                 Text(
-                                  'REWEAR PARIS BOOST',
-                                  style: TextStyle(
+                                  tr.boostBadge,
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 10,
                                     fontWeight: FontWeight.w800,
@@ -202,9 +203,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                               ],
                             ),
                           ),
-                          const Text(
-                            'Priority #1',
-                            style: TextStyle(
+                          Text(
+                            tr.priorityOne,
+                            style: const TextStyle(
                               color: Color(0xFFE0F2FE),
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -214,7 +215,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       ),
                       const SizedBox(height: 14),
                       Text(
-                        'Your wallet reached ${formatEuro(s.lifetimeEarnings)}',
+                        tr.walletReached(formatEuro(s.lifetimeEarnings)),
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 22,
@@ -224,7 +225,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Keep your ${s.activeListingsCount} active listings updated for priority placement in local searches across Paris.',
+                        tr.boostDescription(s.activeListingsCount),
                         style: const TextStyle(
                           color: Color(0xD9FFFFFF),
                           fontSize: 13,
@@ -246,9 +247,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                                   horizontal: 18, vertical: 11),
                               elevation: 0,
                             ),
-                            icon: const Text(
-                              'View Analytics',
-                              style: TextStyle(
+                            icon: Text(
+                              tr.viewAnalytics,
+                              style: const TextStyle(
                                   fontWeight: FontWeight.w700, fontSize: 13),
                             ),
                             label: const Icon(Icons.arrow_forward_rounded,
@@ -257,7 +258,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                           OutlinedButton(
                             onPressed: () => showToast(
                               context,
-                              'Your Paris closet boost is active!',
+                              tr.boostActiveToast,
                             ),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.white,
@@ -267,9 +268,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 18, vertical: 11),
                             ),
-                            child: const Text(
-                              'Boost Now',
-                              style: TextStyle(
+                            child: Text(
+                              tr.boostNow,
+                              style: const TextStyle(
                                   fontWeight: FontWeight.w700, fontSize: 13),
                             ),
                           ),
@@ -282,10 +283,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
                 // Favorite Parisian Sellers
                 SectionHeader(
-                  title: 'Favorite Parisian Sellers',
-                  subtitle:
-                      'Curated tastemakers from Saint-Germain to Montmartre',
-                  actionLabel: 'View Directory',
+                  title: tr.favoriteSellersTitle,
+                  subtitle: tr.favoriteSellersSubtitle,
+                  actionLabel: tr.viewDirectory,
                   onAction: () => s.openBrowse(),
                 ),
                 const SizedBox(height: 12),
@@ -347,7 +347,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                                       ],
                                     ),
                                     Text(
-                                      '${seller.neighborhood} · ${seller.activePieces} pieces',
+                                      tr.sellerPieces(
+                                        seller.neighborhood,
+                                        seller.activePieces,
+                                      ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
@@ -390,7 +393,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     scrollDirection: Axis.horizontal,
                     children: [
                       _CategoryChip(
-                        label: 'All Items',
+                        label: tr.categoryLabel('All Items'),
                         icon: Icons.stars_rounded,
                         selected: _selectedChip == 'All Items',
                         onTap: () =>
@@ -398,21 +401,21 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       ),
                       const SizedBox(width: 8),
                       _CategoryChip(
-                        label: 'Vintage Denim',
+                        label: tr.categoryLabel('Vintage Denim'),
                         selected: _selectedChip == 'Vintage Denim',
                         onTap: () =>
                             setState(() => _selectedChip = 'Vintage Denim'),
                       ),
                       const SizedBox(width: 8),
                       _CategoryChip(
-                        label: 'Designer Handbags',
+                        label: tr.categoryLabel('Designer Handbags'),
                         selected: _selectedChip == 'Designer Handbags',
                         onTap: () => setState(
                             () => _selectedChip = 'Designer Handbags'),
                       ),
                       const SizedBox(width: 8),
                       _CategoryChip(
-                        label: 'Footwear',
+                        label: tr.categoryLabel('Footwear'),
                         selected: _selectedChip == 'Footwear',
                         onTap: () =>
                             s.openBrowse(category: 'Footwear'),
@@ -438,7 +441,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                           Row(
                             children: [
                               Text(
-                                '${s.activeListingsCount} listings',
+                                tr.listingsCountLabel(s.activeListingsCount),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w800,
                                   fontSize: 14,
@@ -454,9 +457,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              const Text(
-                                'Recently Added',
-                                style: TextStyle(
+                              Text(
+                                tr.recentlyAdded,
+                                style: const TextStyle(
                                   fontSize: 12.5,
                                   color: ReWearColors.onSurfaceVariant,
                                 ),
@@ -465,9 +468,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                           ),
                           GestureDetector(
                             onTap: () => s.selectTab(RouteTab.profile),
-                            child: const Text(
-                              'Manage',
-                              style: TextStyle(
+                            child: Text(
+                              tr.manage,
+                              style: const TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w700,
                                 color: ReWearColors.primary,
@@ -480,17 +483,17 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Flexible(
+                          Flexible(
                             child: Row(
                               children: [
-                                Icon(Icons.tune_rounded,
+                                const Icon(Icons.tune_rounded,
                                     size: 15, color: ReWearColors.primary),
-                                SizedBox(width: 6),
+                                const SizedBox(width: 6),
                                 Flexible(
                                   child: Text(
-                                    'All Categories · Paris · Available',
+                                    tr.allCategoriesParisAvailable,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w600,
                                       color: ReWearColors.onSurfaceVariant,
@@ -515,9 +518,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                             ),
                             icon: const Icon(Icons.add_circle_outline_rounded,
                                 size: 15),
-                            label: const Text(
-                              'List New Item',
-                              style: TextStyle(
+                            label: Text(
+                              tr.listNewItem,
+                              style: const TextStyle(
                                   fontSize: 11.5, fontWeight: FontWeight.w700),
                             ),
                           ),
@@ -531,30 +534,29 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 if (showDrops && designerDrops.isNotEmpty) ...[
                   const SizedBox(height: 22),
                   SectionHeader(
-                    title: 'Trending Designer Drops',
-                    subtitle: 'Authenticated archival bags curated in Paris',
+                    title: tr.trendingDesignerDrops,
+                    subtitle: tr.trendingDesignerDropsSubtitle,
                     countBadge: '18',
-                    actionLabel: 'See all',
+                    actionLabel: tr.seeAll,
                     onAction: () =>
                         s.openBrowse(category: 'Designer Handbags'),
                   ),
                   const SizedBox(height: 12),
-                  _buildGrid(designerDrops, crossAxisCount),
+                  _buildGrid(designerDrops, crossAxisCount, tr),
                 ],
 
                 // Vintage Denim Favorites
                 if (showDenim && vintageDenim.isNotEmpty) ...[
                   const SizedBox(height: 22),
                   SectionHeader(
-                    title: 'Vintage Denim Favorites',
-                    subtitle:
-                        'Archival cuts sourced directly from Paris vintage hubs',
+                    title: tr.vintageDenimFavorites,
+                    subtitle: tr.vintageDenimFavoritesSubtitle,
                     countBadge: '24',
-                    actionLabel: 'See all',
+                    actionLabel: tr.seeAll,
                     onAction: () => s.openBrowse(category: 'Vintage Denim'),
                   ),
                   const SizedBox(height: 12),
-                  _buildGrid(vintageDenim, crossAxisCount),
+                  _buildGrid(vintageDenim, crossAxisCount, tr),
                 ],
 
                 const SizedBox(height: 22),
@@ -579,21 +581,21 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                             color: ReWearColors.primary, size: 22),
                       ),
                       const SizedBox(width: 14),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Hand delivery in central Paris',
-                              style: TextStyle(
+                              tr.handDeliveryBannerTitle,
+                              style: const TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
-                            SizedBox(height: 2),
+                            const SizedBox(height: 2),
                             Text(
-                              'Opt for zero-waste in-person pickup via secure metro lockers.',
-                              style: TextStyle(
+                              tr.handDeliveryBannerSubtitle,
+                              style: const TextStyle(
                                 fontSize: 12,
                                 color: ReWearColors.onSurfaceVariant,
                               ),
@@ -612,7 +614,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
   }
 
-  Widget _buildGrid(List<Listing> items, int crossAxisCount) {
+  Widget _buildGrid(List<Listing> items, int crossAxisCount, AppStrings tr) {
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -625,12 +627,15 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       ),
       itemBuilder: (_, index) => _DiscoverCard(
         listing: items[index],
+        tr: tr,
         isFavorite: widget.state.favorites.contains(items[index].id),
         onTap: () => widget.state.openListing(items[index]),
         onToggleFavorite: () {
           final added = widget.state.toggleFavorite(items[index].id);
-          showToast(context,
-              added ? 'Saved to favorites' : 'Removed from favorites');
+          showToast(
+            context,
+            added ? tr.savedToFavorites : tr.removedFromFavorites,
+          );
         },
       ),
     );
@@ -693,12 +698,14 @@ class _CategoryChip extends StatelessWidget {
 
 class _DiscoverCard extends StatelessWidget {
   final Listing listing;
+  final AppStrings tr;
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onToggleFavorite;
 
   const _DiscoverCard({
     required this.listing,
+    required this.tr,
     required this.isFavorite,
     required this.onTap,
     required this.onToggleFavorite,
@@ -736,7 +743,7 @@ class _DiscoverCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
-                          listing.badge!,
+                          tr.badgeLabel(listing.badge),
                           style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
@@ -833,7 +840,9 @@ class _DiscoverCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        listing.shortTag ?? listing.size,
+                        listing.shortTag != null
+                            ? tr.shortTagLabel(listing.shortTag)
+                            : listing.size,
                         style: const TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,

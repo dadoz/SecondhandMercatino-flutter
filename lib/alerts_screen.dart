@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_state.dart';
+import 'app_strings.dart';
 import 'models.dart';
 import 'shared_widgets.dart';
 import 'theme.dart';
@@ -16,6 +17,7 @@ class AlertsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = state;
+    final tr = s.tr;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 108),
@@ -32,15 +34,15 @@ class AlertsScreen extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Activity & Alerts',
-                          style: TextStyle(
+                        Text(
+                          tr.activityAndAlerts,
+                          style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         Text(
-                          '${s.unreadAlertsCount} unread updates',
+                          tr.unreadUpdates(s.unreadAlertsCount),
                           style: const TextStyle(
                             fontSize: 12.5,
                             color: ReWearColors.onSurfaceVariant,
@@ -51,11 +53,11 @@ class AlertsScreen extends StatelessWidget {
                     TextButton(
                       onPressed: () {
                         s.markAllAlertsRead();
-                        showToast(context, 'All alerts marked as read');
+                        showToast(context, tr.allAlertsMarkedRead);
                       },
-                      child: const Text(
-                        'Mark all read',
-                        style: TextStyle(
+                      child: Text(
+                        tr.markAllRead,
+                        style: const TextStyle(
                           fontWeight: FontWeight.w700,
                           color: ReWearColors.primary,
                         ),
@@ -66,6 +68,7 @@ class AlertsScreen extends StatelessWidget {
                 const SizedBox(height: 14),
                 ...s.alerts.map((alert) => _AlertCard(
                       alert: alert,
+                      tr: tr,
                       onTap: () {
                         s.markAlertRead(alert.id);
                         if (alert.listingId != null) {
@@ -88,9 +91,14 @@ class AlertsScreen extends StatelessWidget {
 
 class _AlertCard extends StatelessWidget {
   final AlertItem alert;
+  final AppStrings tr;
   final VoidCallback onTap;
 
-  const _AlertCard({required this.alert, required this.onTap});
+  const _AlertCard({
+    required this.alert,
+    required this.tr,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +170,7 @@ class _AlertCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            alert.title,
+                            tr.alertTitle(alert),
                             style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: alert.read
@@ -184,7 +192,7 @@ class _AlertCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      alert.description,
+                      tr.alertDescription(alert),
                       style: const TextStyle(
                         fontSize: 12,
                         color: ReWearColors.onSurfaceVariant,
@@ -195,7 +203,7 @@ class _AlertCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          alert.timestamp,
+                          tr.relativeTime(alert.timestamp),
                           style: const TextStyle(
                             fontSize: 11,
                             color: ReWearColors.outline,
@@ -203,7 +211,7 @@ class _AlertCard extends StatelessWidget {
                         ),
                         if (alert.actionLabel != null)
                           Text(
-                            alert.actionLabel!,
+                            tr.alertActionLabel(alert.actionLabel)!,
                             style: const TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,

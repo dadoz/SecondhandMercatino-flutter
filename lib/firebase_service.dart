@@ -166,44 +166,86 @@ class FirebaseService {
   }
 
   /// Human-readable error message for Google Sign-In and FirebaseAuth failures.
-  String friendlyAuthError(Object error) {
+  String friendlyAuthError(Object error, {bool italian = false}) {
+    String t(String en, String it) => italian ? it : en;
     if (error is FirebaseAuthException) {
       switch (error.code) {
         case 'unauthorized-domain':
-          return 'Domain not authorized in Firebase Console (add dadozdadoz.github.io under Auth → Authorized domains).';
+          return t(
+            'Domain not authorized in Firebase Console (add dadozdadoz.github.io under Auth → Authorized domains).',
+            'Dominio non autorizzato in Firebase Console (aggiungi dadozdadoz.github.io in Auth → Domini autorizzati).',
+          );
         case 'operation-not-allowed':
-          return 'Google Sign-In is disabled in Firebase Console → Authentication → Sign-in method.';
+          return t(
+            'Google Sign-In is disabled in Firebase Console → Authentication → Sign-in method.',
+            'L\'accesso con Google è disabilitato in Firebase Console → Authentication → Metodo di accesso.',
+          );
         case 'popup-blocked':
-          return 'Popup was blocked by the browser. Allow popups and try again.';
+          return t(
+            'Popup was blocked by the browser. Allow popups and try again.',
+            'Il popup è stato bloccato dal browser. Consenti i popup e riprova.',
+          );
         case 'network-request-failed':
-          return 'Network error while signing in with Google.';
+          return t(
+            'Network error while signing in with Google.',
+            'Errore di rete durante l\'accesso con Google.',
+          );
         case 'invalid-credential':
         case 'account-exists-with-different-credential':
-          return error.message ?? 'Invalid Google credential (${error.code}).';
+          return error.message ??
+              t(
+                'Invalid Google credential (${error.code}).',
+                'Credenziali Google non valide (${error.code}).',
+              );
         default:
-          return error.message ?? 'Sign-in failed (${error.code}).';
+          return error.message ??
+              t(
+                'Sign-in failed (${error.code}).',
+                'Accesso non riuscito (${error.code}).',
+              );
       }
     }
     if (error is GoogleSignInException) {
       final detail = (error.description ?? '').trim();
       switch (error.code) {
         case GoogleSignInExceptionCode.canceled:
-          return 'Sign-in canceled.';
+          return t('Sign-in canceled.', 'Accesso annullato.');
         case GoogleSignInExceptionCode.clientConfigurationError:
         case GoogleSignInExceptionCode.providerConfigurationError:
           return detail.isNotEmpty
-              ? 'Google OAuth config error: $detail'
-              : 'Android OAuth / SHA-1 mismatch. Register this APK SHA-1 in Firebase Console.';
+              ? t(
+                  'Google OAuth config error: $detail',
+                  'Errore configurazione Google OAuth: $detail',
+                )
+              : t(
+                  'Android OAuth / SHA-1 mismatch. Register this APK SHA-1 in Firebase Console.',
+                  'Configurazione OAuth / SHA-1 Android non corrispondente. Registra lo SHA-1 in Firebase Console.',
+                );
         case GoogleSignInExceptionCode.uiUnavailable:
-          return 'Sign-in UI could not open on this device.';
+          return t(
+            'Sign-in UI could not open on this device.',
+            'Impossibile aprire la schermata di accesso su questo dispositivo.',
+          );
         case GoogleSignInExceptionCode.interrupted:
-          return 'Google Sign-In was interrupted. Please try again.';
+          return t(
+            'Google Sign-In was interrupted. Please try again.',
+            'L\'accesso con Google è stato interrotto. Riprova.',
+          );
         case GoogleSignInExceptionCode.userMismatch:
-          return 'Google account mismatch. Sign out and try again.';
+          return t(
+            'Google account mismatch. Sign out and try again.',
+            'Account Google non corrispondente. Esci e riprova.',
+          );
         default:
           return detail.isNotEmpty
-              ? 'Google Sign-In failed: $detail'
-              : 'Google Sign-In failed. Check SHA-1 fingerprint & Google provider settings.';
+              ? t(
+                  'Google Sign-In failed: $detail',
+                  'Accesso Google non riuscito: $detail',
+                )
+              : t(
+                  'Google Sign-In failed. Check SHA-1 fingerprint & Google provider settings.',
+                  'Accesso Google non riuscito. Controlla l\'impronta SHA-1 e il provider Google.',
+                );
       }
     }
     return error.toString();

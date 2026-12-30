@@ -56,11 +56,11 @@ class _InboxScreenState extends State<InboxScreen> {
               Expanded(
                 child: active != null
                     ? _buildThread(s, active, showBack: false)
-                    : const Center(
+                    : Center(
                         child: Text(
-                          'Select a conversation',
-                          style:
-                              TextStyle(color: ReWearColors.onSurfaceVariant),
+                          s.tr.selectConversation,
+                          style: const TextStyle(
+                              color: ReWearColors.onSurfaceVariant),
                         ),
                       ),
               ),
@@ -147,7 +147,7 @@ class _InboxScreenState extends State<InboxScreen> {
                             ),
                           ),
                           Text(
-                            conv.lastUpdated,
+                            s.tr.relativeTime(conv.lastUpdated),
                             style: const TextStyle(
                               fontSize: 10.5,
                               color: ReWearColors.onSurfaceVariant,
@@ -290,7 +290,10 @@ class _InboxScreenState extends State<InboxScreen> {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            'Offer: ${formatEuro(m.offerAmount!)} · ${(m.offerStatus ?? 'pending').toUpperCase()}',
+                            s.tr.offerLine(
+                              formatEuro(m.offerAmount!),
+                              m.offerStatus ?? 'pending',
+                            ),
                             style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w800,
@@ -310,7 +313,7 @@ class _InboxScreenState extends State<InboxScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        m.timestamp,
+                        s.tr.relativeTime(m.timestamp),
                         style: TextStyle(
                           fontSize: 10,
                           color: isMe
@@ -329,7 +332,7 @@ class _InboxScreenState extends State<InboxScreen> {
                                 onPressed: () {
                                   s.respondMessageOffer(
                                       conv.id, m.id, 'declined');
-                                  showToast(context, 'Offer declined');
+                                  showToast(context, s.tr.offerDeclinedToast);
                                 },
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: ReWearColors.error,
@@ -339,8 +342,8 @@ class _InboxScreenState extends State<InboxScreen> {
                                       const EdgeInsets.symmetric(vertical: 6),
                                   minimumSize: Size.zero,
                                 ),
-                                child: const Text('Decline',
-                                    style: TextStyle(fontSize: 12)),
+                                child: Text(s.tr.decline,
+                                    style: const TextStyle(fontSize: 12)),
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -349,7 +352,7 @@ class _InboxScreenState extends State<InboxScreen> {
                                 onPressed: () {
                                   s.respondMessageOffer(
                                       conv.id, m.id, 'accepted');
-                                  showToast(context, 'Offer accepted!');
+                                  showToast(context, s.tr.offerAcceptedToast);
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: ReWearColors.primary,
@@ -358,8 +361,8 @@ class _InboxScreenState extends State<InboxScreen> {
                                       const EdgeInsets.symmetric(vertical: 6),
                                   minimumSize: Size.zero,
                                 ),
-                                child: const Text('Accept',
-                                    style: TextStyle(fontSize: 12)),
+                                child: Text(s.tr.accept,
+                                    style: const TextStyle(fontSize: 12)),
                               ),
                             ),
                           ],
@@ -388,7 +391,7 @@ class _InboxScreenState extends State<InboxScreen> {
                 child: TextField(
                   controller: _msgCtrl,
                   decoration: InputDecoration(
-                    hintText: 'Write a message...',
+                    hintText: s.tr.writeMessageHint,
                     filled: true,
                     fillColor: ReWearColors.surfaceLow,
                     contentPadding: const EdgeInsets.symmetric(

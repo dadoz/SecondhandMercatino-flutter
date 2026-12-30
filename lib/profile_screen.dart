@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_state.dart';
+import 'app_strings.dart';
 import 'models.dart';
 import 'seed_data.dart';
 import 'shared_widgets.dart';
@@ -27,6 +28,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = state;
+    final tr = s.tr;
     final wardrobe = s.wardrobe;
 
     return ListView(
@@ -123,7 +125,7 @@ class ProfileScreen extends StatelessWidget {
                           _HeaderCircleBtn(
                             icon: Icons.share_outlined,
                             onTap: () => showToast(
-                                context, 'Profile link copied: rewear.paris/@clara'),
+                                context, tr.profileLinkCopied('rewear.paris/@clara')),
                           ),
                           const SizedBox(width: 6),
                           _HeaderCircleBtn(
@@ -137,23 +139,23 @@ class ProfileScreen extends StatelessWidget {
                           Expanded(
                             child: StatTile(
                               value: '${s.activeListingsCount}',
-                              label: 'DRESSING',
+                              label: tr.wardrobeStat,
                               lightOnDark: true,
                             ),
                           ),
                           const SizedBox(width: 8),
-                          const Expanded(
+                          Expanded(
                             child: StatTile(
                               value: '189',
-                              label: 'VENTES',
+                              label: tr.salesStat,
                               lightOnDark: true,
                             ),
                           ),
                           const SizedBox(width: 8),
-                          const Expanded(
+                          Expanded(
                             child: StatTile(
                               value: '5.0',
-                              label: 'AVIS (184)',
+                              label: tr.reviewsStat,
                               showStar: true,
                               lightOnDark: true,
                             ),
@@ -202,8 +204,8 @@ class ProfileScreen extends StatelessWidget {
                           children: [
                             Text(
                               s.isSignedIn
-                                  ? 'Synced with Firebase'
-                                  : 'Cloud Sync',
+                                  ? tr.syncedWithFirebase
+                                  : tr.cloudSync,
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
@@ -213,10 +215,9 @@ class ProfileScreen extends StatelessWidget {
                             Text(
                               s.isSignedIn
                                   ? (s.isSyncing
-                                      ? 'Refreshing your closet...'
-                                      : 'Closet, favorites & inbox backed up')
-                                  : (s.authError ??
-                                      'Sign in with Google to sync across devices'),
+                                      ? tr.refreshingCloset
+                                      : tr.backedUpSubtitle)
+                                  : (s.authError ?? tr.signInPrompt),
                               maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -234,7 +235,7 @@ class ProfileScreen extends StatelessWidget {
                           onPressed: () async {
                             await s.signOut();
                             if (context.mounted) {
-                              showToast(context, 'Signed out');
+                              showToast(context, tr.signedOutToast);
                             }
                           },
                           style: OutlinedButton.styleFrom(
@@ -245,9 +246,9 @@ class ProfileScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 8),
                           ),
-                          child: const Text(
-                            'Sign out',
-                            style: TextStyle(
+                          child: Text(
+                            tr.signOut,
+                            style: const TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                             ),
@@ -255,7 +256,7 @@ class ProfileScreen extends StatelessWidget {
                         )
                       else
                         GradientPillButton(
-                          label: s.isSigningIn ? 'Signing in...' : 'Google',
+                          label: s.isSigningIn ? tr.signingIn : 'Google',
                           icon: Icons.login_rounded,
                           fontSize: 12,
                           padding: const EdgeInsets.symmetric(
@@ -266,8 +267,8 @@ class ProfileScreen extends StatelessWidget {
                               showToast(
                                 context,
                                 ok
-                                    ? 'Signed in and syncing with Firebase'
-                                    : (s.authError ?? 'Sign-in canceled'),
+                                    ? tr.signedInToast
+                                    : (s.authError ?? tr.signInCanceledToast),
                               );
                             }
                           },
@@ -277,30 +278,30 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 18),
 
-                // Aperçu boutique
+                // Shop Overview
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
                       children: [
-                        const Text(
-                          'Aperçu boutique',
-                          style: TextStyle(
+                        Text(
+                          tr.shopOverview,
+                          style: const TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         const SizedBox(width: 8),
                         MiniTag(
-                          label: 'Live Sync',
+                          label: tr.liveSync,
                           bg: ReWearColors.successBg,
                           fg: ReWearColors.success,
                         ),
                       ],
                     ),
-                    const Text(
-                      'Mois en cours',
-                      style: TextStyle(
+                    Text(
+                      tr.currentMonth,
+                      style: const TextStyle(
                         fontSize: 12,
                         color: ReWearColors.onSurfaceVariant,
                       ),
@@ -309,7 +310,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
 
-                // Revenus Générés card
+                // Revenue Generated card
                 InkWell(
                   onTap: onOpenAnalytics,
                   borderRadius: BorderRadius.circular(20),
@@ -326,16 +327,16 @@ class ProfileScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text(
-                              'Revenus Générés',
-                              style: TextStyle(
+                            Text(
+                              tr.revenueGenerated,
+                              style: const TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                                 color: ReWearColors.onSurfaceVariant,
                               ),
                             ),
                             MiniTag(
-                              label: '+24% ce mois',
+                              label: tr.growthThisMonth,
                               bg: ReWearColors.successBg,
                               fg: ReWearColors.success,
                             ),
@@ -389,9 +390,9 @@ class ProfileScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Pièces Actives',
-                              style: TextStyle(
+                            Text(
+                              tr.activePieces,
+                              style: const TextStyle(
                                 fontSize: 11.5,
                                 color: ReWearColors.onSurfaceVariant,
                               ),
@@ -405,9 +406,9 @@ class ProfileScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            const Text(
-                              'Synchronisées Paris',
-                              style: TextStyle(
+                            Text(
+                              tr.syncedParis,
+                              style: const TextStyle(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w600,
                                 color: ReWearColors.primary,
@@ -427,27 +428,27 @@ class ProfileScreen extends StatelessWidget {
                           border:
                               Border.all(color: ReWearColors.outlineVariant),
                         ),
-                        child: const Column(
+                        child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Taux Réponse',
-                              style: TextStyle(
+                              tr.responseRate,
+                              style: const TextStyle(
                                 fontSize: 11.5,
                                 color: ReWearColors.onSurfaceVariant,
                               ),
                             ),
-                            SizedBox(height: 4),
-                            Text(
+                            const SizedBox(height: 4),
+                            const Text(
                               '99%',
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            SizedBox(height: 4),
+                            const SizedBox(height: 4),
                             MiniTag(
-                              label: 'BADGE EXPRESS',
+                              label: tr.expressBadge,
                               bg: ReWearColors.secondaryContainer,
                               fg: ReWearColors.secondary,
                             ),
@@ -469,26 +470,26 @@ class ProfileScreen extends StatelessWidget {
                       gradient: ReWearGradients.payouts,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(Icons.account_balance_wallet_rounded,
+                        const Icon(Icons.account_balance_wallet_rounded,
                             color: Colors.white, size: 28),
-                        SizedBox(width: 12),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Paris Wardrobe Payouts',
-                                style: TextStyle(
+                                tr.parisPayouts,
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
                               Text(
-                                '€780.00 ready · Instant SEPA to BNP •••• 4821',
-                                style: TextStyle(
+                                tr.payoutsBannerSub,
+                                style: const TextStyle(
                                   color: Color(0xD9FFFFFF),
                                   fontSize: 11.5,
                                 ),
@@ -496,7 +497,7 @@ class ProfileScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        Icon(Icons.arrow_forward_ios_rounded,
+                        const Icon(Icons.arrow_forward_ios_rounded,
                             color: Colors.white, size: 16),
                       ],
                     ),
@@ -504,11 +505,11 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 22),
 
-                // Dressing Actif
+                // Active Wardrobe
                 SectionHeader(
-                  title: 'Dressing Actif',
-                  countBadge: '12 en ligne',
-                  actionLabel: 'Historique',
+                  title: tr.activeWardrobe,
+                  countBadge: tr.onlineCount(12),
+                  actionLabel: tr.history,
                   onAction: onOpenSell,
                 ),
                 const SizedBox(height: 10),
@@ -547,7 +548,7 @@ class ProfileScreen extends StatelessWidget {
                                             BorderRadius.circular(999),
                                       ),
                                       child: Text(
-                                        item.badge ?? 'Active',
+                                        tr.badgeLabel(item.badge ?? 'Active'),
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 9,
@@ -573,7 +574,7 @@ class ProfileScreen extends StatelessWidget {
                                       ),
                                     ),
                                     Text(
-                                      '${item.size} · ${item.condition}',
+                                      '${item.size} · ${tr.conditionLabel(item.condition)}',
                                       style: const TextStyle(
                                         fontSize: 11.5,
                                         color: ReWearColors.onSurfaceVariant,
@@ -587,7 +588,10 @@ class ProfileScreen extends StatelessWidget {
                                             color: ReWearColors.secondary),
                                         const SizedBox(width: 3),
                                         Text(
-                                          '${item.likes} favoris · ${item.likes * 4 + 18} vues',
+                                          tr.likesAndViews(
+                                            item.likes,
+                                            item.likes * 4 + 18,
+                                          ),
                                           style: const TextStyle(
                                             fontSize: 10.5,
                                             color:
@@ -614,22 +618,25 @@ class ProfileScreen extends StatelessWidget {
                     )),
                 const SizedBox(height: 18),
 
-                // Activité Récente
-                const SectionHeader(
-                  title: 'Activité Récente',
-                  subtitle: 'Dernières 24h',
+                // Recent Activity
+                SectionHeader(
+                  title: tr.recentActivity,
+                  subtitle: tr.last24h,
                 ),
                 const SizedBox(height: 10),
                 ...s.activities.map((act) => _ActivityCard(
                       activity: act,
+                      tr: tr,
                       onAccept: () {
                         s.respondProfileOffer(act.id, 'accepted');
                         showToast(
-                            context, 'Offre acceptée (+€160 ajouté aux gains)');
+                          context,
+                          tr.offerAcceptedEarnings('€160'),
+                        );
                       },
                       onDecline: () {
                         s.respondProfileOffer(act.id, 'declined');
-                        showToast(context, 'Offre refusée');
+                        showToast(context, tr.offerDeclinedToast);
                       },
                       onCounter: () {
                         final base = s.listings.firstWhere(
@@ -695,12 +702,14 @@ class _HeaderCircleBtn extends StatelessWidget {
 
 class _ActivityCard extends StatelessWidget {
   final ActivityItem activity;
+  final AppStrings tr;
   final VoidCallback onAccept;
   final VoidCallback onDecline;
   final VoidCallback onCounter;
 
   const _ActivityCard({
     required this.activity,
+    required this.tr,
     required this.onAccept,
     required this.onDecline,
     required this.onCounter,
@@ -759,7 +768,7 @@ class _ActivityCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      activity.title,
+                      tr.activityTitle(activity),
                       style: TextStyle(
                         fontSize: isOffer ? 11 : 13,
                         fontWeight: FontWeight.w800,
@@ -770,7 +779,7 @@ class _ActivityCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      activity.subtitle,
+                      tr.activitySubtitle(activity),
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
@@ -784,7 +793,7 @@ class _ActivityCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    activity.amountLabel,
+                    tr.activityAmount(activity),
                     style: const TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w800,
@@ -792,7 +801,7 @@ class _ActivityCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    activity.dateLabel,
+                    tr.relativeTime(activity.dateLabel),
                     style: const TextStyle(
                       fontSize: 10.5,
                       color: ReWearColors.outline,
@@ -815,8 +824,8 @@ class _ActivityCard extends StatelessWidget {
                       shape: const StadiumBorder(),
                       padding: const EdgeInsets.symmetric(vertical: 8),
                     ),
-                    child: const Text('Refuser',
-                        style: TextStyle(
+                    child: Text(tr.decline,
+                        style: const TextStyle(
                             fontSize: 12, fontWeight: FontWeight.w700)),
                   ),
                 ),
@@ -830,15 +839,15 @@ class _ActivityCard extends StatelessWidget {
                       shape: const StadiumBorder(),
                       padding: const EdgeInsets.symmetric(vertical: 8),
                     ),
-                    child: const Text('Contre-offre',
-                        style: TextStyle(
+                    child: Text(tr.counterOffer,
+                        style: const TextStyle(
                             fontSize: 11.5, fontWeight: FontWeight.w700)),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: GradientPillButton(
-                    label: 'Accepter',
+                    label: tr.accept,
                     fontSize: 12,
                     expand: true,
                     padding: const EdgeInsets.symmetric(vertical: 9),
@@ -851,8 +860,8 @@ class _ActivityCard extends StatelessWidget {
             const SizedBox(height: 8),
             MiniTag(
               label: activity.offerStatus == 'accepted'
-                  ? 'Offre acceptée'
-                  : 'Offre refusée',
+                  ? tr.offerAcceptedTag
+                  : tr.offerDeclinedTag,
               bg: activity.offerStatus == 'accepted'
                   ? ReWearColors.successBg
                   : ReWearColors.errorContainer,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'alerts_screen.dart';
 import 'app_state.dart';
+import 'app_strings.dart';
 import 'browse_screen.dart';
 import 'discover_screen.dart';
 import 'firebase_service.dart';
@@ -54,26 +55,12 @@ class ReWearShell extends StatelessWidget {
 
   const ReWearShell({required this.state});
 
-  String _tabTitle(RouteTab tab) {
-    switch (tab) {
-      case RouteTab.discover:
-        return 'Discover';
-      case RouteTab.browse:
-        return 'Browse';
-      case RouteTab.inbox:
-        return 'Inbox';
-      case RouteTab.alerts:
-        return 'Alerts';
-      case RouteTab.profile:
-        return 'Profile';
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: state,
       builder: (ctx, _) {
+        final tr = state.tr;
         final detail = state.selectedListing;
         final isDetailOpen = detail != null;
         final isWide = MediaQuery.of(ctx).size.width >= 768;
@@ -119,7 +106,7 @@ class ReWearShell extends StatelessWidget {
                 state: state,
                 onOpenSell: () => openSellSheet(ctx, state),
                 onOpenWallet: () => openWalletSheet(ctx, state),
-                onOpenQR: () => openQRSheet(ctx),
+                onOpenQR: () => openQRSheet(ctx, state),
                 onOpenSettings: () => openSettingsSheet(ctx, state),
                 onOpenAnalytics: () => openAnalyticsSheet(ctx, state),
                 onOpenCounterOffer: (l) => openOfferSheet(ctx, state, l),
@@ -168,8 +155,8 @@ class ReWearShell extends StatelessWidget {
                               child: Center(
                                 child: Text(
                                   isDetailOpen
-                                      ? 'Product Details'
-                                      : _tabTitle(state.activeTab),
+                                      ? tr.productDetails
+                                      : tr.tabTitle(state.activeTab),
                                   style: const TextStyle(
                                     fontSize: 16.5,
                                     fontWeight: FontWeight.w700,
@@ -192,7 +179,7 @@ class ReWearShell extends StatelessWidget {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 4, vertical: 6),
                                     child: Text(
-                                      _tabTitle(tab),
+                                      tr.tabTitle(tab),
                                       style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: active
@@ -213,10 +200,71 @@ class ReWearShell extends StatelessWidget {
                             IconButton(
                               onPressed: () => showToast(
                                 ctx,
-                                'Share link copied to clipboard',
+                                tr.shareLinkCopied,
                               ),
                               icon: const Icon(Icons.share_outlined, size: 20),
                             ),
+                          Tooltip(
+                            message: tr.switchLanguageTooltip,
+                            child: InkWell(
+                              onTap: () => state.setLanguage(
+                                state.language == AppLanguage.en
+                                    ? AppLanguage.it
+                                    : AppLanguage.en,
+                              ),
+                              borderRadius: BorderRadius.circular(999),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 9, vertical: 5),
+                                decoration: BoxDecoration(
+                                  color: ReWearColors.surfaceLow,
+                                  borderRadius: BorderRadius.circular(999),
+                                  border: Border.all(
+                                    color: ReWearColors.outlineVariant,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'EN',
+                                      style: TextStyle(
+                                        fontSize: 10.5,
+                                        fontWeight:
+                                            state.language == AppLanguage.en
+                                                ? FontWeight.w800
+                                                : FontWeight.w500,
+                                        color: state.language == AppLanguage.en
+                                            ? ReWearColors.primary
+                                            : ReWearColors.outline,
+                                      ),
+                                    ),
+                                    const Text(
+                                      ' / ',
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        color: ReWearColors.outline,
+                                      ),
+                                    ),
+                                    Text(
+                                      'IT',
+                                      style: TextStyle(
+                                        fontSize: 10.5,
+                                        fontWeight:
+                                            state.language == AppLanguage.it
+                                                ? FontWeight.w800
+                                                : FontWeight.w500,
+                                        color: state.language == AppLanguage.it
+                                            ? ReWearColors.primary
+                                            : ReWearColors.outline,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 2),
                           Stack(
                             clipBehavior: Clip.none,
                             children: [
@@ -252,7 +300,7 @@ class ReWearShell extends StatelessWidget {
                           if (isWide) ...[
                             const SizedBox(width: 6),
                             GradientPillButton(
-                              label: 'Vendre',
+                              label: tr.sellButton,
                               icon: Icons.add_rounded,
                               fontSize: 13,
                               padding: const EdgeInsets.symmetric(
@@ -286,7 +334,7 @@ class ReWearShell extends StatelessWidget {
           body: body,
           floatingActionButton: !isWide && !isDetailOpen && state.activeTab != RouteTab.inbox
               ? GradientPillButton(
-                  label: 'Vendre',
+                  label: tr.sellButton,
                   icon: Icons.add_rounded,
                   fontSize: 13.5,
                   padding:
@@ -309,12 +357,13 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tr = state.tr;
     final items = [
-      (RouteTab.discover, 'Discover', Icons.explore_outlined, Icons.explore_rounded, 0),
-      (RouteTab.browse, 'Browse', Icons.grid_view_outlined, Icons.grid_view_rounded, 0),
-      (RouteTab.inbox, 'Inbox', Icons.chat_bubble_outline_rounded, Icons.chat_bubble_rounded, state.unreadInboxCount),
-      (RouteTab.alerts, 'Alerts', Icons.notifications_outlined, Icons.notifications_rounded, state.unreadAlertsCount),
-      (RouteTab.profile, 'Profile', Icons.person_outline_rounded, Icons.person_rounded, 0),
+      (RouteTab.discover, tr.tabTitle(RouteTab.discover), Icons.explore_outlined, Icons.explore_rounded, 0),
+      (RouteTab.browse, tr.tabTitle(RouteTab.browse), Icons.grid_view_outlined, Icons.grid_view_rounded, 0),
+      (RouteTab.inbox, tr.tabTitle(RouteTab.inbox), Icons.chat_bubble_outline_rounded, Icons.chat_bubble_rounded, state.unreadInboxCount),
+      (RouteTab.alerts, tr.tabTitle(RouteTab.alerts), Icons.notifications_outlined, Icons.notifications_rounded, state.unreadAlertsCount),
+      (RouteTab.profile, tr.tabTitle(RouteTab.profile), Icons.person_outline_rounded, Icons.person_rounded, 0),
     ];
 
     return Container(

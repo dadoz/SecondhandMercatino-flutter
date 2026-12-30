@@ -3,12 +3,16 @@ import 'dart:convert';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'app_strings.dart';
 import 'firebase_service.dart';
 import 'models.dart';
 import 'seed_data.dart';
 
 class AppState extends ChangeNotifier {
   static const String _storageKey = 'rewear_paris_flutter_v1';
+
+  AppLanguage language = AppLanguage.en;
+  AppStrings get tr => AppStrings(language);
 
   RouteTab activeTab = RouteTab.discover;
   String? selectedListingId;
@@ -93,7 +97,7 @@ class AppState extends ChangeNotifier {
       return false;
     } catch (e) {
       isSigningIn = false;
-      authError = _firebase.friendlyAuthError(e);
+      authError = _firebase.friendlyAuthError(e, italian: tr.isIt);
       debugPrint('Google Sign-In error: $e');
       notifyListeners();
       return false;
@@ -105,7 +109,7 @@ class AppState extends ChangeNotifier {
     try {
       await _firebase.signOut();
     } catch (e) {
-      authError = _firebase.friendlyAuthError(e);
+      authError = _firebase.friendlyAuthError(e, italian: tr.isIt);
     }
     currentUser = null;
     notifyListeners();
@@ -274,6 +278,9 @@ class AppState extends ChangeNotifier {
         settings =
             UserSettings.fromJson(data['settings'] as Map<String, dynamic>);
       }
+      if (data['language'] is String) {
+        language = AppLanguage.fromCode(data['language'] as String);
+      }
       notifyListeners();
     } catch (_) {
       // Fall back to seed data on storage errors.
@@ -293,9 +300,17 @@ class AppState extends ChangeNotifier {
         'alerts': alerts.map((a) => a.toJson()).toList(),
         'lifetimeEarnings': lifetimeEarnings,
         'settings': settings.toJson(),
+        'language': language.code,
       });
       await prefs.setString(_storageKey, payload);
     } catch (_) {}
+  }
+
+  void setLanguage(AppLanguage next) {
+    if (language == next) return;
+    language = next;
+    notifyListeners();
+    _save();
   }
 
   void selectTab(RouteTab tab) {
@@ -387,9 +402,8 @@ class AppState extends ChangeNotifier {
     final alert = AlertItem(
       id: 'al-${DateTime.now().millisecondsSinceEpoch}',
       type: 'delivery',
-      title: 'Order confirmed ($count ${count == 1 ? 'piece' : 'pieces'})',
-      description:
-          'Total paid €${total.toStringAsFixed(2)} including flat-rate Paris shipping.',
+      title: tr.orderConfirmedTitle(count),
+      description: tr.orderConfirmedDesc(total.toStringAsFixed(2)),
       timestamp: 'Just now',
       read: false,
     );
@@ -447,8 +461,8 @@ class AppState extends ChangeNotifier {
     final newAlert = AlertItem(
       id: 'al-${DateTime.now().millisecondsSinceEpoch}',
       type: 'verified',
-      title: 'Listed: $title',
-      description: 'Published in $location for €${price.toStringAsFixed(0)}.',
+      title: tr.listedAlertTitle(title),
+      description: tr.listedAlertDesc(location, price.toStringAsFixed(0)),
       timestamp: 'Just now',
       read: false,
       listingId: item.id,
@@ -515,8 +529,11 @@ class AppState extends ChangeNotifier {
           ChatMessage(
             id: 'm-${DateTime.now().millisecondsSinceEpoch}',
             sender: 'me',
-            text:
-                'Bonjour ${listing.sellerName}, is the ${listing.title} still available in ${listing.location}?',
+            text: tr.firstMessageText(
+              listing.sellerName,
+              listing.title,
+              listing.location,
+            ),
             timestamp: 'Now',
           ),
         ],
@@ -542,7 +559,7 @@ class AppState extends ChangeNotifier {
       sender: 'me',
       text: note.isNotEmpty
           ? note
-          : 'Sent an offer of €${amount.toStringAsFixed(0)} for ${listing.title}.',
+          : tr.sentOfferText(amount.toStringAsFixed(0), listing.title),
       timestamp: 'Now',
       offerAmount: amount,
       offerStatus: 'pending',
@@ -579,9 +596,8 @@ class AppState extends ChangeNotifier {
     final alert = AlertItem(
       id: 'al-${DateTime.now().millisecondsSinceEpoch}',
       type: 'offer',
-      title: 'Offer sent: €${amount.toStringAsFixed(0)}',
-      description:
-          'Waiting for ${listing.sellerName} to reply on ${listing.title}.',
+      title: tr.offerSentAlertTitle(amount.toStringAsFixed(0)),
+      description: tr.offerSentAlertDesc(listing.sellerName, listing.title),
       timestamp: 'Just now',
       read: false,
       listingId: listing.id,
