@@ -215,10 +215,15 @@ class ProfileScreen extends StatelessWidget {
                                   ? (s.isSyncing
                                       ? 'Refreshing your closet...'
                                       : 'Closet, favorites & inbox backed up')
-                                  : 'Sign in with Google to sync across devices',
-                              style: const TextStyle(
+                                  : (s.authError ??
+                                      'Sign in with Google to sync across devices'),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
                                 fontSize: 11.5,
-                                color: ReWearColors.onSurfaceVariant,
+                                color: (!s.isSignedIn && s.authError != null)
+                                    ? ReWearColors.error
+                                    : ReWearColors.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -262,9 +267,7 @@ class ProfileScreen extends StatelessWidget {
                                 context,
                                 ok
                                     ? 'Signed in and syncing with Firebase'
-                                    : (s.authError != null
-                                        ? 'Sign-in unavailable on this platform'
-                                        : 'Sign-in canceled'),
+                                    : (s.authError ?? 'Sign-in canceled'),
                               );
                             }
                           },

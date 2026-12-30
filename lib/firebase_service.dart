@@ -138,6 +138,15 @@ class FirebaseService {
       }
     }
 
+    if (kIsWeb) {
+      // Complete any pending signInWithRedirect flow before listeners settle.
+      try {
+        await _auth!.getRedirectResult();
+      } catch (e) {
+        debugPrint('Web redirect auth result warning: $e');
+      }
+    }
+
     await testConnection();
   }
 
@@ -156,15 +165,77 @@ class FirebaseService {
     }
   }
 
-  /// Google Sign-In only (popup on web, GoogleSignIn v7 on Android/iOS).
-  Future<UserCredential?> signInWithGoogle() async {
-    if (!_initialized) {
-      await initialize();
+  /// Human-readable error message for Google Sign-In and FirebaseAuth failures.
+  String friendlyAuthError(Object error) {
+    if (error is FirebaseAuthException) {
+      switch (error.code) {
+        case 'unauthorized-domain':
+          return 'Domain not authorized in Firebase Console (add dadozdadoz.github.io under Auth → Authorized domains).';
+        case 'operation-not-allowed':
+          return 'Google Sign-In is disabled in Firebase Console → Authentication → Sign-in method.';
+        case 'popup-blocked':
+          return 'Popup was blocked by the browser. Allow popups and try again.';
+        case 'network-request-failed':
+          return 'Network error while signing in with Google.';
+        case 'invalid-credential':
+        case 'account-exists-with-different-credential':
+          return error.message ?? 'Invalid Google credential (${error.code}).';
+        default:
+          return error.message ?? 'Sign-in failed (${error.code}).';
+      }
     }
+    if (error is GoogleSignInException) {
+      final detail = (error.description ?? '').trim();
+      switch (error.code) {
+        case GoogleSignInExceptionCode.canceled:
+          return 'Sign-in canceled.';
+        case GoogleSignInExceptionCode.clientConfigurationError:
+        case GoogleSignInExceptionCode.providerConfigurationError:
+          return detail.isNotEmpty
+              ? 'Google OAuth config error: $detail'
+              : 'Android OAuth / SHA-1 mismatch. Register this APK SHA-1 in Firebase Console.';
+        case GoogleSignInExceptionCode.uiUnavailable:
+          return 'Sign-in UI could not open on this device.';
+        case GoogleSignInExceptionCode.interrupted:
+          return 'Google Sign-In was interrupted. Please try again.';
+        case GoogleSignInExceptionCode.userMismatch:
+          return 'Google account mismatch. Sign out and try again.';
+        default:
+          return detail.isNotEmpty
+              ? 'Google Sign-In failed: $detail'
+              : 'Google Sign-In failed. Check SHA-1 fingerprint & Google provider settings.';
+      }
+    }
+    return error.toString();
+  }
+
+  /// Google Sign-In only (popup with redirect fallback on web, GoogleSignIn v7 on Android/iOS).
+  Future<UserCredential?> signInWithGoogle() async {
     if (kIsWeb) {
       final provider = GoogleAuthProvider();
       provider.setCustomParameters({'prompt': 'select_account'});
-      return auth.signInWithPopup(provider);
+      if (!_initialized) {
+        await initialize();
+      }
+      try {
+        // Call directly without extra awaits when initialized so browsers treat it as a user gesture.
+        return await auth.signInWithPopup(provider);
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'popup-closed-by-user' ||
+            e.code == 'cancelled-popup-request') {
+          return null;
+        }
+        if (e.code == 'popup-blocked' ||
+            e.code == 'operation-not-supported-in-this-environment') {
+          await auth.signInWithRedirect(provider);
+          return null;
+        }
+        rethrow;
+      }
+    }
+
+    if (!_initialized) {
+      await initialize();
     }
 
     if (!_googleInitialized) {
@@ -175,16 +246,15 @@ class FirebaseService {
     }
 
     try {
-      final GoogleSignInAccount account = await GoogleSignIn.instance.authenticate(
-        scopeHint: const ['email', 'profile', 'openid'],
-      );
+      final GoogleSignInAccount account =
+          await GoogleSignIn.instance.authenticate();
       final GoogleSignInAuthentication googleAuth = account.authentication;
       final idToken = googleAuth.idToken;
       if (idToken == null || idToken.isEmpty) {
         throw StateError('Google Sign-In did not return an ID token.');
       }
       final credential = GoogleAuthProvider.credential(idToken: idToken);
-      return auth.signInWithCredential(credential);
+      return await auth.signInWithCredential(credential);
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         return null;

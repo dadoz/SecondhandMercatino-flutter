@@ -93,7 +93,8 @@ class AppState extends ChangeNotifier {
       return false;
     } catch (e) {
       isSigningIn = false;
-      authError = e.toString();
+      authError = _firebase.friendlyAuthError(e);
+      debugPrint('Google Sign-In error: $e');
       notifyListeners();
       return false;
     }
@@ -104,7 +105,7 @@ class AppState extends ChangeNotifier {
     try {
       await _firebase.signOut();
     } catch (e) {
-      authError = e.toString();
+      authError = _firebase.friendlyAuthError(e);
     }
     currentUser = null;
     notifyListeners();

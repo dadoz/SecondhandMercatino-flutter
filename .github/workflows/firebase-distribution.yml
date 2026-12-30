@@ -72,6 +72,18 @@ jobs:
             echo "Notice: android/app/google-services.json not found; using DefaultFirebaseOptions.android from lib/firebase_options.dart."
           fi
 
+      - name: Restore registered debug keystore if provided
+        env:
+          ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$ANDROID_DEBUG_KEYSTORE_BASE64" ]; then
+            mkdir -p "$HOME/.android"
+            printf '%s' "$ANDROID_DEBUG_KEYSTORE_BASE64" | base64 -d > "$HOME/.android/debug.keystore"
+            echo "Restored persistent debug.keystore for matching Firebase SHA-1."
+          else
+            echo "Notice: ANDROID_DEBUG_KEYSTORE_BASE64 not set; CI uses an ephemeral debug keystore (Google Sign-In requires its SHA-1 registered in Firebase)."
+          fi
+
       - name: Build Android APK
         run: flutter build apk --debug
 
