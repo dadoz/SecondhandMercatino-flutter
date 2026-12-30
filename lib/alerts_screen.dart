@@ -50,36 +50,79 @@ class AlertsScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    TextButton(
-                      onPressed: () {
-                        s.markAllAlertsRead();
-                        showToast(context, tr.allAlertsMarkedRead);
-                      },
-                      child: Text(
-                        tr.markAllRead,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: ReWearColors.primary,
+                    if (s.unreadAlertsCount > 0)
+                      TextButton(
+                        onPressed: () {
+                          s.markAllAlertsRead();
+                          showToast(context, tr.allAlertsMarkedRead);
+                        },
+                        child: Text(
+                          tr.markAllRead,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: ReWearColors.primary,
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
                 const SizedBox(height: 14),
-                ...s.alerts.map((alert) => _AlertCard(
-                      alert: alert,
-                      tr: tr,
-                      onTap: () {
-                        s.markAlertRead(alert.id);
-                        if (alert.listingId != null) {
-                          s.openListingById(alert.listingId!);
-                        } else if (alert.type == 'offer') {
-                          s.selectTab(RouteTab.profile);
-                        } else if (alert.type == 'sale') {
-                          onOpenWallet();
-                        }
-                      },
-                    )),
+                if (s.alerts.isEmpty)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 34,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: ReWearColors.outlineVariant),
+                    ),
+                    child: Column(
+                      children: [
+                        const Icon(
+                          Icons.notifications_none_rounded,
+                          size: 40,
+                          color: ReWearColors.outline,
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          tr.noAlertsTitle,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w800,
+                            color: ReWearColors.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          tr.noAlertsSubtitle,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: ReWearColors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  ...s.alerts.map((alert) => _AlertCard(
+                        alert: alert,
+                        tr: tr,
+                        onTap: () {
+                          s.markAlertRead(alert.id);
+                          if (alert.listingId != null) {
+                            s.openListingById(alert.listingId!);
+                          } else if (alert.type == 'offer') {
+                            s.selectTab(RouteTab.profile);
+                          } else if (alert.type == 'sale') {
+                            onOpenWallet();
+                          }
+                        },
+                      )),
               ],
             ),
           ),

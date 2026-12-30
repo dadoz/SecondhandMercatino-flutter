@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'app_state.dart';
 import 'app_strings.dart';
+import 'firebase_service.dart';
 import 'models.dart';
-import 'seed_data.dart';
 import 'shared_widgets.dart';
 import 'theme.dart';
 
@@ -40,7 +40,7 @@ class ProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Clara PRO gradient profile card
+                // Real user / Guest gradient profile card
                 Container(
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
@@ -64,15 +64,23 @@ class ProfileScreen extends StatelessWidget {
                               color: Color(0x88FFFFFF),
                               shape: BoxShape.circle,
                             ),
-                            child: ClipOval(
-                              child: SafeNetImage(
-                                url: (s.currentUser?.photoURL ?? '').isNotEmpty
-                                    ? s.currentUser!.photoURL!
-                                    : kCurrentUser.avatar,
-                                width: 58,
-                                height: 58,
-                              ),
-                            ),
+                            child: s.profileAvatarUrl.isNotEmpty
+                                ? ClipOval(
+                                    child: SafeNetImage(
+                                      url: s.profileAvatarUrl,
+                                      width: 58,
+                                      height: 58,
+                                    ),
+                                  )
+                                : const CircleAvatar(
+                                    radius: 29,
+                                    backgroundColor: Color(0x33FFFFFF),
+                                    child: Icon(
+                                      Icons.person_outline_rounded,
+                                      color: Colors.white,
+                                      size: 30,
+                                    ),
+                                  ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -83,10 +91,7 @@ class ProfileScreen extends StatelessWidget {
                                   children: [
                                     Flexible(
                                       child: Text(
-                                        (s.currentUser?.displayName ?? '')
-                                                .isNotEmpty
-                                            ? s.currentUser!.displayName!
-                                            : 'Clara',
+                                        s.displayName,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
@@ -97,18 +102,17 @@ class ProfileScreen extends StatelessWidget {
                                       ),
                                     ),
                                     const SizedBox(width: 7),
-                                    const MiniTag(
-                                      label: 'PRO',
+                                    MiniTag(
+                                      label: s.isSignedIn
+                                          ? tr.verifiedMemberBadge
+                                          : tr.guestBadge,
                                       bg: Colors.white,
                                       fg: ReWearColors.primary,
                                     ),
                                   ],
                                 ),
                                 Text(
-                                  s.isSignedIn
-                                      ? (s.currentUser?.email ??
-                                          'Paris 03 · Le Marais')
-                                      : 'Paris 03 · Le Marais · @clara',
+                                  s.profileSubtitle,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -125,7 +129,9 @@ class ProfileScreen extends StatelessWidget {
                           _HeaderCircleBtn(
                             icon: Icons.share_outlined,
                             onTap: () => showToast(
-                                context, tr.profileLinkCopied('rewear.paris/@clara')),
+                              context,
+                              tr.profileLinkCopied(s.shareProfileUrl),
+                            ),
                           ),
                           const SizedBox(width: 6),
                           _HeaderCircleBtn(
@@ -146,7 +152,7 @@ class ProfileScreen extends StatelessWidget {
                           const SizedBox(width: 8),
                           Expanded(
                             child: StatTile(
-                              value: '189',
+                              value: '${s.salesCount}',
                               label: tr.salesStat,
                               lightOnDark: true,
                             ),
@@ -154,9 +160,9 @@ class ProfileScreen extends StatelessWidget {
                           const SizedBox(width: 8),
                           Expanded(
                             child: StatTile(
-                              value: '5.0',
+                              value: s.salesCount > 0 ? '5.0' : '—',
                               label: tr.reviewsStat,
-                              showStar: true,
+                              showStar: s.salesCount > 0,
                               lightOnDark: true,
                             ),
                           ),
@@ -262,13 +268,17 @@ class ProfileScreen extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 13, vertical: 8),
                           onTap: () async {
-                            final ok = await s.signInWithGoogle();
-                            if (context.mounted) {
+                            final status = await s.signInWithGoogle();
+                            if (!context.mounted) return;
+                            if (status == GoogleSignInStatus.success) {
+                              showToast(context, tr.signedInToast);
+                            } else if (status ==
+                                GoogleSignInStatus.redirecting) {
+                              showToast(context, tr.signInRedirectingToast);
+                            } else {
                               showToast(
                                 context,
-                                ok
-                                    ? tr.signedInToast
-                                    : (s.authError ?? tr.signInCanceledToast),
+                                s.authError ?? tr.signInCanceledToast,
                               );
                             }
                           },
@@ -293,9 +303,13 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         MiniTag(
-                          label: tr.liveSync,
-                          bg: ReWearColors.successBg,
-                          fg: ReWearColors.success,
+                          label: s.isSignedIn ? tr.liveSync : tr.localOnlyBadge,
+                          bg: s.isSignedIn
+                              ? ReWearColors.successBg
+                              : ReWearColors.primaryFixed,
+                          fg: s.isSignedIn
+                              ? ReWearColors.success
+                              : ReWearColors.primary,
                         ),
                       ],
                     ),
@@ -360,7 +374,9 @@ class ProfileScreen extends StatelessWidget {
                             color: ReWearColors.outlineVariant,
                             alignment: Alignment.centerLeft,
                             child: FractionallySizedBox(
-                              widthFactor: 0.78,
+                              widthFactor: (s.lifetimeEarnings / 1000)
+                                  .clamp(0.0, 1.0)
+                                  .toDouble(),
                               child: Container(
                                 decoration: const BoxDecoration(
                                   gradient: ReWearGradients.revenueBar,
@@ -439,9 +455,9 @@ class ProfileScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            const Text(
-                              '99%',
-                              style: TextStyle(
+                            Text(
+                              s.salesCount > 0 ? '99%' : '—',
+                              style: const TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -488,7 +504,12 @@ class ProfileScreen extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                tr.payoutsBannerSub,
+                                tr.payoutsBannerSub(
+                                  formatEuro(
+                                    s.lifetimeEarnings,
+                                    decimals: true,
+                                  ),
+                                ),
                                 style: const TextStyle(
                                   color: Color(0xD9FFFFFF),
                                   fontSize: 11.5,
@@ -508,11 +529,51 @@ class ProfileScreen extends StatelessWidget {
                 // Active Wardrobe
                 SectionHeader(
                   title: tr.activeWardrobe,
-                  countBadge: tr.onlineCount(12),
+                  countBadge: tr.onlineCount(wardrobe.length),
                   actionLabel: tr.history,
                   onAction: onOpenSell,
                 ),
                 const SizedBox(height: 10),
+                if (wardrobe.isEmpty)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 28,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: ReWearColors.outlineVariant),
+                    ),
+                    child: Column(
+                      children: [
+                        const Icon(
+                          Icons.checkroom_outlined,
+                          size: 36,
+                          color: ReWearColors.outline,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          tr.noWardrobeTitle,
+                          style: const TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w800,
+                            color: ReWearColors.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          tr.noWardrobeSubtitle,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: ReWearColors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ...wardrobe.map((item) => Container(
                       margin: const EdgeInsets.only(bottom: 10),
                       child: InkWell(
@@ -624,6 +685,46 @@ class ProfileScreen extends StatelessWidget {
                   subtitle: tr.last24h,
                 ),
                 const SizedBox(height: 10),
+                if (s.activities.isEmpty)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 28,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: ReWearColors.outlineVariant),
+                    ),
+                    child: Column(
+                      children: [
+                        const Icon(
+                          Icons.history_rounded,
+                          size: 34,
+                          color: ReWearColors.outline,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          tr.noActivityTitle,
+                          style: const TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w800,
+                            color: ReWearColors.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          tr.noActivitySubtitle,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: ReWearColors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ...s.activities.map((act) => _ActivityCard(
                       activity: act,
                       tr: tr,

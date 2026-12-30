@@ -42,7 +42,7 @@ class _ReWearAppState extends State<ReWearApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ReWear Paris',
+      title: 'SecondHand Mercatino',
       debugShowCheckedModeBanner: false,
       theme: buildReWearTheme(),
       home: ReWearShell(state: _state),
@@ -141,14 +141,40 @@ class ReWearShell extends StatelessWidget {
                             ),
                           InkWell(
                             onTap: () => state.selectTab(RouteTab.discover),
-                            child: const GradientText(
-                              'ReWear',
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: -0.6,
-                              ),
-                            ),
+                            child: isWide
+                                ? const GradientText(
+                                    'SecondHand Mercatino',
+                                    style: TextStyle(
+                                      fontSize: 19,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: -0.5,
+                                    ),
+                                  )
+                                : const Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      GradientText(
+                                        'SecondHand',
+                                        style: TextStyle(
+                                          fontSize: 13.5,
+                                          fontWeight: FontWeight.w800,
+                                          height: 1.0,
+                                          letterSpacing: -0.3,
+                                        ),
+                                      ),
+                                      GradientText(
+                                        'Mercatino',
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w700,
+                                          height: 1.05,
+                                          letterSpacing: -0.2,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                           ),
                           if (!isWide)
                             Expanded(

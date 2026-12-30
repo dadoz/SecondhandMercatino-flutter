@@ -11,7 +11,7 @@ const HTML = `<!doctype html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReWear Paris — Flutter Project</title>
+  <title>SecondHand Mercatino — Flutter Project</title>
   <link rel="icon" type="image/png" href="/icon.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -84,8 +84,8 @@ const HTML = `<!doctype html>
 </head>
 <body>
   <main class="card">
-    <img src="/icon.png" alt="ReWear Paris" class="icon" />
-    <h1>ReWear Paris</h1>
+    <img src="/icon.png" alt="SecondHand Mercatino" class="icon" />
+    <h1>SecondHand Mercatino</h1>
     <p>This repository is a pure flat Flutter application (<code>pubspec.yaml</code>). The Flutter SDK is not installed in this Node.js container, so build and run the app using your local Flutter CLI or GitHub Actions.</p>
     <div class="box">
       <div><strong>Web PWA:</strong> <code>flutter build web --release</code></div>
@@ -110,5 +110,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`ReWear Paris Flutter workspace server listening on http://localhost:${PORT}`);
+  console.log(`SecondHand Mercatino Flutter workspace server listening on http://localhost:${PORT}`);
 });

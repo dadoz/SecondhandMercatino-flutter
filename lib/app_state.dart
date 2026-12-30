@@ -9,7 +9,8 @@ import 'models.dart';
 import 'seed_data.dart';
 
 class AppState extends ChangeNotifier {
-  static const String _storageKey = 'rewear_paris_flutter_v1';
+  static const String _legacyStorageKey = 'rewear_paris_flutter_v1';
+  static const String _storageKey = 'secondhand_mercatino_v2';
 
   AppLanguage language = AppLanguage.en;
   AppStrings get tr => AppStrings(language);
@@ -17,14 +18,15 @@ class AppState extends ChangeNotifier {
   RouteTab activeTab = RouteTab.discover;
   String? selectedListingId;
   List<Listing> listings = List<Listing>.from(kSeedListings);
-  Set<String> favorites = {'celine-classic-box', 'browse-jacquemus-chiquito'};
+  Set<String> favorites = {};
   Set<String> followedSellers = {};
-  List<String> cartIds = ['browse-levis-501', 'browse-prada-05'];
-  List<ActivityItem> activities = List<ActivityItem>.from(kSeedActivities);
-  List<Conversation> conversations = List<Conversation>.from(kSeedConversations);
-  String? activeConversationId = kSeedConversations.first.id;
-  List<AlertItem> alerts = List<AlertItem>.from(kSeedAlerts);
-  double lifetimeEarnings = 1450;
+  List<String> cartIds = [];
+  List<ActivityItem> activities = [];
+  List<Conversation> conversations = [];
+  String? activeConversationId;
+  List<AlertItem> alerts = [];
+  double lifetimeEarnings = 0;
+  String guestId = 'guest-${DateTime.now().millisecondsSinceEpoch.toRadixString(16)}';
   UserSettings settings = const UserSettings();
   FilterState filters = const FilterState();
 
@@ -37,6 +39,37 @@ class AppState extends ChangeNotifier {
   String? authError;
 
   bool get isSignedIn => currentUser != null;
+  bool get isGuest => currentUser == null;
+
+  String get displayName {
+    final user = currentUser;
+    if (user == null) return tr.guestName;
+    final name = (user.displayName ?? '').trim();
+    if (name.isNotEmpty) return name;
+    final email = (user.email ?? '').trim();
+    if (email.contains('@')) return email.split('@').first;
+    return tr.guestName;
+  }
+
+  String get profileHandle {
+    final user = currentUser;
+    if (user == null) return 'guest';
+    final emailPrefix = (user.email ?? '').split('@').first.trim().toLowerCase();
+    final cleaned = emailPrefix.replaceAll(RegExp(r'[^a-z0-9._\-]'), '');
+    if (cleaned.isNotEmpty) return cleaned;
+    return user.uid.length > 8 ? user.uid.substring(0, 8) : user.uid;
+  }
+
+  String get profileSubtitle {
+    final user = currentUser;
+    if (user == null) return tr.guestSubtitle;
+    final email = (user.email ?? '').trim();
+    if (email.isNotEmpty) return email;
+    return settings.defaultNeighborhood;
+  }
+
+  String get profileAvatarUrl => (currentUser?.photoURL ?? '').trim();
+  String get shareProfileUrl => 'secondhandmercatino.com/@$profileHandle';
 
   AppState() {
     _load();
@@ -48,19 +81,66 @@ class AppState extends ChangeNotifier {
       authReady = true;
       return;
     }
+    if (_firebase.startupAuthError != null) {
+      authError = _firebase.friendlyAuthError(
+        _firebase.startupAuthError!,
+        italian: tr.isIt,
+      );
+      _firebase.startupAuthError = null;
+    }
     currentUser = _firebase.currentUser;
     authReady = true;
     _authSub = _firebase.authStateChanges().listen((user) {
+      final wasSignedIn = currentUser != null;
       currentUser = user;
       authReady = true;
-      authError = null;
-      notifyListeners();
       if (user != null) {
+        authError = null;
+        notifyListeners();
         _syncFromCloud(user);
+      } else {
+        if (wasSignedIn) {
+          _resetUserScopedState();
+        }
+        notifyListeners();
       }
     });
     if (currentUser != null) {
       _syncFromCloud(currentUser!);
+    } else {
+      _loadPublicListings();
+    }
+  }
+
+  void _resetUserScopedState() {
+    listings = List<Listing>.from(kSeedListings);
+    favorites = {};
+    followedSellers = {};
+    cartIds = [];
+    activities = [];
+    conversations = [];
+    activeConversationId = null;
+    alerts = [];
+    lifetimeEarnings = 0;
+    settings = const UserSettings();
+    _save();
+    _loadPublicListings();
+  }
+
+  Future<void> _loadPublicListings() async {
+    if (!_firebase.isInitialized) return;
+    try {
+      final remoteListings = await _firebase.fetchActiveListings();
+      if (remoteListings.isNotEmpty) {
+        final byId = <String, Listing>{for (final l in listings) l.id: l};
+        for (final rl in remoteListings) {
+          byId[rl.id] = rl;
+        }
+        listings = byId.values.toList();
+        notifyListeners();
+      }
+    } catch (e) {
+      debugPrint('Public listings sync warning: $e');
     }
   }
 
@@ -80,27 +160,28 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  Future<bool> signInWithGoogle() async {
-    if (isSigningIn) return false;
+  Future<GoogleSignInStatus> signInWithGoogle() async {
+    if (isSigningIn) return GoogleSignInStatus.canceled;
     isSigningIn = true;
     authError = null;
     notifyListeners();
     try {
-      final cred = await _firebase.signInWithGoogle();
+      final result = await _firebase.signInWithGoogle();
       isSigningIn = false;
-      if (cred?.user != null) {
-        currentUser = cred!.user;
+      if (result.status == GoogleSignInStatus.success &&
+          result.credential?.user != null) {
+        currentUser = result.credential!.user;
         notifyListeners();
-        return true;
+        return GoogleSignInStatus.success;
       }
       notifyListeners();
-      return false;
+      return result.status;
     } catch (e) {
       isSigningIn = false;
       authError = _firebase.friendlyAuthError(e, italian: tr.isIt);
       debugPrint('Google Sign-In error: $e');
       notifyListeners();
-      return false;
+      return GoogleSignInStatus.canceled;
     }
   }
 
@@ -112,6 +193,7 @@ class AppState extends ChangeNotifier {
       authError = _firebase.friendlyAuthError(e, italian: tr.isIt);
     }
     currentUser = null;
+    _resetUserScopedState();
     notifyListeners();
   }
 
@@ -205,10 +287,11 @@ class AppState extends ChangeNotifier {
   List<Listing> get wardrobe =>
       listings.where((l) => l.isOwnedByUser).toList();
 
-  int get activeListingsCount {
-    final value = 42 + (wardrobe.length - 3);
-    return value < 0 ? 0 : value;
-  }
+  int get activeListingsCount => wardrobe.length;
+
+  int get salesCount => activities
+      .where((a) => a.type == 'sold' || a.offerStatus == 'accepted')
+      .length;
 
   Listing? get selectedListing {
     if (selectedListingId == null) return null;
@@ -238,11 +321,30 @@ class AppState extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       final raw = prefs.getString(_storageKey);
-      if (raw == null) return;
+      if (raw == null) {
+        // Carry over only the user's language choice from the legacy cache (drop mock Clara user data).
+        final legacyRaw = prefs.getString(_legacyStorageKey);
+        if (legacyRaw != null) {
+          try {
+            final legacy = jsonDecode(legacyRaw) as Map<String, dynamic>;
+            if (legacy['language'] is String) {
+              language = AppLanguage.fromCode(legacy['language'] as String);
+            }
+          } catch (_) {}
+          await prefs.remove(_legacyStorageKey);
+        }
+        await _save();
+        notifyListeners();
+        return;
+      }
       final data = jsonDecode(raw) as Map<String, dynamic>;
+      if (data['guestId'] is String && (data['guestId'] as String).isNotEmpty) {
+        guestId = data['guestId'] as String;
+      }
       if (data['listings'] is List) {
         final loaded = (data['listings'] as List)
             .map((e) => Listing.fromJson(e as Map<String, dynamic>))
+            .where((l) => l.sellerId != 'clara' && !l.id.startsWith('wardrobe-'))
             .toList();
         if (loaded.isNotEmpty) listings = loaded;
       }
@@ -283,7 +385,7 @@ class AppState extends ChangeNotifier {
       }
       notifyListeners();
     } catch (_) {
-      // Fall back to seed data on storage errors.
+      // Fall back to clean guest defaults on storage errors.
     }
   }
 
@@ -291,6 +393,7 @@ class AppState extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       final payload = jsonEncode({
+        'guestId': guestId,
         'listings': listings.map((l) => l.toJson()).toList(),
         'favorites': favorites.toList(),
         'followedSellers': followedSellers.toList(),
@@ -445,8 +548,8 @@ class AppState extends ChangeNotifier {
       image: image,
       description: description,
       shippingFee: 4.9,
-      sellerId: 'clara',
-      sellerName: 'Clara',
+      sellerId: currentUser?.uid ?? guestId,
+      sellerName: displayName,
       likes: 0,
       listedAt: 'Just now',
       section: [

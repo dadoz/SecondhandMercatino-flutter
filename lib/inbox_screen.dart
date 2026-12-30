@@ -77,6 +77,42 @@ class _InboxScreenState extends State<InboxScreen> {
   }
 
   Widget _buildList(AppState s, String? activeId) {
+    if (s.conversations.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.forum_outlined,
+                size: 44,
+                color: ReWearColors.outline,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                s.tr.noInboxTitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: ReWearColors.onSurface,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                s.tr.noInboxSubtitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  color: ReWearColors.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 108),
       itemCount: s.conversations.length,

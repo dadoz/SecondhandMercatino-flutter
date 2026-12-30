@@ -19,6 +19,14 @@ enum OperationType {
   const OperationType(this.value);
 }
 
+enum GoogleSignInStatus { success, canceled, redirecting }
+
+class GoogleSignInResult {
+  final GoogleSignInStatus status;
+  final UserCredential? credential;
+  const GoogleSignInResult({required this.status, this.credential});
+}
+
 class FirestoreErrorInfo {
   final String error;
   final OperationType operationType;
@@ -57,6 +65,7 @@ class FirebaseService {
   FirebaseFirestore? _db;
   bool _initialized = false;
   bool _googleInitialized = false;
+  Object? startupAuthError;
 
   bool get isInitialized => _initialized;
   FirebaseAuth get auth {
@@ -143,6 +152,7 @@ class FirebaseService {
       try {
         await _auth!.getRedirectResult();
       } catch (e) {
+        startupAuthError = e;
         debugPrint('Web redirect auth result warning: $e');
       }
     }
@@ -185,6 +195,11 @@ class FirebaseService {
             'Popup was blocked by the browser. Allow popups and try again.',
             'Il popup è stato bloccato dal browser. Consenti i popup e riprova.',
           );
+        case 'web-context-canceled':
+        case 'redirect-cancelled-by-user':
+        case 'popup-closed-by-user':
+        case 'cancelled-popup-request':
+          return t('Sign-in canceled.', 'Accesso annullato.');
         case 'network-request-failed':
           return t(
             'Network error while signing in with Google.',
@@ -251,26 +266,36 @@ class FirebaseService {
     return error.toString();
   }
 
-  /// Google Sign-In only (popup with redirect fallback on web, GoogleSignIn v7 on Android/iOS).
-  Future<UserCredential?> signInWithGoogle() async {
+  /// Google Sign-In (popup with redirect fallback on Web; GoogleSignIn v7 with
+  /// Firebase OAuth browser fallback on Android if SHA-1 / Credential Manager fails).
+  Future<GoogleSignInResult> signInWithGoogle() async {
+    final provider = GoogleAuthProvider()
+      ..addScope('email')
+      ..addScope('profile')
+      ..setCustomParameters({'prompt': 'select_account'});
+
     if (kIsWeb) {
-      final provider = GoogleAuthProvider();
-      provider.setCustomParameters({'prompt': 'select_account'});
       if (!_initialized) {
         await initialize();
       }
       try {
         // Call directly without extra awaits when initialized so browsers treat it as a user gesture.
-        return await auth.signInWithPopup(provider);
+        final cred = await auth.signInWithPopup(provider);
+        return GoogleSignInResult(
+          status: GoogleSignInStatus.success,
+          credential: cred,
+        );
       } on FirebaseAuthException catch (e) {
         if (e.code == 'popup-closed-by-user' ||
             e.code == 'cancelled-popup-request') {
-          return null;
+          return const GoogleSignInResult(status: GoogleSignInStatus.canceled);
         }
         if (e.code == 'popup-blocked' ||
             e.code == 'operation-not-supported-in-this-environment') {
           await auth.signInWithRedirect(provider);
-          return null;
+          return const GoogleSignInResult(
+            status: GoogleSignInStatus.redirecting,
+          );
         }
         rethrow;
       }
@@ -281,25 +306,67 @@ class FirebaseService {
     }
 
     if (!_googleInitialized) {
-      await GoogleSignIn.instance.initialize(
-        serverClientId: DefaultFirebaseOptions.oAuthClientId,
-      );
-      _googleInitialized = true;
+      try {
+        await GoogleSignIn.instance.initialize(
+          serverClientId: DefaultFirebaseOptions.oAuthClientId,
+        );
+        _googleInitialized = true;
+      } catch (e) {
+        debugPrint('GoogleSignIn initialize fallback triggered: $e');
+      }
     }
 
-    try {
-      final GoogleSignInAccount account =
-          await GoogleSignIn.instance.authenticate();
-      final GoogleSignInAuthentication googleAuth = account.authentication;
-      final idToken = googleAuth.idToken;
-      if (idToken == null || idToken.isEmpty) {
-        throw StateError('Google Sign-In did not return an ID token.');
+    if (_googleInitialized) {
+      try {
+        final GoogleSignInAccount account =
+            await GoogleSignIn.instance.authenticate(
+          scopeHint: const ['email', 'profile', 'openid'],
+        );
+        final GoogleSignInAuthentication googleAuth = account.authentication;
+        final idToken = googleAuth.idToken;
+        if (idToken == null || idToken.isEmpty) {
+          throw StateError('Google Sign-In did not return an ID token.');
+        }
+        final credential = GoogleAuthProvider.credential(idToken: idToken);
+        final cred = await auth.signInWithCredential(credential);
+        return GoogleSignInResult(
+          status: GoogleSignInStatus.success,
+          credential: cred,
+        );
+      } on GoogleSignInException catch (e) {
+        if (e.code == GoogleSignInExceptionCode.canceled) {
+          return const GoogleSignInResult(status: GoogleSignInStatus.canceled);
+        }
+        // Fallback to Firebase's Chrome Custom Tab OAuth flow when Credential Manager
+        // hits SHA-1 / clientConfigurationError (common on CI-signed APKs).
+        if (e.code == GoogleSignInExceptionCode.clientConfigurationError ||
+            e.code == GoogleSignInExceptionCode.providerConfigurationError ||
+            e.code == GoogleSignInExceptionCode.uiUnavailable ||
+            e.code == GoogleSignInExceptionCode.unknownError) {
+          debugPrint('Falling back to FirebaseAuth.signInWithProvider: $e');
+          return _signInWithProviderFallback(provider);
+        }
+        rethrow;
       }
-      final credential = GoogleAuthProvider.credential(idToken: idToken);
-      return await auth.signInWithCredential(credential);
-    } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled) {
-        return null;
+    }
+
+    return _signInWithProviderFallback(provider);
+  }
+
+  Future<GoogleSignInResult> _signInWithProviderFallback(
+    GoogleAuthProvider provider,
+  ) async {
+    try {
+      final cred = await auth.signInWithProvider(provider);
+      return GoogleSignInResult(
+        status: GoogleSignInStatus.success,
+        credential: cred,
+      );
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'web-context-canceled' ||
+          e.code == 'redirect-cancelled-by-user' ||
+          e.code == 'canceled') {
+        return const GoogleSignInResult(status: GoogleSignInStatus.canceled);
       }
       rethrow;
     }
@@ -355,9 +422,9 @@ class FirebaseService {
       if (!snap.exists) {
         final rawName = (user.displayName ?? '').trim();
         final displayName = _clamp(
-          rawName.isNotEmpty ? rawName : 'ReWear Member',
+          rawName.isNotEmpty ? rawName : 'Member',
           80,
-          fallback: 'ReWear Member',
+          fallback: 'Member',
         );
         final emailPrefix = (user.email ?? 'member').split('@').first;
         final handle = _sanitizeHandle(emailPrefix);

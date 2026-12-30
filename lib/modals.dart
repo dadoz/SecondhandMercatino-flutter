@@ -209,9 +209,9 @@ void openQRSheet(BuildContext context, AppState state) {
                 size: 132, color: ReWearColors.primary),
           ),
           const SizedBox(height: 12),
-          const Text(
-            'rewear.paris/@clara',
-            style: TextStyle(
+          Text(
+            state.shareProfileUrl,
+            style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
               color: ReWearColors.primary,

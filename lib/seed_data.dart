@@ -1,26 +1,7 @@
 import 'models.dart';
 
-const String kCurrentUserAvatar =
-    'https://lh3.googleusercontent.com/aida/ALJJyrAahymKEV7QdDuSVDEOSB7V10sLjHGRcZl3fQEB5uueQMqVhrCfcopDGl_N-vfgKygKyKIAYzY3TuR5JncxVUPEILm3kBXpXHy_cAzfCpRcXmD369Y5YREhpWUmPMsFSjH1J_rDMOj0EmCUvmUeiKzRhagLlhwop3W3JC9GSukWNgM84b1Boc9sNVP9KlVCrngklUPs-74AhopKb9QP_LtMgK-arZ0qsfmUoZId_lc_POFGDA';
-
 const String kCamilleStudioAvatar =
     'https://lh3.googleusercontent.com/aida/ALJJyrBcBWPTOdcpPjQwjbv6NZ8TG91xQXM7BxuDj5KYeYt85uHFnIFbHEnhWarE1i6Bvm_fJoWGFSQcqdg_CeEkYORkLGlumZdVb6PNn6WC9uYCcX6IB05WWYyGkm6TTBh1-VAm7JvYPoGaTOwRIuR8Bza3ekp6V5KhCwNbwNqNFfOqbhOyNfOz-aDYCdkCYoW608SttPF0-Nfsq1ud25krI5j3KB69CenXW_UkykuDocjz72un';
-
-const Seller kCurrentUser = Seller(
-  id: 'clara',
-  name: 'Clara',
-  neighborhood: 'Le Marais',
-  city: 'Paris, France',
-  avatar: kCurrentUserAvatar,
-  activePieces: 42,
-  lifetimeEarnings: 1450,
-  rating: 5.0,
-  salesCount: 189,
-  badge: 'Verified',
-  responseRate: 99,
-  bio:
-      'Curated Parisian wardrobe featuring authenticated designer handbags and vintage 90s denim.',
-);
 
 const List<Seller> kSellers = [
   Seller(
@@ -99,7 +80,7 @@ const List<Listing> kSeedListings = [
       'https://lh3.googleusercontent.com/aida/ALJJyrAg5lO3MYbu6jxZaukHr5JvoULd9xNaQ9cTrPvzTGgK4HilRwPgKxTCDH9Y5tGgV83QaDmwGx_JbE9SG3fgF6R3EeS-3kmycaQ5K_lIivZscVdPq0PUyIfNzSS_hJpTLrSsQbbZ3zexrz7gyqPqCOw_1p23paWNaKRW_5FpFNtayobShrcXp6K_WevwmJQyCawraafRNQsN-VZtdRPfJehYvMOH1-9ey60CGxNhWmCugVe_6Q',
     ],
     description:
-        'Sourced directly from a Parisian flea market and verified by ReWear Authenticate. Classic button fly with natural fading and zero distressing on the hems. Fits true to size with a high-rise waist and straight leg silhouette.',
+        'Sourced directly from a Parisian flea market and verified by SecondHand Mercatino. Classic button fly with natural fading and zero distressing on the hems. Fits true to size with a high-rise waist and straight leg silhouette.',
     shippingFee: 4.9,
     sellerId: 'camille',
     sellerName: 'Camille Studio',
@@ -555,258 +536,13 @@ const List<Listing> kSeedListings = [
     section: ['browse'],
     handDelivery: true,
   ),
-  Listing(
-    id: 'wardrobe-levis-501',
-    title: 'Levi 501 Vintage High-Rise Denim',
-    brand: "Levi's",
-    category: 'Vintage Denim',
-    price: 85,
-    size: 'Size 28',
-    condition: 'Excellent',
-    color: 'Classic Blue',
-    material: '100% Cotton',
-    location: 'Paris, France',
-    rating: 5.0,
-    badge: 'Denim',
-    image:
-        'https://lh3.googleusercontent.com/aida/ALJJyrAg5lO3MYbu6jxZaukHr5JvoULd9xNaQ9cTrPvzTGgK4HilRwPgKxTCDH9Y5tGgV83QaDmwGx_JbE9SG3fgF6R3EeS-3kmycaQ5K_lIivZscVdPq0PUyIfNzSS_hJpTLrSsQbbZ3zexrz7gyqPqCOw_1p23paWNaKRW_5FpFNtayobShrcXp6K_WevwmJQyCawraafRNQsN-VZtdRPfJehYvMOH1-9ey60CGxNhWmCugVe_6Q',
-    description:
-        'Personal archive Levi 501 vintage high-rise jeans in crisp medium blue. Carefully laundered and stored flat.',
-    shippingFee: 4.9,
-    sellerId: 'clara',
-    sellerName: 'Clara',
-    likes: 12,
-    listedAt: 'Nov 18',
-    section: ['wardrobe'],
-    isOwnedByUser: true,
-    readyToShip: true,
-    handDelivery: true,
-  ),
-  Listing(
-    id: 'wardrobe-prada-pouch',
-    title: 'Prada Re-Edition 2000 Nylon Pouch',
-    brand: 'Prada',
-    category: 'Designer Handbags',
-    price: 450,
-    size: 'One Size',
-    condition: 'Pristine',
-    color: 'Black',
-    material: 'Nylon & Saffiano',
-    location: 'Paris, France',
-    rating: 5.0,
-    badge: 'Luxe',
-    image:
-        'https://lh3.googleusercontent.com/aida/ALJJyrBuoPMIwa_OnvURKAeW8UvRYOw4ccjlGUAgC2nk9Mggk3mHGFS_uOTdffVeQBmQV6k5tbpDl4KMGhJiCaeNT9mbJqvlboL7AtySXScN5fu6b13Bs8Ev6ysUV2XuLNi82DI08QOB4Q5pId-FvcqA7ZglSqk_Eb7lZ_lZmoJEjJwhZCvuOpAsr8ZEAvIBBkbJ0FsUU6JCEzUzhknB7t6tHeVdPWKB2_3ZEiOpq2BhRvDZwXHISw',
-    description:
-        'Authentic black Prada Re-Edition 2000 nylon mini shoulder bag with enamel triangle logo. Bought at Galeries Lafayette.',
-    shippingFee: 5.0,
-    sellerId: 'clara',
-    sellerName: 'Clara',
-    likes: 48,
-    listedAt: 'Nov 12',
-    section: ['wardrobe'],
-    isOwnedByUser: true,
-    readyToShip: true,
-    handDelivery: true,
-  ),
-  Listing(
-    id: 'wardrobe-burberry-trench',
-    title: 'Burberry Trench Coat Vintage Check',
-    brand: 'Burberry',
-    category: 'Outerwear',
-    price: 320,
-    size: 'UK 10',
-    condition: 'Very Good',
-    color: 'Honey Beige',
-    material: 'Cotton Gabardine',
-    location: 'Paris, France',
-    rating: 5.0,
-    badge: 'Archive',
-    image:
-        'https://lh3.googleusercontent.com/aida/ALJJyrAjZAFp2Rg8-wliMu7Bx-7IzCkNHksMm-MLyIS9VdaBoqemgsEGLUjoGP_5hFTjJO5UfFd4pP992_SN6zPf7MljB-99p1V_pQGsX0U1d2iNjykQBh7aScWAk0icZL05ntrQgW_UBwMP197dv5DBjUgMAnWivd05d6Wir6LOvQtcVAUaRrN_a-0WNlJXAvaVTu-vZ8n2kCQYZjvVvsHRoTRnhptADp37M7sGk1Ryc3cX9LkNhg',
-    description:
-        'Classic honey beige Burberry double-breasted trench coat with heritage Nova check lining. Recently dry cleaned.',
-    shippingFee: 5.0,
-    sellerId: 'clara',
-    sellerName: 'Clara',
-    likes: 31,
-    listedAt: 'Oct 29',
-    section: ['wardrobe'],
-    isOwnedByUser: true,
-    readyToShip: true,
-    handDelivery: true,
-  ),
 ];
 
-const List<ActivityItem> kSeedActivities = [
-  ActivityItem(
-    id: 'act-1',
-    type: 'sold',
-    title: 'Sale: Céline Triomphe',
-    subtitle: 'Shipped via Colissimo €5',
-    amountLabel: '+€780 payout',
-    statusLabel: 'Drop-off confirmed',
-    dateLabel: 'Nov 22',
-  ),
-  ActivityItem(
-    id: 'act-2',
-    type: 'price_drop',
-    title: 'Price drop: Acne Studios',
-    subtitle: 'Reduced by €15',
-    amountLabel: '€95 active',
-    statusLabel: '6 views since drop',
-    dateLabel: 'Nov 20',
-  ),
-  ActivityItem(
-    id: 'act-3',
-    type: 'offer',
-    title: 'NEW OFFER',
-    subtitle: 'Miu Miu Leather Loafers',
-    amountLabel: '€160 offer',
-    statusLabel: 'Expires in 12h',
-    dateLabel: 'Today',
-    offerStatus: 'pending',
-    offerAmount: 160,
-  ),
-];
+const List<ActivityItem> kSeedActivities = [];
 
-final List<Conversation> kSeedConversations = [
-  Conversation(
-    id: 'conv-1',
-    participantName: 'Camille Studio',
-    participantAvatar: kCamilleStudioAvatar,
-    participantNeighborhood: 'Le Marais, Paris 3ème',
-    listingId: 'featured-levis-501',
-    listingTitle: "Vintage 90s Levi's 501 High-Waisted Jeans",
-    listingImage: kSeedListings[0].image,
-    listingPrice: 85,
-    unread: true,
-    lastUpdated: '12m ago',
-    messages: const [
-      ChatMessage(
-        id: 'm-1',
-        sender: 'other',
-        text:
-            'Bonjour Clara! Yes, the 501s measure 36.5cm flat across the waist and 78cm inseam.',
-        timestamp: '10:14',
-      ),
-      ChatMessage(
-        id: 'm-2',
-        sender: 'me',
-        text:
-            'That sounds ideal! Are you available for hand delivery near Rue de Bretagne?',
-        timestamp: '10:18',
-      ),
-      ChatMessage(
-        id: 'm-3',
-        sender: 'other',
-        text:
-            'Absolutely, I am at the studio until 18:30 today or I can ship via €4.90 flat rate.',
-        timestamp: '10:21',
-      ),
-    ],
-  ),
-  Conversation(
-    id: 'conv-2',
-    participantName: 'Manon',
-    participantAvatar: kSellers[1].avatar,
-    participantNeighborhood: 'Saint-Germain, Paris 6ème',
-    listingId: 'celine-classic-box',
-    listingTitle: 'Celine Classic Box Bag in Black',
-    listingImage: kSeedListings[2].image,
-    listingPrice: 950,
-    unread: false,
-    lastUpdated: '2h ago',
-    messages: const [
-      ChatMessage(
-        id: 'm-4',
-        sender: 'other',
-        text:
-            'Just lowered the price from €1,090 to €950 and added the authentication certificate photo.',
-        timestamp: '08:05',
-        offerAmount: 950,
-        offerStatus: 'pending',
-      ),
-    ],
-  ),
-  Conversation(
-    id: 'conv-3',
-    participantName: 'Juliette',
-    participantAvatar: kSellers[2].avatar,
-    participantNeighborhood: 'Montmartre, Paris 18ème',
-    listingId: 'wardrobe-prada-pouch',
-    listingTitle: 'Prada Re-Edition 2000 Nylon Pouch',
-    listingImage: kSeedListings[18].image,
-    listingPrice: 450,
-    unread: true,
-    lastUpdated: 'Yesterday',
-    messages: const [
-      ChatMessage(
-        id: 'm-5',
-        sender: 'other',
-        text: 'Hi Clara, would you consider €410 with Paris pickup this weekend?',
-        timestamp: 'Yesterday',
-        offerAmount: 410,
-        offerStatus: 'pending',
-      ),
-    ],
-  ),
-];
+const List<Conversation> kSeedConversations = [];
 
-const List<AlertItem> kSeedAlerts = [
-  AlertItem(
-    id: 'al-1',
-    type: 'offer',
-    title: 'New offer on Miu Miu Leather Loafers',
-    description:
-        'A verified buyer in Paris 11ème sent an offer of €160 (expiring in 12h).',
-    timestamp: '18m ago',
-    read: false,
-    actionLabel: 'Review Offer',
-  ),
-  AlertItem(
-    id: 'al-2',
-    type: 'verified',
-    title: 'Listing authenticated by ReWear Paris',
-    description:
-        'Your Prada Re-Edition 2000 Nylon Pouch passed authenticity review and earned the Verified badge.',
-    timestamp: '2h ago',
-    read: false,
-    listingId: 'wardrobe-prada-pouch',
-    actionLabel: 'View Listing',
-  ),
-  AlertItem(
-    id: 'al-3',
-    type: 'price_drop',
-    title: 'Price drop on Celine Classic Box Bag',
-    description: 'Manon reduced the price by €140 — now €950 with €5 shipping.',
-    timestamp: '5h ago',
-    read: false,
-    listingId: 'celine-classic-box',
-    actionLabel: 'Inspect Piece',
-  ),
-  AlertItem(
-    id: 'al-4',
-    type: 'sale',
-    title: 'Drop-off confirmed: Celine Triomphe Bag',
-    description:
-        '+€780 payout scheduled for automatic transfer to your verified IBAN.',
-    timestamp: 'Nov 22',
-    read: true,
-    actionLabel: 'View Payout',
-  ),
-  AlertItem(
-    id: 'al-5',
-    type: 'like',
-    title: '12 shoppers favorited your Levi 501',
-    description:
-        'Tip: Enable Paris hand delivery to boost local search visibility.',
-    timestamp: 'Nov 20',
-    read: true,
-    listingId: 'wardrobe-levis-501',
-    actionLabel: 'Manage Item',
-  ),
-];
+const List<AlertItem> kSeedAlerts = [];
 
 const List<String> kCategories = [
   'All',

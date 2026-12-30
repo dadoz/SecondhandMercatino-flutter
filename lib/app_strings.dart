@@ -282,7 +282,8 @@ class AppStrings {
         'Search vintage denim, bags, archival brands...',
         'Cerca denim vintage, borse, brand d\'archivio...',
       );
-  String get boostBadge => _t('REWEAR PARIS BOOST', 'BOOST REWEAR PARIGI');
+  String get boostBadge =>
+      _t('SECONDHAND MERCATINO BOOST', 'BOOST SECONDHAND MERCATINO');
   String get priorityOne => _t('Priority #1', 'Priorità #1');
   String walletReached(String amount) =>
       _t('Your wallet reached $amount', 'Il tuo saldo ha raggiunto $amount');
@@ -385,7 +386,7 @@ class AppStrings {
       case 'al-1':
         return 'Nuova offerta per Miu Miu Leather Loafers';
       case 'al-2':
-        return 'Annuncio autenticato da ReWear Paris';
+        return 'Annuncio autenticato da SecondHand Mercatino';
       case 'al-3':
         return 'Ribasso su Celine Classic Box Bag';
       case 'al-4':
@@ -461,8 +462,8 @@ class AppStrings {
   String get descriptionHeading =>
       _t('Seller Description & Fit Notes', 'Descrizione del venditore e vestibilità');
   String get checkAuthenticated => _t(
-        'Authenticated by ReWear Paris specialists',
-        'Autenticato dagli specialisti ReWear Paris',
+        'Authenticated by SecondHand Mercatino specialists',
+        'Autenticato dagli specialisti SecondHand Mercatino',
       );
   String get checkPackaged => _t(
         'Freshly steamed & packaged in recycled kraft',
@@ -476,8 +477,10 @@ class AppStrings {
         'More ${categoryLabel(category)} in Paris',
         'Altri capi ${categoryLabel(category)} a Parigi',
       );
-  String get protectionTitle =>
-      _t('ReWear Circular Protection', 'Protezione Circolare ReWear');
+  String get protectionTitle => _t(
+        'SecondHand Mercatino Protection',
+        'Protezione SecondHand Mercatino',
+      );
   String get protectionBody => _t(
         'Escrow payment protection, verified authenticity checks, and full refund if item differs from description.',
         'Pagamento protetto, verifica di autenticità e rimborso completo se il capo non corrisponde alla descrizione.',
@@ -490,7 +493,13 @@ class AppStrings {
       _t('Profile link copied: $handle', 'Link profilo copiato: $handle');
   String get wardrobeStat => _t('WARDROBE', 'ARMADIO');
   String get salesStat => _t('SALES', 'VENDITE');
-  String get reviewsStat => _t('REVIEWS (184)', 'RECENSIONI (184)');
+  String get reviewsStat => _t('REVIEWS', 'RECENSIONI');
+  String get guestName => _t('Guest', 'Ospite');
+  String get guestBadge => _t('GUEST', 'OSPITE');
+  String get verifiedMemberBadge => _t('GOOGLE', 'GOOGLE');
+  String get guestSubtitle =>
+      _t('Guest mode · Saved locally', 'Modalità ospite · Salvato in locale');
+  String get localOnlyBadge => _t('Local', 'Locale');
   String get syncedWithFirebase =>
       _t('Synced with Firebase', 'Sincronizzato con Firebase');
   String get cloudSync => _t('Cloud Sync', 'Sincronizzazione Cloud');
@@ -501,12 +510,17 @@ class AppStrings {
         'Armadio, preferiti e messaggi salvati nel cloud',
       );
   String get signInPrompt => _t(
-        'Sign in with Google to sync across devices',
-        'Accedi con Google per sincronizzare tra dispositivi',
+        'Using a Guest profile. Sign in with Google to sync across devices.',
+        'Stai usando un profilo Ospite. Accedi con Google per sincronizzare tra dispositivi.',
       );
+  String get signInWithGoogleBtn =>
+      _t('Sign in with Google', 'Accedi con Google');
   String get signOut => _t('Sign out', 'Esci');
-  String get signedOutToast => _t('Signed out', 'Disconnesso');
+  String get signedOutToast =>
+      _t('Signed out — browsing as Guest', 'Disconnesso — navighi come Ospite');
   String get signingIn => _t('Signing in...', 'Accesso...');
+  String get signInRedirectingToast =>
+      _t('Redirecting to Google...', 'Reindirizzamento a Google...');
   String get signedInToast => _t(
         'Signed in and syncing with Firebase',
         'Accesso effettuato e sincronizzazione attiva',
@@ -516,23 +530,48 @@ class AppStrings {
   String get liveSync => _t('Live Sync', 'Sync live');
   String get currentMonth => _t('Current month', 'Mese in corso');
   String get revenueGenerated => _t('Revenue Generated', 'Ricavi generati');
-  String get growthThisMonth => _t('+24% this month', '+24% questo mese');
+  String get growthThisMonth => _t('Lifetime total', 'Totale complessivo');
   String get activePieces => _t('Active Pieces', 'Capi attivi');
-  String get syncedParis => _t('Synced in Paris', 'Sincronizzati a Parigi');
+  String get syncedParis => _t('In your closet', 'Nel tuo armadio');
   String get responseRate => _t('Response Rate', 'Tasso di risposta');
-  String get expressBadge => _t('EXPRESS BADGE', 'BADGE EXPRESS');
-  String get parisPayouts => _t('Paris Wardrobe Payouts', 'Accrediti Armadio Parigi');
-  String get payoutsBannerSub => _t(
-        '€780.00 ready · Instant SEPA to BNP •••• 4821',
-        '€780,00 pronti · SEPA istantaneo su BNP •••• 4821',
+  String get expressBadge => _t('NEW ACCOUNT', 'NUOVO ACCOUNT');
+  String get parisPayouts =>
+      _t('Wardrobe Payouts', 'Accrediti Armadio');
+  String payoutsBannerSub(String balance) => _t(
+        '$balance available · Manage payouts',
+        '$balance disponibili · Gestisci accrediti',
       );
   String get activeWardrobe => _t('Active Wardrobe', 'Armadio attivo');
   String onlineCount(int count) => _t('$count online', '$count online');
-  String get history => _t('History', 'Storico');
+  String get history => _t('Sell', 'Vendi');
+  String get noWardrobeTitle =>
+      _t('Your closet is empty', 'Il tuo armadio è vuoto');
+  String get noWardrobeSubtitle => _t(
+        'Publish your first listing to start selling.',
+        'Pubblica il tuo primo annuncio per iniziare a vendere.',
+      );
+  String get noActivityTitle =>
+      _t('No activity yet', 'Ancora nessuna attività');
+  String get noActivitySubtitle => _t(
+        'Sales, offers, and price drops will appear here.',
+        'Vendite, offerte e ribassi appariranno qui.',
+      );
+  String get noInboxTitle =>
+      _t('No messages yet', 'Ancora nessun messaggio');
+  String get noInboxSubtitle => _t(
+        'Start a conversation from any listing.',
+        'Inizia una conversazione da qualsiasi annuncio.',
+      );
+  String get noAlertsTitle =>
+      _t('No alerts yet', 'Ancora nessun avviso');
+  String get noAlertsSubtitle => _t(
+        'Order updates, offers, and reminders will show up here.',
+        'Aggiornamenti sugli ordini, offerte e promemoria appariranno qui.',
+      );
   String likesAndViews(int likes, int views) =>
       _t('$likes likes · $views views', '$likes mi piace · $views visite');
   String get recentActivity => _t('Recent Activity', 'Attività recente');
-  String get last24h => _t('Last 24h', 'Ultime 24h');
+  String get last24h => _t('Latest', 'Ultime');
   String get counterOffer => _t('Counter', 'Contro-offerta');
   String offerAcceptedEarnings(String amount) => _t(
         'Offer accepted (+$amount added to earnings)',
@@ -614,16 +653,20 @@ class AppStrings {
   String get neighborhoodFieldLabel =>
       _t('Paris Neighborhood', 'Quartiere di Parigi');
   String get descriptionFieldLabel => _t('Description', 'Descrizione');
-  String get publishBtn =>
-      _t('Publish to ReWear Paris', 'Pubblica su ReWear Paris');
+  String get publishBtn => _t(
+        'Publish to SecondHand Mercatino',
+        'Pubblica su SecondHand Mercatino',
+      );
   String get enterTitleToast =>
       _t('Please enter a listing title', 'Inserisci un titolo per l\'annuncio');
   String get defaultListingDesc => _t(
         'Authenticated Parisian piece ready for shipping or hand delivery.',
         'Capo parigino autenticato, pronto per spedizione o consegna a mano.',
       );
-  String publishedToast(String title) =>
-      _t('$title published to ReWear Paris', '$title pubblicato su ReWear Paris');
+  String publishedToast(String title) => _t(
+        '$title published to SecondHand Mercatino',
+        '$title pubblicato su SecondHand Mercatino',
+      );
 
   String get makeAnOffer => _t('Make an Offer', 'Fai un\'offerta');
   String listedAt(String price) => _t('Listed at $price', 'In vendita a $price');
